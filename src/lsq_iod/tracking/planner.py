@@ -18,21 +18,23 @@ def _quadrature(dimension: int):
     return np.sqrt(2) * nodes[grid], np.prod(weights[grid] / np.sqrt(np.pi), axis=1)
 
 
-def expected_risk(means, covs, weights, look: Look, target) -> float:
+def expected_risk(means, covs, weights, look: Look, target, *, observation_maps=None) -> float:
     """Expected trace of the position covariance after this look, in m².
 
     Integrate over possible readings, updating both the orbit within each
-    hypothesis and the odds between hypotheses. No candidate outcome is an input.
+    hypothesis and the odds between hypotheses. A sensor with a latent bias
+    can have a different observation map for each hypothesis.
     """
     weights = np.asarray(weights, dtype=float)
     keep = weights > 0
     prior = weights[keep] / weights[keep].sum()
     mu, p = np.asarray(means)[keep], np.asarray(covs)[keep]
-    h = look.H
-    projected = mu @ h.T
-    uncertainty = h @ p @ h.T + np.diag(look.sigma**2)
+    h = look.H if observation_maps is None else np.asarray(observation_maps)[keep]
+    ht = h.swapaxes(-1, -2)
+    projected = mu @ ht if h.ndim == 2 else (h @ mu[..., None])[..., 0]
+    uncertainty = h @ p @ ht + np.diag(look.sigma**2)
     chol = np.linalg.cholesky(uncertainty)
-    cross = target @ p @ h.T
+    cross = target @ p @ ht
     gains = np.linalg.solve(uncertainty, cross.transpose(0, 2, 1)).transpose(0, 2, 1)
     conditional_cov = target @ p @ target.T - gains @ cross.transpose(0, 2, 1)
     # By total expectation, branch-conditional covariance needs no quadrature.

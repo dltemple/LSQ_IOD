@@ -36,7 +36,7 @@ def _torch():
         import torch
     except ModuleNotFoundError as err:
         raise ValueError(
-            "install lsq-iod[tracking] for the GRU and Transformer, or use --classical-only"
+            "install lsq-iod[tracking] for the GRU and Transformer, or run 'orbit-tracker run --classical-only'"
         ) from err
     torch.set_num_threads(1)
     return torch
@@ -137,11 +137,50 @@ def main(argv=None):
     score.add_argument("--output", type=Path, required=True)
     score.add_argument("--test-orbits", type=_positive, default=256)
     score.add_argument("--seed", type=int, default=None, help="defaults to the run seed")
+    bias = commands.add_parser(
+        "bias", help="test persistent telescope offsets and the frozen model-selection rule"
+    )
+    bias.add_argument("--output", type=Path, required=True)
+    bias.add_argument(
+        "--models",
+        type=Path,
+        help="reload four-class checkpoints and the frozen candidate instead of retraining",
+    )
+    bias.add_argument("--train-orbits", type=_positive, default=512)
+    bias.add_argument("--val-orbits", type=_positive, default=128)
+    bias.add_argument("--test-orbits", type=_positive, default=256)
+    bias.add_argument("--epochs", type=_positive, default=24)
     commands.add_parser("replay", help="check prefix-only predictions on the two published passes")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
             _run(args)
+        elif args.command == "bias":
+            _torch()
+            from .bias_experiment import run as run_bias
+
+            result = run_bias(
+                args.output,
+                models=args.models,
+                train_orbits=args.train_orbits,
+                val_orbits=args.val_orbits,
+                test_orbits=args.test_orbits,
+                epochs=args.epochs,
+            )
+            for seed, study in result["comparison"].items():
+                text = ", ".join(
+                    f"{name}: {v['rmse_m'] / 1000:.2f} km" for name, v in study["scores"].items()
+                )
+                print(f"Test {seed}, one-revolution position RMSE: {text}")
+            if not result["promoted"]:
+                for seed, draw in result["uncertainty"]["persistent"]["draws"].items():
+                    burns = [draw["methods"][m]["coverage"]["burn"] for m in ("linear", "nonlinear")]
+                    print(
+                        f"Test {seed}, maneuvers inside the raw 90% region: "
+                        f"{burns[0]['raw_hits']}/{burns[0]['n']} linear, "
+                        f"{burns[1]['raw_hits']}/{burns[1]['n']} curved"
+                    )
+            print(f"Results: {(args.output / 'results.json').resolve()}")
         elif args.command == "score":
             saved = _read(args.models / "run.json")
             gates = {}

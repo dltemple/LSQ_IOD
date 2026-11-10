@@ -43,6 +43,14 @@ class OrbitTracker:
         """Mean and covariance of the future position correction, including mode disagreement."""
         return forecast(self.bank, position_map, self.probabilities)
 
+    def forecast_orbit(self, nominal_state, horizon_s):
+        """Propagate the epoch uncertainty through a bound two-body orbit, including curvature."""
+        from .nonlinear import nonlinear_forecast
+
+        return nonlinear_forecast(
+            nominal_state, horizon_s, self.probabilities, self.bank.means, self.bank.covs
+        )
+
     def choose(self, offers: tuple[Look, ...], position_map) -> int:
         """Select one look from its time, geometry and precision, before it is observed."""
         return choose_look(self.bank.means, self.bank.covs, self.probabilities, offers, position_map)

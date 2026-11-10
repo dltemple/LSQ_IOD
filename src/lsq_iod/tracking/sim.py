@@ -17,9 +17,11 @@ from ..constants import Constants
 from ..coordinates import station_geometry
 from ..eop import as_eop_table
 from ..gravity import GM
+from .kepler import positions as _positions
 from .types import Episode, Look, Sighting
 
 OFFER_NAMES = ("immediate-optical", "second-optical", "range")
+BIAS_DURATIONS_S = (35.0, 70.0, 115.0)
 
 # Latitude/longitude of the network centre (degrees) and altitude bands (km).
 # Interleaved bands prevent overlap while keeping all three splits in LEO.
@@ -30,34 +32,6 @@ _NETWORKS = {
 }
 _SURPRISE = 4
 _HISTORY = _SURPRISE + 1
-
-
-def _positions(state, times):
-    """Exact elliptic two-body positions from an arbitrary Cartesian epoch state.
-
-    Solve Kepler's time-of-flight equation for the *change* in eccentric
-    anomaly; this form also works for circular orbits with no periapsis.
-    """
-    r, v = state[:3], state[3:]
-    radius = np.linalg.norm(r)
-    axis = 1 / (2 / radius - v @ v / GM)
-    if axis <= 0:
-        raise ValueError("the benchmark requires a bound elliptic orbit")
-    motion = np.sqrt(GM / axis**3)
-    mean_anomaly = motion * np.asarray(times)
-    ec, es = 1 - radius / axis, (r @ v) / np.sqrt(GM * axis)
-    delta = mean_anomaly.copy()
-    for _ in range(12):
-        sin, cos = np.sin(delta), np.cos(delta)
-        correction = (delta - ec * sin + es * (1 - cos) - mean_anomaly) / (1 - ec * cos + es * sin)
-        delta -= correction
-        if np.max(np.abs(correction)) < 2e-14:
-            break
-    else:
-        raise RuntimeError("Kepler's equation did not converge")
-    f = 1 - (axis / radius) * (2 * np.sin(delta / 2) ** 2)
-    g = times - (delta - np.sin(delta)) / motion
-    return f[:, None] * r + g[:, None] * v
 
 
 def _circular_map(state, times):
@@ -132,14 +106,40 @@ def _project(vectors, frame, position_map, kind):
     return tangent @ position_map / distance[0], angles
 
 
-def _orbit(rng, split, orbit_id, eop):
+def _schedule(rng, persistent):
+    if not persistent:
+        times = np.array([-110, -65, -28, 0, 18, 31, 97, 82], dtype=float)
+        times += rng.uniform(-1, 1, size=times.size) * [8, 7, 4, 0, 3, 3, 18, 10]
+        return times, np.array([0, 2, 1, 0, 0, 0, 1, 2]), _HISTORY
+
+    alert_site = int(rng.integers(2))
+    other_site = 1 - alert_site
+    pre = np.array([-110, -65, -28, 0]) + rng.uniform(-1, 1, 4) * [8, 7, 4, 0]
+    alert = rng.uniform(15, 21)
+    passive = rng.uniform([14, 30, 47], [18, 34, 53])
+    followups = rng.uniform([67, 90, 81], [87, 113, 95])
+    times = np.r_[pre, alert, alert + passive, alert + followups]
+    # Both optical stations contribute passive evidence before the decision.
+    # Only the three subsequent opportunities cost the one-look budget.
+    sensors = np.r_[
+        alert_site,
+        2,
+        other_site,
+        alert_site,
+        alert_site,
+        rng.permutation([alert_site, other_site]),
+        alert_site,
+        alert_site,
+        other_site,
+        2,
+    ]
+    return times, sensors, _HISTORY + len(passive)
+
+
+def _orbit(rng, split, orbit_id, eop, *, persistent=False):
     sites, altitude = _network(split, rng)
     epoch = 58902 + rng.uniform(0.15, 0.75)
-    # After four shared pre-impulse readings and the ambiguous surprise, a
-    # policy may buy exactly one of the three remaining looks.
-    times = np.array([-110, -65, -28, 0, 18, 31, 97, 82], dtype=float)
-    times += rng.uniform(-1, 1, size=times.size) * [8, 7, 4, 0, 3, 3, 18, 10]
-    sensors = np.array([0, 2, 1, 0, 0, 0, 1, 2])
+    times, sensors, history_len = _schedule(rng, persistent)
     stations = np.empty((len(times), 3))
     rotations = np.empty((len(times), 3, 3))
     for k, site in enumerate(sites):
@@ -178,25 +178,39 @@ def _orbit(rng, split, orbit_id, eop):
             sigma = np.array([rng.uniform(15, 65)])
         else:
             kind = "optical"
-            sigma = np.full(2, rng.uniform(4, 25 if i >= _HISTORY else 14) * Constants.AS2R)
+            sigma = np.full(2, rng.uniform(4, 25 if i >= history_len else 14) * Constants.AS2R)
         h, values = _project(vectors, rotations[i], maps[i], kind)
+        if i == _SURPRISE:
+            # Same two local tangent coordinates at each sighting of this telescope.
+            offset = values[1] - values[0]
         look = Look(t, int(sensors[i]), kind, h, sigma)
         noise = rng.normal(size=len(sigma)) * sigma
         shared.append(Sighting(look, values[0] + noise))
         maneuver.append(Sighting(look, values[1] + noise))
     fault = shared.copy()
     fault[_SURPRISE] = maneuver[_SURPRISE]
-    offers = tuple(s.look for s in shared[_HISTORY:])
-    for mode, track, future in ((0, shared, coast[-1]), (1, fault, coast[-1]), (2, maneuver, burn[-1])):
+    worlds = [(shared, coast[-1]), (fault, coast[-1]), (maneuver, burn[-1])]
+    if persistent:
+        duration = rng.choice(BIAS_DURATIONS_S)
+        stationary_bias = fault.copy()
+        for i in range(_SURPRISE + 1, len(shared)):
+            if sensors[i] == sensors[_SURPRISE] and times[i] - times[_SURPRISE] < duration:
+                obs = shared[i]
+                stationary_bias[i] = Sighting(obs.look, obs.residual + offset)
+        worlds.append((stationary_bias, coast[-1]))
+    offers = tuple(s.look for s in shared[history_len:])
+    for mode, (track, future) in enumerate(worlds):
         yield Episode(
-            history=tuple(track[:_HISTORY]),
+            history=tuple(track[:history_len]),
             surprise=_SURPRISE,
             offers=offers,
-            outcomes=tuple(track[_HISTORY:]),
+            outcomes=tuple(track[history_len:]),
             forecast_map=maps[-1],
             truth=future - reference[-1],
             mode=mode,
             orbit_id=orbit_id,
+            nominal_state=nominal,
+            horizon_s=float(period),
         )
 
 
@@ -208,6 +222,23 @@ def simulate(split: str, n_orbits: int, seed: int = 0) -> list[Episode]:
     scale. Optical residuals are tangent-plane radians; radar is range only
     in metres. All sensors measure relative to the same nominal orbit.
     """
+    return _simulate(split, n_orbits, seed, persistent=False)
+
+
+def simulate_bias(split: str, n_orbits: int, seed: int = 0) -> list[Episode]:
+    """Generate paired coasting, one-off fault, burn and persistent-bias worlds.
+
+    At the first post-opportunity sighting, the two faults have exactly the
+    same observed angles as a real burn. The persistent telescope offset
+    then stays fixed in its two local tangent channels for 35, 70 or 115 s
+    (equiprobable, from the first affected reading). Other stations remain
+    unbiased. All worlds receive the same three subsequent passive sightings
+    and can purchase one additional reading at the same or another station.
+    """
+    return _simulate(split, n_orbits, seed, persistent=True)
+
+
+def _simulate(split, n_orbits, seed, *, persistent):
     if split not in _NETWORKS:
         raise ValueError("split must be 'train', 'val' or 'test'")
     if not isinstance(n_orbits, (int, np.integer)) or n_orbits <= 0:
@@ -223,5 +254,5 @@ def simulate(split: str, n_orbits: int, seed: int = 0) -> list[Episode]:
         # Pair (seed, i) injectively; the low trit uniquely identifies the split.
         key = int(seed) + i
         orbit_id = (key * (key + 1) // 2 + i) * 3 + split_no
-        episodes.extend(_orbit(rng, split, orbit_id, eop))
+        episodes.extend(_orbit(rng, split, orbit_id, eop, persistent=persistent))
     return episodes

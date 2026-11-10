@@ -1,0 +1,85 @@
+{
+  "seed": 475211,
+  "independent_orbits": 256,
+  "episodes": 1024,
+  "scores": {
+    "immediate-optical": {
+      "bank": {
+        "rmse_m": 13744.346901117751,
+        "false_alarms": 14,
+        "persistent_rmse_m": 9461.27248054558,
+        "persistent_as_burn": 5
+      },
+      "gru": {
+        "rmse_m": 15853.900112429048,
+        "false_alarms": 36,
+        "persistent_rmse_m": 12974.934079459677,
+        "persistent_as_burn": 13
+      },
+      "transformer": {
+        "rmse_m": 16438.55573864325,
+        "false_alarms": 21,
+        "persistent_rmse_m": 12618.429626904084,
+        "persistent_as_burn": 10
+      },
+      "transient_only": {
+        "rmse_m": 20983.849838431415,
+        "false_alarms": 48,
+        "persistent_rmse_m": 33313.6992923639,
+        "persistent_as_burn": 39
+      }
+    },
+    "second-optical": {
+      "bank": {
+        "rmse_m": 12110.507806412157,
+        "false_alarms": 3,
+        "persistent_rmse_m": 8621.602626831094,
+        "persistent_as_burn": 1
+      },
+      "gru": {
+        "rmse_m": 14557.593159463157,
+        "false_alarms": 34,
+        "persistent_rmse_m": 13209.810843217274,
+        "persistent_as_burn": 15
+      },
+      "transformer": {
+        "rmse_m": 15524.214055585157,
+        "false_alarms": 13,
+        "persistent_rmse_m": 13176.431421243398,
+        "persistent_as_burn": 6
+      },
+      "transient_only": {
+        "rmse_m": 19516.86774722504,
+        "false_alarms": 42,
+        "persistent_rmse_m": 32109.354895084623,
+        "persistent_as_burn": 40
+      }
+    },
+    "range": {
+      "bank": {
+        "rmse_m": 7004.249960438647,
+        "false_alarms": 7,
+        "persistent_rmse_m": 5989.182699721538,
+        "persistent_as_burn": 2
+      },
+      "gru": {
+        "rmse_m": 7454.672235276054,
+        "false_alarms": 29,
+        "persistent_rmse_m": 7242.07382691942,
+        "persistent_as_burn": 13
+      },
+      "transformer": {
+        "rmse_m": 8330.30831248669,
+        "false_alarms": 9,
+        "persistent_rmse_m": 7431.0351912872675,
+        "persistent_as_burn": 5
+      },
+      "transient_only": {
+        "rmse_m": 8287.89828293959,
+        "false_alarms": 20,
+        "persistent_rmse_m": 10811.810197296421,
+        "persistent_as_burn": 17
+      }
+    }
+  }
+}

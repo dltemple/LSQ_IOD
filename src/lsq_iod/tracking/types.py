@@ -35,3 +35,5 @@ class Episode:
     truth: np.ndarray
     mode: int
     orbit_id: int
+    nominal_state: np.ndarray | None = None
+    horizon_s: float | None = None

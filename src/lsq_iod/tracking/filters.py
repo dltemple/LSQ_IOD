@@ -91,7 +91,7 @@ def _update(means, covs, h, noise, innovation, s):
     solved = np.linalg.solve(chol, h @ covs)
     gains = np.linalg.solve(chol.swapaxes(-1, -2), solved).swapaxes(-1, -2)
     posterior_means = means + (gains @ innovation[..., None])[..., 0]
-    left = np.eye(6) - gains @ h
+    left = np.eye(covs.shape[-1]) - gains @ h
     posterior_covs = left @ covs @ left.swapaxes(-1, -2) + gains @ noise @ gains.swapaxes(-1, -2)
     # Terms common to all hypotheses cancel when normalizing the log weights.
     ll = -0.5 * np.sum(standardized**2, axis=-1) - np.log(np.diagonal(chol, axis1=-2, axis2=-1)).sum(axis=-1)
@@ -140,12 +140,16 @@ def forecast(bank: Bank, forecast_map: np.ndarray, weights=None) -> tuple[np.nda
     w = bank.weights if weights is None else np.asarray(weights, dtype=float)
     if w.shape != (3,) or not np.all(np.isfinite(w)) or np.any(w < 0) or not np.isclose(w.sum(), 1):
         raise ValueError("three nonnegative mode probabilities must sum to one")
-    w = w / w.sum()
-    locations = bank.means @ forecast_map.T
-    mean = w @ locations
+    return linear_forecast(forecast_map, w / w.sum(), bank.means, bank.covs)
+
+
+def linear_forecast(forecast_map, weights, means, covs) -> tuple[np.ndarray, np.ndarray]:
+    """Project each orbit component through a position map, then combine the moments."""
+    locations = means @ forecast_map.T
+    mean = weights @ locations
     delta = locations - mean
-    cov = np.einsum("k,kij->ij", w, forecast_map @ bank.covs @ forecast_map.T)
-    cov += (delta.T * w) @ delta
+    cov = np.einsum("k,kij->ij", weights, forecast_map @ covs @ forecast_map.T)
+    cov += (delta.T * weights) @ delta
     return mean, (cov + cov.T) / 2
 
 

@@ -1,0 +1,715 @@
+{
+  "setup": {
+    "train_seed": 48217,
+    "train_orbits": 512,
+    "validation_orbits": 128,
+    "epochs": 24,
+    "numpy": "2.5.4",
+    "torch": "2.15.0",
+    "selected": "gru",
+    "validation_scores": {
+      "bank": {
+        "rmse_m": 6682.825667103556,
+        "brier": 0.2824130297422792,
+        "false_alarms": 6,
+        "nonburn_n": 384,
+        "burn_detected": 119,
+        "burn_n": 128,
+        "by_cause": {
+          "coast": {
+            "rmse_m": 5511.739840455389,
+            "burn_alarms": 2,
+            "n": 128
+          },
+          "one-off": {
+            "rmse_m": 5507.157583903559,
+            "burn_alarms": 2,
+            "n": 128
+          },
+          "burn": {
+            "rmse_m": 8789.380276800974,
+            "burn_alarms": 119,
+            "n": 128
+          },
+          "persistent": {
+            "rmse_m": 6378.038038030562,
+            "burn_alarms": 2,
+            "n": 128
+          }
+        }
+      },
+      "gru": {
+        "rmse_m": 6772.072737598146,
+        "brier": 0.3492542575023726,
+        "false_alarms": 10,
+        "nonburn_n": 384,
+        "burn_detected": 118,
+        "burn_n": 128,
+        "by_cause": {
+          "coast": {
+            "rmse_m": 5565.170443603112,
+            "burn_alarms": 5,
+            "n": 128
+          },
+          "one-off": {
+            "rmse_m": 5500.363233494505,
+            "burn_alarms": 1,
+            "n": 128
+          },
+          "burn": {
+            "rmse_m": 8895.639384318196,
+            "burn_alarms": 118,
+            "n": 128
+          },
+          "persistent": {
+            "rmse_m": 6564.02002059069,
+            "burn_alarms": 4,
+            "n": 128
+          }
+        }
+      },
+      "transformer": {
+        "rmse_m": 7342.560210689024,
+        "brier": 0.41409266434383185,
+        "false_alarms": 6,
+        "nonburn_n": 384,
+        "burn_detected": 107,
+        "burn_n": 128,
+        "by_cause": {
+          "coast": {
+            "rmse_m": 5437.429262625627,
+            "burn_alarms": 2,
+            "n": 128
+          },
+          "one-off": {
+            "rmse_m": 5408.405615509123,
+            "burn_alarms": 0,
+            "n": 128
+          },
+          "burn": {
+            "rmse_m": 10201.066301110764,
+            "burn_alarms": 107,
+            "n": 128
+          },
+          "persistent": {
+            "rmse_m": 7264.60734126689,
+            "burn_alarms": 4,
+            "n": 128
+          }
+        }
+      }
+    },
+    "gates": {
+      "gru": {
+        "best_epoch": 7,
+        "validation_prefix_nll": 1.1211214065551758
+      },
+      "transformer": {
+        "best_epoch": 10,
+        "validation_prefix_nll": 1.1282154321670532
+      }
+    }
+  },
+  "test_orbits_per_draw": 256,
+  "comparison": {
+    "83017": {
+      "orbits": 256,
+      "episodes": 1024,
+      "selected": "gru",
+      "scores": {
+        "bank": {
+          "rmse_m": 7040.931859383646,
+          "brier": 0.2790318088569091,
+          "false_alarms": 2,
+          "nonburn_n": 768,
+          "burn_detected": 232,
+          "burn_n": 256,
+          "by_cause": {
+            "coast": {
+              "rmse_m": 5809.752017921715,
+              "burn_alarms": 1,
+              "n": 256
+            },
+            "one-off": {
+              "rmse_m": 5898.278959659737,
+              "burn_alarms": 0,
+              "n": 256
+            },
+            "burn": {
+              "rmse_m": 9333.564742298842,
+              "burn_alarms": 232,
+              "n": 256
+            },
+            "persistent": {
+              "rmse_m": 6529.9725726483975,
+              "burn_alarms": 1,
+              "n": 256
+            }
+          }
+        },
+        "gru": {
+          "rmse_m": 7669.71495866618,
+          "brier": 0.35779113369663035,
+          "false_alarms": 20,
+          "nonburn_n": 768,
+          "burn_detected": 230,
+          "burn_n": 256,
+          "by_cause": {
+            "coast": {
+              "rmse_m": 5885.97453575647,
+              "burn_alarms": 7,
+              "n": 256
+            },
+            "one-off": {
+              "rmse_m": 5861.778214345967,
+              "burn_alarms": 2,
+              "n": 256
+            },
+            "burn": {
+              "rmse_m": 10239.136695664267,
+              "burn_alarms": 230,
+              "n": 256
+            },
+            "persistent": {
+              "rmse_m": 7839.199566696713,
+              "burn_alarms": 11,
+              "n": 256
+            }
+          }
+        },
+        "transformer": {
+          "rmse_m": 8264.477085426088,
+          "brier": 0.39357849010187956,
+          "false_alarms": 9,
+          "nonburn_n": 768,
+          "burn_detected": 218,
+          "burn_n": 256,
+          "by_cause": {
+            "coast": {
+              "rmse_m": 5770.676468143745,
+              "burn_alarms": 3,
+              "n": 256
+            },
+            "one-off": {
+              "rmse_m": 6004.8338570956,
+              "burn_alarms": 2,
+              "n": 256
+            },
+            "burn": {
+              "rmse_m": 12009.035807164411,
+              "burn_alarms": 218,
+              "n": 256
+            },
+            "persistent": {
+              "rmse_m": 7722.08834532893,
+              "burn_alarms": 4,
+              "n": 256
+            }
+          }
+        }
+      },
+      "vs_bank": {
+        "gru": {
+          "pct": -8.930396030527387,
+          "paired95_pct": [
+            -15.174561767740855,
+            -3.899700861527105
+          ]
+        },
+        "transformer": {
+          "pct": -17.37760356836562,
+          "paired95_pct": [
+            -25.32220740772329,
+            -10.949899195197673
+          ]
+        }
+      },
+      "criteria": {
+        "rmse_gain_at_least_10pct": false,
+        "interval_above_zero": false,
+        "no_extra_false_alarms": false
+      },
+      "passed": false,
+      "shared_offer_counts": [
+        0,
+        6,
+        1018
+      ]
+    },
+    "94031": {
+      "orbits": 256,
+      "episodes": 1024,
+      "selected": "gru",
+      "scores": {
+        "bank": {
+          "rmse_m": 6891.636448805044,
+          "brier": 0.26193922868996694,
+          "false_alarms": 5,
+          "nonburn_n": 768,
+          "burn_detected": 244,
+          "burn_n": 256,
+          "by_cause": {
+            "coast": {
+              "rmse_m": 5580.722172640178,
+              "burn_alarms": 3,
+              "n": 256
+            },
+            "one-off": {
+              "rmse_m": 5699.52761056725,
+              "burn_alarms": 0,
+              "n": 256
+            },
+            "burn": {
+              "rmse_m": 9321.76607315779,
+              "burn_alarms": 244,
+              "n": 256
+            },
+            "persistent": {
+              "rmse_m": 6281.25895784444,
+              "burn_alarms": 2,
+              "n": 256
+            }
+          }
+        },
+        "gru": {
+          "rmse_m": 7341.063611986554,
+          "brier": 0.32981433718687553,
+          "false_alarms": 12,
+          "nonburn_n": 768,
+          "burn_detected": 235,
+          "burn_n": 256,
+          "by_cause": {
+            "coast": {
+              "rmse_m": 5688.942360109989,
+              "burn_alarms": 7,
+              "n": 256
+            },
+            "one-off": {
+              "rmse_m": 5572.310930781711,
+              "burn_alarms": 0,
+              "n": 256
+            },
+            "burn": {
+              "rmse_m": 10240.873279636784,
+              "burn_alarms": 235,
+              "n": 256
+            },
+            "persistent": {
+              "rmse_m": 6875.657059902746,
+              "burn_alarms": 5,
+              "n": 256
+            }
+          }
+        },
+        "transformer": {
+          "rmse_m": 8091.534967709678,
+          "brier": 0.3901236417636154,
+          "false_alarms": 5,
+          "nonburn_n": 768,
+          "burn_detected": 219,
+          "burn_n": 256,
+          "by_cause": {
+            "coast": {
+              "rmse_m": 5495.544823372298,
+              "burn_alarms": 2,
+              "n": 256
+            },
+            "one-off": {
+              "rmse_m": 5546.6088233742685,
+              "burn_alarms": 0,
+              "n": 256
+            },
+            "burn": {
+              "rmse_m": 12360.164653416608,
+              "burn_alarms": 219,
+              "n": 256
+            },
+            "persistent": {
+              "rmse_m": 6939.178620692596,
+              "burn_alarms": 3,
+              "n": 256
+            }
+          }
+        }
+      },
+      "vs_bank": {
+        "gru": {
+          "pct": -6.5213417236981375,
+          "paired95_pct": [
+            -11.249972727866867,
+            -2.388548902680132
+          ]
+        },
+        "transformer": {
+          "pct": -17.41093755914369,
+          "paired95_pct": [
+            -26.06843523477814,
+            -9.833484894166649
+          ]
+        }
+      },
+      "criteria": {
+        "rmse_gain_at_least_10pct": false,
+        "interval_above_zero": false,
+        "no_extra_false_alarms": false
+      },
+      "passed": false,
+      "shared_offer_counts": [
+        0,
+        6,
+        1018
+      ]
+    }
+  },
+  "promoted": false,
+  "uncertainty": {
+    "persistent": {
+      "calibration_orbits": 128,
+      "calibration_seed": 48218,
+      "draws": {
+        "218903": {
+          "orbits": 256,
+          "methods": {
+            "linear": {
+              "rmse_m": 6807.72425765651,
+              "raw_coverage": 0.7021484375,
+              "pooled_coverage": 0.919921875,
+              "pooled_scale": 4.638796645634585,
+              "raw_median_radius_m": 339.6022680153227,
+              "pooled_median_radius_m": 1575.3458617193762,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 219,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 310.19142684539895
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 217,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 306.26268152144064
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 67,
+                  "pooled_hits": 174,
+                  "raw_median_radius_m": 490.7537282117022
+                },
+                "persistent": {
+                  "n": 256,
+                  "raw_hits": 216,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 329.7248016037169
+                }
+              }
+            },
+            "nonlinear": {
+              "rmse_m": 6797.004825521712,
+              "raw_coverage": 0.8935546875,
+              "pooled_coverage": 0.8876953125,
+              "pooled_scale": 0.9856120398495315,
+              "raw_median_radius_m": 339.8221908297703,
+              "pooled_median_radius_m": 334.9328426898667,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 232,
+                  "pooled_hits": 231,
+                  "raw_median_radius_m": 311.9870745206333
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 230,
+                  "pooled_hits": 230,
+                  "raw_median_radius_m": 307.27099135449083
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 226,
+                  "pooled_hits": 223,
+                  "raw_median_radius_m": 494.19306330963593
+                },
+                "persistent": {
+                  "n": 256,
+                  "raw_hits": 227,
+                  "pooled_hits": 225,
+                  "raw_median_radius_m": 332.10061355943924
+                }
+              }
+            }
+          },
+          "rmse_gain": {
+            "pct": 0.15745984603799945,
+            "paired95_pct": [
+              -0.10556840308251103,
+              0.4366163017934739
+            ]
+          },
+          "burn_coverage_gain_pp": 62.109375,
+          "paired95_burn_coverage_gain_pp": [
+            55.859375,
+            67.96875
+          ],
+          "criteria": {
+            "raw_burn_coverage_improved": true,
+            "overall_rmse_within_1pct": true
+          },
+          "passed": true
+        },
+        "318907": {
+          "orbits": 256,
+          "methods": {
+            "linear": {
+              "rmse_m": 6680.33193892149,
+              "raw_coverage": 0.681640625,
+              "pooled_coverage": 0.9013671875,
+              "pooled_scale": 4.638796645634585,
+              "raw_median_radius_m": 337.63537332440757,
+              "pooled_median_radius_m": 1566.2218372248426,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 225,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 310.0353872559337
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 216,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 299.75091173938307
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 50,
+                  "pooled_hits": 155,
+                  "raw_median_radius_m": 495.05466961141735
+                },
+                "persistent": {
+                  "n": 256,
+                  "raw_hits": 207,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 330.03792016605956
+                }
+              }
+            },
+            "nonlinear": {
+              "rmse_m": 6665.563635518982,
+              "raw_coverage": 0.91015625,
+              "pooled_coverage": 0.9072265625,
+              "pooled_scale": 0.9856120398495315,
+              "raw_median_radius_m": 336.8755011718876,
+              "pooled_median_radius_m": 332.0285498853574,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 241,
+                  "pooled_hits": 240,
+                  "raw_median_radius_m": 310.7500791638767
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 233,
+                  "pooled_hits": 231,
+                  "raw_median_radius_m": 300.20806335022826
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 236,
+                  "pooled_hits": 236,
+                  "raw_median_radius_m": 487.168000147337
+                },
+                "persistent": {
+                  "n": 256,
+                  "raw_hits": 222,
+                  "pooled_hits": 222,
+                  "raw_median_radius_m": 331.4928839674865
+                }
+              }
+            }
+          },
+          "rmse_gain": {
+            "pct": 0.2210714009055037,
+            "paired95_pct": [
+              -0.049389409255866656,
+              0.5177742303050727
+            ]
+          },
+          "burn_coverage_gain_pp": 72.65625,
+          "paired95_burn_coverage_gain_pp": [
+            67.1875,
+            77.734375
+          ],
+          "criteria": {
+            "raw_burn_coverage_improved": true,
+            "overall_rmse_within_1pct": true
+          },
+          "passed": true
+        }
+      }
+    },
+    "original": {
+      "calibration_orbits": 128,
+      "calibration_seed": 48218,
+      "draws": {
+        "218903": {
+          "orbits": 256,
+          "methods": {
+            "linear": {
+              "rmse_m": 21776.970612582554,
+              "raw_coverage": 0.72265625,
+              "pooled_coverage": 0.9140625,
+              "pooled_scale": 5.464990962068078,
+              "raw_median_radius_m": 595.0710268798709,
+              "pooled_median_radius_m": 3252.057783687065,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 247,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 514.6785827931494
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 241,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 534.501304267819
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 67,
+                  "pooled_hits": 190,
+                  "raw_median_radius_m": 785.0146946773009
+                }
+              }
+            },
+            "nonlinear": {
+              "rmse_m": 21770.66782322414,
+              "raw_coverage": 0.9283854166666666,
+              "pooled_coverage": 0.9036458333333334,
+              "pooled_scale": 0.9405025191623537,
+              "raw_median_radius_m": 691.0138552514236,
+              "pooled_median_radius_m": 649.9002716400539,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 253,
+                  "pooled_hits": 252,
+                  "raw_median_radius_m": 574.5722002334539
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 249,
+                  "pooled_hits": 243,
+                  "raw_median_radius_m": 585.7774316793699
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 211,
+                  "pooled_hits": 199,
+                  "raw_median_radius_m": 1067.5144899997113
+                }
+              }
+            }
+          },
+          "rmse_gain": {
+            "pct": 0.02894245242153204,
+            "paired95_pct": [
+              -0.112029395854219,
+              0.16769107942217862
+            ]
+          },
+          "burn_coverage_gain_pp": 56.25,
+          "paired95_burn_coverage_gain_pp": [
+            50.0,
+            62.109375
+          ],
+          "criteria": {
+            "raw_burn_coverage_improved": true,
+            "overall_rmse_within_1pct": true
+          },
+          "passed": true
+        },
+        "318907": {
+          "orbits": 256,
+          "methods": {
+            "linear": {
+              "rmse_m": 20854.333640415334,
+              "raw_coverage": 0.6796875,
+              "pooled_coverage": 0.9205729166666666,
+              "pooled_scale": 5.464990962068078,
+              "raw_median_radius_m": 585.2215413421077,
+              "pooled_median_radius_m": 3198.2304342421685,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 233,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 516.6676912989487
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 232,
+                  "pooled_hits": 256,
+                  "raw_median_radius_m": 530.9521897119533
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 57,
+                  "pooled_hits": 195,
+                  "raw_median_radius_m": 778.3799413135108
+                }
+              }
+            },
+            "nonlinear": {
+              "rmse_m": 20843.85628340363,
+              "raw_coverage": 0.9205729166666666,
+              "pooled_coverage": 0.8971354166666666,
+              "pooled_scale": 0.9405025191623537,
+              "raw_median_radius_m": 670.74561091679,
+              "pooled_median_radius_m": 630.837936784333,
+              "coverage": {
+                "coast": {
+                  "n": 256,
+                  "raw_hits": 248,
+                  "pooled_hits": 247,
+                  "raw_median_radius_m": 571.939917058294
+                },
+                "one-off": {
+                  "n": 256,
+                  "raw_hits": 249,
+                  "pooled_hits": 244,
+                  "raw_median_radius_m": 579.2876184300972
+                },
+                "burn": {
+                  "n": 256,
+                  "raw_hits": 210,
+                  "pooled_hits": 198,
+                  "raw_median_radius_m": 1062.2446143095008
+                }
+              }
+            }
+          },
+          "rmse_gain": {
+            "pct": 0.05024067031994539,
+            "paired95_pct": [
+              -0.07085217414369238,
+              0.17352325953823322
+            ]
+          },
+          "burn_coverage_gain_pp": 59.765625,
+          "paired95_burn_coverage_gain_pp": [
+            53.90625,
+            65.625
+          ],
+          "criteria": {
+            "raw_burn_coverage_improved": true,
+            "overall_rmse_within_1pct": true
+          },
+          "passed": true
+        }
+      }
+    }
+  }
+}

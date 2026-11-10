@@ -1,6 +1,6 @@
-"""Causal KVAE-style gates for the coast, instrument-fault and maneuver hypotheses.
+"""Causal KVAE-style gates for competing orbit hypotheses.
 
-The Kalman bank estimates three orbits. A gate reads the observed innovations
+The Kalman bank supplies a posterior for each physical hypothesis. A gate reads the observed innovations
 through time t and returns the mixing weights *after* that sighting. It never
 takes fitted states, simulation truth or proposed future measurements as labels
 at inference time. This optional module requires PyTorch.
@@ -44,13 +44,13 @@ class _Attention(nn.Module):
 
 
 class Gate(nn.Module):
-    """A classifier over three orbit hypotheses. Forward returns logits at every prefix."""
+    """A classifier over orbit hypotheses. Forward returns logits at every prefix."""
 
     encoder: nn.GRU | _Attention
     center: Tensor
     scale: Tensor
 
-    def __init__(self, arch: str, features: int):
+    def __init__(self, arch: str, features: int, classes: int = 3):
         super().__init__()
         self.arch = arch
         if arch == "gru":
@@ -61,7 +61,7 @@ class Gate(nn.Module):
             self.encoder = _Attention(features, width)
         else:
             raise ValueError("arch must be 'gru' or 'transformer'")
-        out = nn.Linear(width, 3)
+        out = nn.Linear(width, classes)
         nn.init.zeros_(out.weight)
         nn.init.zeros_(out.bias)
         self.head = nn.Sequential(nn.LayerNorm(width), out)
@@ -86,14 +86,14 @@ def _observations(x: np.ndarray) -> Tensor:
     return torch.from_numpy(data)
 
 
-def _labels(y: np.ndarray, episodes: int) -> Tensor:
+def _labels(y: np.ndarray, episodes: int, classes: int) -> Tensor:
     labels = np.asarray(y)
     if (
         labels.shape != (episodes,)
         or not np.issubdtype(labels.dtype, np.integer)
-        or not np.isin(labels, (0, 1, 2)).all()
+        or np.any((labels < 0) | (labels >= classes))
     ):
-        raise ValueError("expected one integer mode per episode: 0 coast, 1 fault, 2 maneuver")
+        raise ValueError(f"expected one integer mode per episode in [0, {classes})")
     return torch.from_numpy(np.ascontiguousarray(labels, dtype=np.int64))
 
 
@@ -113,6 +113,7 @@ def train_gate(
     *,
     seed: int = 0,
     epochs: int = 30,
+    classes: int = 3,
 ) -> Gate:
     """Fit on shuffled training episodes; restore the epoch with lowest validation prefix NLL.
 
@@ -121,19 +122,19 @@ def train_gate(
     uniform-prior gate is eligible at epoch zero. Normalization uses training data.
     """
     x, vx = _observations(train_x), _observations(val_x)
-    y, vy = _labels(train_y, len(x)), _labels(val_y, len(vx))
+    y, vy = _labels(train_y, len(x), classes), _labels(val_y, len(vx), classes)
     if x.shape[-1] != vx.shape[-1] or epochs < 1:
         raise ValueError("feature counts must match and epochs must be positive")
-    counts, vcounts = y.bincount(minlength=3), vy.bincount(minlength=3)
+    counts, vcounts = y.bincount(minlength=classes), vy.bincount(minlength=classes)
     if counts.min() == 0 or vcounts.min() == 0:
-        raise ValueError("both training and validation need all three modes")
+        raise ValueError("both training and validation need examples of every mode")
 
     threads = torch.get_num_threads()
     torch.set_num_threads(1)
     try:
         with torch.random.fork_rng(devices=[]):
             torch.default_generator.manual_seed(seed)
-            gate = Gate(arch, x.shape[-1])
+            gate = Gate(arch, x.shape[-1], classes)
             gate.center.copy_(x.mean((0, 1)))
             std = x.std((0, 1), unbiased=False)
             gate.scale.copy_(torch.where(std > 1e-6, std, torch.ones_like(std)))
@@ -165,7 +166,7 @@ def train_gate(
 
 @torch.inference_mode()
 def gate_weights(gate: Gate, x: np.ndarray) -> np.ndarray:
-    """Return probabilities (episodes, sightings, 3); pass a truncated history to resume inference."""
+    """Return probabilities (episodes, sightings, modes); pass a truncated history to resume inference."""
     data = _observations(x)
     if data.shape[-1] != gate.center.numel():
         raise ValueError("feature count differs from the trained gate")
@@ -191,7 +192,7 @@ def load_gate(path: str | Path) -> Gate:
         if saved["version"].item() != 1:
             raise ValueError("unsupported orbit gate checkpoint version")
         with torch.random.fork_rng(devices=[]):
-            gate = Gate(str(saved["arch"].item()), len(saved["center"]))
+            gate = Gate(str(saved["arch"].item()), len(saved["center"]), len(saved["head.1.bias"]))
         gate.load_state_dict({key: torch.from_numpy(saved[key]) for key in gate.state_dict()})
         gate.best_epoch, gate.val_nll = int(saved["best_epoch"].item()), float(saved["val_nll"].item())
     return gate.eval()
