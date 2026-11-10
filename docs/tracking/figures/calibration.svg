@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648
+L 1152 648
+L 1152 0
+L 0 0
+z
+" style="fill: #faf9f5"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 124.416 486
+L 664.704 486
+L 664.704 220.968
+L 124.416 220.968
+z
+" style="fill: #faf9f5"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="124.416" y="503.117188" transform="rotate(-0 124.416 503.117188)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="257.820444" y="503.117188" transform="rotate(-0 257.820444 503.117188)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="391.224889" y="503.117188" transform="rotate(-0 391.224889 503.117188)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="524.629333" y="503.117188" transform="rotate(-0 524.629333 503.117188)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="658.033778" y="503.117188" transform="rotate(-0 658.033778 503.117188)">8</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #132d38" x="394.56" y="529.877969" transform="rotate(-0 394.56 529.877969)">Median equivalent radius across all causes (km)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_6">
+      <path d="M 124.416 486
+L 664.704 486
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke: #d4ddda; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="116.416" y="490.558594" transform="rotate(-0 116.416 490.558594)">0%</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <path d="M 124.416 424.65
+L 664.704 424.65
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke: #d4ddda; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9"/>
+     <g id="text_8">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="116.416" y="429.208594" transform="rotate(-0 116.416 429.208594)">25%</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_10">
+      <path d="M 124.416 363.3
+L 664.704 363.3
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke: #d4ddda; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11"/>
+     <g id="text_9">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="116.416" y="367.858594" transform="rotate(-0 116.416 367.858594)">50%</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 124.416 301.95
+L 664.704 301.95
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke: #d4ddda; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13"/>
+     <g id="text_10">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="116.416" y="306.508594" transform="rotate(-0 116.416 306.508594)">75%</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <path d="M 124.416 240.6
+L 664.704 240.6
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke: #d4ddda; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_15"/>
+     <g id="text_11">
+      <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="116.416" y="245.158594" transform="rotate(-0 116.416 245.158594)">100%</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #132d38" x="74.986078" y="353.484" transform="rotate(-90 74.986078 353.484)">Coverage during maneuvers</text>
+    </g>
+   </g>
+   <g id="line2d_16">
+    <path d="M 124.416 265.14
+L 664.704 265.14
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke-dasharray: 4.2,5.6; stroke-dashoffset: 0; stroke: #485f68; stroke-width: 1.4"/>
+   </g>
+   <g id="line2d_17">
+    <path d="M 164.800031 435.194531
+L 350.795811 325.914844
+L 582.283314 276.067969
+" clip-path="url(#p2c9f8db7b4)" style="fill: none; stroke: #c48568; stroke-width: 2.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="133.754311" y="259.005" transform="rotate(-0 133.754311 259.005)">90% target</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="mfac253ddd9" d="M 0 5.361903
+C 1.421993 5.361903 2.785937 4.796939 3.791438 3.791438
+C 4.796939 2.785937 5.361903 1.421993 5.361903 0
+C 5.361903 -1.421993 4.796939 -2.785937 3.791438 -3.791438
+C 2.785937 -4.796939 1.421993 -5.361903 0 -5.361903
+C -1.421993 -5.361903 -2.785937 -4.796939 -3.791438 -3.791438
+C -4.796939 -2.785937 -5.361903 -1.421993 -5.361903 0
+C -5.361903 1.421993 -4.796939 2.785937 -3.791438 3.791438
+C -2.785937 4.796939 -1.421993 5.361903 0 5.361903
+z
+" style="stroke: #b45c2d"/>
+    </defs>
+    <g clip-path="url(#p2c9f8db7b4)">
+     <use xlink:href="#mfac253ddd9" x="164.800031" y="435.194531" style="fill: #b45c2d; stroke: #b45c2d"/>
+     <use xlink:href="#mfac253ddd9" x="350.795811" y="325.914844" style="fill: #b45c2d; stroke: #b45c2d"/>
+     <use xlink:href="#mfac253ddd9" x="582.283314" y="276.067969" style="fill: #b45c2d; stroke: #b45c2d"/>
+    </g>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; fill: #132d38" transform="translate(175.800031 432.770215)">Raw</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; fill: #132d38" transform="translate(175.800031 448.372754)">20.7%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; fill: #132d38" transform="translate(325.81042 356.491035)">Pooled</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; fill: #132d38" transform="translate(328.245889 372.093574)">65.2%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; fill: #132d38" transform="translate(530.332611 307.64416)">Conservative</text>
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; fill: #132d38" transform="translate(555.733392 323.246699)">85.5%</text>
+   </g>
+  </g>
+  <g id="line2d_18">
+   <path d="M 59.904 56.376
+L 1092.096 56.376
+" style="fill: none; stroke: #d4ddda; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_19">
+   <path d="M 59.904 567
+L 1092.096 567
+" style="fill: none; stroke: #d4ddda; stroke-linecap: square"/>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #007768" x="59.904" y="40.824" transform="rotate(-0 59.904 40.824)">ORBIT TRACKING LAB</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="1092.096" y="40.824" transform="rotate(-0 1092.096 40.824)">POSITION UNCERTAINTY   /   FIG. 03</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 35px; font-family: 'DejaVu Serif', Georgia, serif; text-anchor: start; fill: #132d38" x="59.904" y="116.64" transform="rotate(-0 59.904 116.64)">Wider regions still missed some maneuvers</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 16px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="59.904" y="150.336" transform="rotate(-0 59.904 150.336)">How often did the Bayesian tracker’s nominal 90% region contain the true position one orbit later?</text>
+  </g>
+  <g id="text_21">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="728.064" y="214.488" transform="rotate(-0 728.064 214.488)">WHAT THE POOLED NUMBER HIDES</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 45px; font-family: 'DejaVu Serif', Georgia, serif; text-anchor: start; fill: #007768" x="728.064" y="314.28" transform="rotate(-0 728.064 314.28)">89.8%</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="729.216" y="345.384" transform="rotate(-0 729.216 345.384)">covered across all causes in the primary test</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 45px; font-family: 'DejaVu Serif', Georgia, serif; text-anchor: start; fill: #b45c2d" x="728.064" y="430.92" transform="rotate(-0 728.064 430.92)">69.5%</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="729.216" y="463.32" transform="rotate(-0 729.216 463.32)">covered during maneuvers in that same test</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="59.904" y="592.92" transform="rotate(-0 59.904 592.92)">On fresh orbits, the conservative radius was 6.86 km versus 3.39 km for pooled calibration. Neither reached 90% maneuver coverage.</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="59.904" y="622.08" transform="rotate(-0 59.904 622.08)">Source: LSQ_IOD confirmation.json (plot) and metrics.json (callouts) · 256 maneuvers per sample · equivalent radius means a sphere of the same volume as the ellipsoid.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2c9f8db7b4">
+   <rect x="124.416" y="220.968" width="540.288" height="265.032"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -6,6 +6,8 @@ This is a controlled simulation of orbit **tracking** around an existing referen
 
 ## What worked
 
+[View the benchmark charts](figures/README.md) or [download the three-page PDF](figures/orbit-tracker-figures.pdf).
+
 Each of **256 held-out orbits** appears in three worlds: coast, one faulty sighting, and one impulsive maneuver. The fault and maneuver give exactly the same history, including the alert. Every model gets the same three opportunities at the same unit cost: an early reading from the same telescope, a later one from a second telescope, or one radar range. All are above the local horizon. We score the 3D position one nominal orbital period later. This need not be the next visible station pass.
 
 | Estimator | Best fixed look on validation | Test RMS with that look | Test RMS with adaptive look | False burn alarms / burn recall | Raw / calibrated 90% coverage |
