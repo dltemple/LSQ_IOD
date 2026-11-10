@@ -27,7 +27,7 @@ On **32 other development orbits**, it detected every burn eventually, but only 
 
 Removing all radar readings raised error to **11.115 km** on the same orbits. Lengthening the gap between readings raised median alarm delay to **78.1 seconds**, even though seven burns were detected within two sightings. Gaps make a sighting count look better while the spacecraft travels farther before detection. The [full control scores](reference/controls.json) also cover an unseen oscillating bias, a constant offset, each paid instrument separately, and a different fixed diffusion rate.
 
-The next experiment I'd run is to offer an independent observation earlier in the pass and compare **elapsed time to the first correct burn alarm at the same nonburn false-alarm budget**. These simulations identify a delay; they do not establish that changing the schedule will reduce it.
+The [one earlier sighting study](../cadence/README.md) tests whether a different appointment reduces that delay at the same alarm budget. Its [responsive-radar follow-up](../cadence/responsive.md) separately tests whether the observed evidence can choose a better appointment than the clock.
 
 ## Reproduce or use the tracker
 

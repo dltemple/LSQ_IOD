@@ -1,0 +1,3106 @@
+{
+  "all-routine": {
+    "scores": {
+      "ordinary": {
+        "passes": 256,
+        "rmse_m": 4115.089829523597,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.203163599463855,
+        "raw_hits": 230,
+        "raw_coverage": 0.8984375,
+        "raw_median_radius_m": 328.82055772437167,
+        "calibrated_hits": 230,
+        "calibrated_coverage": 0.8984375,
+        "calibrated_median_radius_m": 330.0169887093694,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3434.6328389102755,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.49295439737319,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 311.9612641924398,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 313.0963517465208,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3459.335517052984,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.297609213474722,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 309.7797336590931,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 310.9068835989845,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4767.778305409375,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.060165298906647,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 345.4530687572818,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 346.71001801308296,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4608.735433174351,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.961925488100853,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 370.69828221140745,
+            "calibrated_hits": 54,
+            "calibrated_coverage": 0.84375,
+            "calibrated_median_radius_m": 372.0470875111507,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 44.16484219263071,
+        "detected_by_30s": 11,
+        "detected_by_60s": 57,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.76587776630198
+      },
+      "early-repeat": {
+        "passes": 256,
+        "rmse_m": 4292.2131430300615,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.613184932377841,
+        "raw_hits": 233,
+        "raw_coverage": 0.91015625,
+        "raw_median_radius_m": 359.69833001227596,
+        "calibrated_hits": 228,
+        "calibrated_coverage": 0.890625,
+        "calibrated_median_radius_m": 347.6885527854532,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3614.388362684178,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.905048112358223,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 327.7077806719902,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 316.7661189711066,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3616.7791436849316,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.709994576230189,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 330.24125609591476,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 319.21500552454654,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4771.690152867898,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.472156832445878,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 388.21977154639717,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 375.2577069986937,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4977.796011823145,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.365540208477078,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 400.073669732775,
+            "calibrated_hits": 53,
+            "calibrated_coverage": 0.828125,
+            "calibrated_median_radius_m": 386.715821650344,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 42.561897547885856,
+        "detected_by_30s": 14,
+        "detected_by_60s": 58,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.36418514499442
+      },
+      "early-other": {
+        "passes": 256,
+        "rmse_m": 4358.713276114467,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.604430062654663,
+        "raw_hits": 238,
+        "raw_coverage": 0.9296875,
+        "raw_median_radius_m": 360.7908073661863,
+        "calibrated_hits": 238,
+        "calibrated_coverage": 0.9296875,
+        "calibrated_median_radius_m": 356.6332221614682,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3618.944583228467,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.900920572282972,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 329.9361265070301,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 326.13409627216504,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3831.45676579874,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.679569502045977,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 329.62405784014055,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 325.8256237392285,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4863.118449634353,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.46606776786507,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 390.792589738369,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 386.2892779686745,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4956.489059169643,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.371162408424633,
+            "raw_hits": 55,
+            "raw_coverage": 0.859375,
+            "raw_median_radius_m": 398.00821196335716,
+            "calibrated_hits": 55,
+            "calibrated_coverage": 0.859375,
+            "calibrated_median_radius_m": 393.421750724239,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 42.76288680048919,
+        "detected_by_30s": 17,
+        "detected_by_60s": 56,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 36.86084697299761
+      },
+      "early-range": {
+        "passes": 256,
+        "rmse_m": 4002.1285821393317,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -11.370029295408605,
+        "raw_hits": 235,
+        "raw_coverage": 0.91796875,
+        "raw_median_radius_m": 350.67652112498916,
+        "calibrated_hits": 235,
+        "calibrated_coverage": 0.91796875,
+        "calibrated_median_radius_m": 351.19440595797045,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3218.672790511874,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.652429803070309,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 326.77854868903006,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 327.2611406046986,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3265.561407340221,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.458086603540345,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 331.10616162418904,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 331.5951446295574,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4562.817389401059,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.223395750062403,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 390.8129876799205,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 391.39014670443186,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4714.348776384102,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.146205024961361,
+            "raw_hits": 52,
+            "raw_coverage": 0.8125,
+            "raw_median_radius_m": 386.2089774270818,
+            "calibrated_hits": 52,
+            "calibrated_coverage": 0.8125,
+            "calibrated_median_radius_m": 386.7793371738052,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 43.04959580597598,
+        "detected_by_30s": 12,
+        "detected_by_60s": 58,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.36418514499442
+      },
+      "late-repeat": {
+        "passes": 256,
+        "rmse_m": 4294.517999011308,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.58865238929576,
+        "raw_hits": 238,
+        "raw_coverage": 0.9296875,
+        "raw_median_radius_m": 340.5919730155182,
+        "calibrated_hits": 237,
+        "calibrated_coverage": 0.92578125,
+        "calibrated_median_radius_m": 337.4496598739393,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3496.457043281655,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.884260063063557,
+            "raw_hits": 62,
+            "raw_coverage": 0.96875,
+            "raw_median_radius_m": 316.58964375626135,
+            "calibrated_hits": 62,
+            "calibrated_coverage": 0.96875,
+            "calibrated_median_radius_m": 313.668776921805,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3588.605488075426,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.69065917272057,
+            "raw_hits": 62,
+            "raw_coverage": 0.96875,
+            "raw_median_radius_m": 317.6960086159926,
+            "calibrated_hits": 62,
+            "calibrated_coverage": 0.96875,
+            "calibrated_median_radius_m": 314.7649344216641,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4986.089349657845,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.451734010182358,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 367.9025671071344,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 364.5082854944298,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4879.257235276494,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.327956311216553,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 380.68626528128834,
+            "calibrated_hits": 53,
+            "calibrated_coverage": 0.828125,
+            "calibrated_median_radius_m": 377.1740408338922,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 43.95475170234258,
+        "detected_by_30s": 11,
+        "detected_by_60s": 58,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.76587776630198
+      },
+      "late-other": {
+        "passes": 256,
+        "rmse_m": 4310.872391919792,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.613501007621437,
+        "raw_hits": 229,
+        "raw_coverage": 0.89453125,
+        "raw_median_radius_m": 330.55982997112767,
+        "calibrated_hits": 230,
+        "calibrated_coverage": 0.8984375,
+        "calibrated_median_radius_m": 331.5810672099853,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3620.8976741052297,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.902711980010565,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 311.6715059595109,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 312.63438928445845,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3641.4857262222904,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.709526450227912,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 311.3652265822375,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 312.3271636823954,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4894.814059596785,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.467844029664564,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 362.7026122631872,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 363.82315196792524,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4899.383652972828,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.373921570582711,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 370.54359086664016,
+            "calibrated_hits": 54,
+            "calibrated_coverage": 0.84375,
+            "calibrated_median_radius_m": 371.68835462588487,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 44.16484219263071,
+        "detected_by_30s": 11,
+        "detected_by_60s": 57,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.76587776630198
+      },
+      "late-range": {
+        "passes": 256,
+        "rmse_m": 4224.063351863724,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -11.361979299176161,
+        "raw_hits": 231,
+        "raw_coverage": 0.90234375,
+        "raw_median_radius_m": 324.43136500478994,
+        "calibrated_hits": 231,
+        "calibrated_coverage": 0.90234375,
+        "calibrated_median_radius_m": 323.6727591621501,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3624.5798208098254,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.645490537893203,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 298.1816294045723,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 297.48440234629805,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3749.819987416403,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.451347990891408,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 302.1509293570447,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 301.4444210317293,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4583.498723873915,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.2139377249578,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 337.19282283278915,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 336.4043773460422,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4812.8635379605,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.137140942962231,
+            "raw_hits": 52,
+            "raw_coverage": 0.8125,
+            "raw_median_radius_m": 351.81832457543715,
+            "calibrated_hits": 52,
+            "calibrated_coverage": 0.8125,
+            "calibrated_median_radius_m": 350.99568081974866,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 43.95475170234258,
+        "detected_by_30s": 11,
+        "detected_by_60s": 58,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.76587776630198
+      },
+      "gru": {
+        "passes": 256,
+        "rmse_m": 4083.9254398154394,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.172018138901741,
+        "raw_hits": 233,
+        "raw_coverage": 0.91015625,
+        "raw_median_radius_m": 349.2014976230578,
+        "calibrated_hits": 232,
+        "calibrated_coverage": 0.90625,
+        "calibrated_median_radius_m": 346.60478892233647,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3367.98659772486,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.601834791132923,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 323.0209832110645,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 320.6189562915662,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3292.2845507901975,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.082504917825036,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 324.7949851448901,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 322.379766511473,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4678.39470105093,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.191115343656751,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 388.04179961492366,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 385.1562692716624,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4758.5648810580915,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.812617502992246,
+            "raw_hits": 53,
+            "raw_coverage": 0.828125,
+            "raw_median_radius_m": 383.40062420863654,
+            "calibrated_hits": 52,
+            "calibrated_coverage": 0.8125,
+            "calibrated_median_radius_m": 380.5496062619174,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 43.41060639498391,
+        "detected_by_30s": 14,
+        "detected_by_60s": 57,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.36418514499442
+      },
+      "transformer": {
+        "passes": 256,
+        "rmse_m": 4278.685127736263,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.483638140606896,
+        "raw_hits": 235,
+        "raw_coverage": 0.91796875,
+        "raw_median_radius_m": 349.92033322974225,
+        "calibrated_hits": 232,
+        "calibrated_coverage": 0.90625,
+        "calibrated_median_radius_m": 343.7981322780576,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3512.4084813635372,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.810068997309166,
+            "raw_hits": 62,
+            "raw_coverage": 0.96875,
+            "raw_median_radius_m": 326.6381738908459,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 320.92331725306906,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3734.6954845462933,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.521911248302056,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 322.2952086590409,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 316.65633647643955,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4797.5369679383075,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.372020672390322,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 389.76319874474757,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 382.94390760992786,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4891.549961746916,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.230551644426045,
+            "raw_hits": 55,
+            "raw_coverage": 0.859375,
+            "raw_median_radius_m": 393.1446298597094,
+            "calibrated_hits": 55,
+            "calibrated_coverage": 0.859375,
+            "calibrated_median_radius_m": 386.2661772563377,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 42.62545481557377,
+        "detected_by_30s": 18,
+        "detected_by_60s": 57,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 39.06329014620802
+      },
+      "trigger-other": {
+        "passes": 256,
+        "rmse_m": 4345.133968594819,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -12.494228219819249,
+        "raw_hits": 233,
+        "raw_coverage": 0.91015625,
+        "raw_median_radius_m": 344.9802094459501,
+        "calibrated_hits": 232,
+        "calibrated_coverage": 0.90625,
+        "calibrated_median_radius_m": 342.31343998040154,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3658.9884008392955,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.899357844275398,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 329.9361265070301,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 327.3856509618868,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3834.827296725841,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.491076130139431,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 317.39549213188593,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 314.9419583240207,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4879.668269596345,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.467267917283129,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 390.792589738369,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 387.7716809524689,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4859.577953449324,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -12.119210987579038,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 384.9514770458045,
+            "calibrated_hits": 53,
+            "calibrated_coverage": 0.828125,
+            "calibrated_median_radius_m": 381.97572128766325,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 43.12192737244324,
+        "detected_by_30s": 16,
+        "detected_by_60s": 56,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 39.06329014620802
+      },
+      "trigger-range": {
+        "passes": 256,
+        "rmse_m": 4079.630561994893,
+        "sightings": 4608,
+        "mean_nll_per_sighting": -11.617093961383043,
+        "raw_hits": 232,
+        "raw_coverage": 0.90625,
+        "raw_median_radius_m": 344.55696253879074,
+        "calibrated_hits": 232,
+        "calibrated_coverage": 0.90625,
+        "calibrated_median_radius_m": 346.24314722495444,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 3239.313072866578,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.729282045609661,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 326.77854868903006,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 328.3777297954174,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 3549.270205979257,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.928627724642308,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 319.26274383110945,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 320.82514427005,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 4569.726045768991,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.243094977019508,
+            "raw_hits": 61,
+            "raw_coverage": 0.953125,
+            "raw_median_radius_m": 390.8129876799205,
+            "calibrated_hits": 61,
+            "calibrated_coverage": 0.953125,
+            "calibrated_median_radius_m": 392.7255390041608,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 4754.017014796563,
+            "sightings": 1152,
+            "mean_nll_per_sighting": -11.567371098260697,
+            "raw_hits": 53,
+            "raw_coverage": 0.828125,
+            "raw_median_radius_m": 382.34292641226455,
+            "calibrated_hits": 53,
+            "calibrated_coverage": 0.828125,
+            "calibrated_median_radius_m": 384.21402715168665,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 43.04959580597598,
+        "detected_by_30s": 12,
+        "detected_by_60s": 58,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.36418514499442
+      }
+    },
+    "vs_ordinary": {
+      "early-repeat": {
+        "orbits": 64,
+        "saving_s": 1.60294464474485,
+        "paired95_s": [
+          0.3702429788802761,
+          3.037388237578171
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0430423929596138,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "early-other": {
+        "orbits": 64,
+        "saving_s": 1.4019553921415078,
+        "paired95_s": [
+          -0.8437787956761158,
+          3.0726320437160344
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0592024613516333,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-range": {
+        "orbits": 64,
+        "saving_s": 1.115246386654722,
+        "paired95_s": [
+          0.423484895174188,
+          1.9843130519042769
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.97254950631361,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-repeat": {
+        "orbits": 64,
+        "saving_s": 0.21009049028812887,
+        "paired95_s": [
+          0.0,
+          0.6302714708643866
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0436024915423254,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0475767408506027,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-range": {
+        "orbits": 64,
+        "saving_s": 0.21009049028812887,
+        "paired95_s": [
+          0.0,
+          0.6302714708643866
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0264814443559167,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "gru": {
+        "orbits": 64,
+        "saving_s": 0.7542357976467888,
+        "paired95_s": [
+          -0.6004641886130329,
+          2.2388919402306096
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9924268020871454,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "transformer": {
+        "orbits": 64,
+        "saving_s": 1.539387377056933,
+        "paired95_s": [
+          -0.8620967005289137,
+          3.469782971523092
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0397549761949196,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-other": {
+        "orbits": 64,
+        "saving_s": 1.0429148201874652,
+        "paired95_s": [
+          -1.0970304143569642,
+          2.574010918478376
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.055902580162595,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-range": {
+        "orbits": 64,
+        "saving_s": 1.115246386654722,
+        "paired95_s": [
+          0.423484895174188,
+          1.9843130519042769
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9913831121560696,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      }
+    },
+    "factorial": {
+      "late-repeat_to_early-repeat": {
+        "orbits": 64,
+        "saving_s": 1.3928541544567212,
+        "paired95_s": [
+          0.2032140126156905,
+          2.738299885196963
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9994633027544005,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-other_to_early-other": {
+        "orbits": 64,
+        "saving_s": 1.4019553921415078,
+        "paired95_s": [
+          -0.8437787956761158,
+          3.0726320437160344
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0110977268277175,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-range_to_early-range": {
+        "orbits": 64,
+        "saving_s": 0.9051558963665932,
+        "paired95_s": [
+          0.33680547970095587,
+          1.691201391748124
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9474594125993704,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "early-repeat_to_early-other": {
+        "orbits": 64,
+        "saving_s": -0.20098925260334244,
+        "paired95_s": [
+          -2.518166667172187,
+          1.591944646933438
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0154932038247895,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-repeat_to_late-other": {
+        "orbits": 64,
+        "saving_s": -0.21009049028812887,
+        "paired95_s": [
+          -0.6302714708643866,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0038082022038908,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      }
+    },
+    "common_threshold_factorial": {
+      "late-repeat_to_early-repeat": {
+        "orbits": 64,
+        "saving_s": 0.12140235212333605,
+        "paired95_s": [
+          -1.2824526327487533,
+          1.5631289507639294
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9994633027544005,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other_to_early-other": {
+        "orbits": 64,
+        "saving_s": 1.9939716401106038,
+        "paired95_s": [
+          1.0359535186830366,
+          2.963380015401879
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0110977268277175,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-range_to_early-range": {
+        "orbits": 64,
+        "saving_s": 1.1400402086588564,
+        "paired95_s": [
+          0.4524054364583504,
+          2.010728116956889
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9474594125993704,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "early-repeat_to_early-other": {
+        "orbits": 64,
+        "saving_s": 1.8725692879872677,
+        "paired95_s": [
+          0.13700878075382808,
+          3.49753491150294
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0154932038247895,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-repeat_to_late-other": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0038082022038908,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      }
+    },
+    "threshold_attribution": {
+      "early-other": {
+        "at_ordinary_threshold": {
+          "orbits": 64,
+          "saving_s": 0.576255514136289,
+          "paired95_s": [
+            -1.5214741410458918,
+            1.9726008509332105
+          ],
+          "false_alarms_gained": 0,
+          "false_alarms_lost": 0,
+          "rmse_ratio": 1.0592024613516333,
+          "criteria": {
+            "saving_at_least_3s": false,
+            "interval_above_zero": false,
+            "no_extra_false_alarms": true,
+            "rmse_within_5pct": false
+          },
+          "beats_simple": false,
+          "passed": false
+        },
+        "threshold_contribution_s": 0.8256998780052188
+      },
+      "early-range": {
+        "at_ordinary_threshold": {
+          "orbits": 64,
+          "saving_s": 1.115246386654722,
+          "paired95_s": [
+            0.423484895174188,
+            1.9843130519042769
+          ],
+          "false_alarms_gained": 0,
+          "false_alarms_lost": 0,
+          "rmse_ratio": 0.97254950631361,
+          "criteria": {
+            "saving_at_least_3s": false,
+            "interval_above_zero": true,
+            "no_extra_false_alarms": true,
+            "rmse_within_5pct": true
+          },
+          "beats_simple": true,
+          "passed": false
+        },
+        "threshold_contribution_s": 0.0
+      }
+    },
+    "vs_best_simple": {
+      "gru": {
+        "orbits": 64,
+        "saving_s": -0.36101058900793315,
+        "paired95_s": [
+          -1.615642518329149,
+          0.9565006593690171
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0204383382485884,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "transformer": {
+        "orbits": 64,
+        "saving_s": 0.4241409904022111,
+        "paired95_s": [
+          -1.9207906905466086,
+          2.456521258727862
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0691023638848451,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      }
+    },
+    "common_threshold": {
+      "early-repeat": {
+        "orbits": 64,
+        "saving_s": 0.12140235212333605,
+        "paired95_s": [
+          -1.2824526327487533,
+          1.5631289507639294
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0430423929596138,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-other": {
+        "orbits": 64,
+        "saving_s": 1.9939716401106038,
+        "paired95_s": [
+          1.0359535186830366,
+          2.963380015401879
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0592024613516333,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-range": {
+        "orbits": 64,
+        "saving_s": 1.1400402086588564,
+        "paired95_s": [
+          0.4524054364583504,
+          2.010728116956889
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.97254950631361,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-repeat": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0436024915423254,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0475767408506027,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-range": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0264814443559167,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "gru": {
+        "orbits": 64,
+        "saving_s": 1.3512039920907624,
+        "paired95_s": [
+          0.0016586438889939993,
+          2.790865090997221
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9924268020871454,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "transformer": {
+        "orbits": 64,
+        "saving_s": 1.106458169915602,
+        "paired95_s": [
+          -0.2767621564673786,
+          2.476197961974003
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0397549761949196,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-other": {
+        "orbits": 64,
+        "saving_s": 1.9939716401106038,
+        "paired95_s": [
+          1.0359535186830366,
+          2.963380015401879
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.055902580162595,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-range": {
+        "orbits": 64,
+        "saving_s": 1.1400402086588564,
+        "paired95_s": [
+          0.4524054364583504,
+          2.010728116956889
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9913831121560696,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      }
+    },
+    "action_counts": {
+      "gru": [
+        30,
+        93,
+        49,
+        84
+      ],
+      "transformer": [
+        30,
+        90,
+        114,
+        22
+      ],
+      "trigger-other": [
+        74,
+        0,
+        182,
+        0
+      ],
+      "trigger-range": [
+        74,
+        0,
+        0,
+        182
+      ]
+    }
+  },
+  "without-routine-radar": {
+    "scores": {
+      "ordinary": {
+        "passes": 256,
+        "rmse_m": 8427.022054557558,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -15.727562304378967,
+        "raw_hits": 213,
+        "raw_coverage": 0.83203125,
+        "raw_median_radius_m": 423.80713952278603,
+        "calibrated_hits": 213,
+        "calibrated_coverage": 0.83203125,
+        "calibrated_median_radius_m": 425.34918420787943,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6285.978560834619,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.063279557663936,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 396.63077726245785,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 398.07393931657225,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 6344.470207632645,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.830175229967088,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 397.0690295311773,
+            "calibrated_hits": 54,
+            "calibrated_coverage": 0.84375,
+            "calibrated_median_radius_m": 398.51378618934314,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 10654.928383846378,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.568197307417162,
+            "raw_hits": 52,
+            "raw_coverage": 0.8125,
+            "raw_median_radius_m": 463.85111473914475,
+            "calibrated_hits": 52,
+            "calibrated_coverage": 0.8125,
+            "calibrated_median_radius_m": 465.5388615453066,
+            "alarmed_passes": 61
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 9527.091648782014,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.44859712246768,
+            "raw_hits": 51,
+            "raw_coverage": 0.796875,
+            "raw_median_radius_m": 496.69222306904385,
+            "calibrated_hits": 51,
+            "calibrated_coverage": 0.796875,
+            "calibrated_median_radius_m": 498.49946398427073,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 49.388398437684586,
+        "detected_by_30s": 8,
+        "detected_by_60s": 52,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 1,
+        "missed_burns": 3,
+        "median_detection_delay_s": 41.30880326392093
+      },
+      "early-repeat": {
+        "passes": 256,
+        "rmse_m": 9114.877353540562,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -16.230729361144263,
+        "raw_hits": 224,
+        "raw_coverage": 0.875,
+        "raw_median_radius_m": 498.30017072915746,
+        "calibrated_hits": 217,
+        "calibrated_coverage": 0.84765625,
+        "calibrated_median_radius_m": 481.6626899759366,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6581.468977446706,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.563122494798858,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 447.9300624713426,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 432.9743626122578,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 6919.6902626123565,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.332249275458587,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 452.3639046522031,
+            "calibrated_hits": 55,
+            "calibrated_coverage": 0.859375,
+            "calibrated_median_radius_m": 437.2601655824575,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 10847.749621738982,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.074746123128442,
+            "raw_hits": 57,
+            "raw_coverage": 0.890625,
+            "raw_median_radius_m": 536.2200897703283,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 518.3165209034148,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 11110.915245506221,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.952799551191166,
+            "raw_hits": 49,
+            "raw_coverage": 0.765625,
+            "raw_median_radius_m": 592.0717808676234,
+            "calibrated_hits": 49,
+            "calibrated_coverage": 0.765625,
+            "calibrated_median_radius_m": 572.3034094374149,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 48.814039688648606,
+        "detected_by_30s": 11,
+        "detected_by_60s": 51,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.16639147288477
+      },
+      "early-other": {
+        "passes": 256,
+        "rmse_m": 9203.185053645842,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -16.222895857011142,
+        "raw_hits": 222,
+        "raw_coverage": 0.8671875,
+        "raw_median_radius_m": 497.4338497641522,
+        "calibrated_hits": 222,
+        "calibrated_coverage": 0.8671875,
+        "calibrated_median_radius_m": 491.7016537883098,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6707.88613852338,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.56124807595396,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 439.89866213193676,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 434.8294748579973,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 7417.33016791429,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.301444961554555,
+            "raw_hits": 57,
+            "raw_coverage": 0.890625,
+            "raw_median_radius_m": 442.8060525606676,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 437.70336187371413,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 11081.03656511998,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.070963355274856,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 542.1959764250607,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 535.9479625521502,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 10769.984489395953,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.9579270352612,
+            "raw_hits": 51,
+            "raw_coverage": 0.796875,
+            "raw_median_radius_m": 584.2199553045297,
+            "calibrated_hits": 51,
+            "calibrated_coverage": 0.796875,
+            "calibrated_median_radius_m": 577.4876766741323,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 46.16404472817377,
+        "detected_by_30s": 11,
+        "detected_by_60s": 54,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.842966168072564
+      },
+      "early-range": {
+        "passes": 256,
+        "rmse_m": 7271.793703196911,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -14.727205753457286,
+        "raw_hits": 225,
+        "raw_coverage": 0.87890625,
+        "raw_median_radius_m": 452.1443672566142,
+        "calibrated_hits": 225,
+        "calibrated_coverage": 0.87890625,
+        "calibrated_median_radius_m": 452.81210146753006,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 5475.477563342903,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.05249915779329,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 409.283618134133,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 409.8880548883799,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 5903.663529321582,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.823554685011239,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 425.2781839333728,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 425.90624172449714,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 8581.351680873882,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.564223805314649,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 512.4837502115693,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 513.2405946120227,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 8546.475318075089,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.468545365709959,
+            "raw_hits": 48,
+            "raw_coverage": 0.75,
+            "raw_median_radius_m": 508.4686529568872,
+            "calibrated_hits": 48,
+            "calibrated_coverage": 0.75,
+            "calibrated_median_radius_m": 509.219567795919,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 46.70529863446292,
+        "detected_by_30s": 9,
+        "detected_by_60s": 54,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.028140596540936
+      },
+      "late-repeat": {
+        "passes": 256,
+        "rmse_m": 9211.407205919897,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -16.202355017842574,
+        "raw_hits": 215,
+        "raw_coverage": 0.83984375,
+        "raw_median_radius_m": 472.85141202110754,
+        "calibrated_hits": 215,
+        "calibrated_coverage": 0.83984375,
+        "calibrated_median_radius_m": 468.4888687912929,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6714.127357348043,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.540557548414554,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 410.6333835357269,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 406.8448659554945,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 7133.526711123182,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.311645155509545,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 417.9188191896463,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 414.06308593197224,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 11010.625211648772,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.04844916832998,
+            "raw_hits": 55,
+            "raw_coverage": 0.859375,
+            "raw_median_radius_m": 514.4636911795263,
+            "calibrated_hits": 55,
+            "calibrated_coverage": 0.859375,
+            "calibrated_median_radius_m": 509.71723164512923,
+            "alarmed_passes": 61
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 11054.388892774628,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.908768199116215,
+            "raw_hits": 48,
+            "raw_coverage": 0.75,
+            "raw_median_radius_m": 558.5285035506286,
+            "calibrated_hits": 48,
+            "calibrated_coverage": 0.75,
+            "calibrated_median_radius_m": 553.3755005567101,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 49.20561150272029,
+        "detected_by_30s": 8,
+        "detected_by_60s": 52,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 1,
+        "missed_burns": 3,
+        "median_detection_delay_s": 41.30880326392093
+      },
+      "late-other": {
+        "passes": 256,
+        "rmse_m": 9019.5806715995,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -16.23003323248464,
+        "raw_hits": 225,
+        "raw_coverage": 0.87890625,
+        "raw_median_radius_m": 463.8926399387767,
+        "calibrated_hits": 225,
+        "calibrated_coverage": 0.87890625,
+        "calibrated_median_radius_m": 465.3257978599277,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6626.35052695272,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.561914324840885,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 406.3687310911115,
+            "calibrated_hits": 60,
+            "calibrated_coverage": 0.9375,
+            "calibrated_median_radius_m": 407.62417365633127,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 6993.357912444107,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.3329671182902,
+            "raw_hits": 57,
+            "raw_coverage": 0.890625,
+            "raw_median_radius_m": 413.78858510671313,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 415.066950696876,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 10825.507052957304,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.065701038002533,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 512.2774100816039,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 513.8600487459769,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 10742.632955413941,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.959550448804938,
+            "raw_hits": 52,
+            "raw_coverage": 0.8125,
+            "raw_median_radius_m": 536.6767213080617,
+            "calibrated_hits": 52,
+            "calibrated_coverage": 0.8125,
+            "calibrated_median_radius_m": 538.3347396252773,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 49.38839843768458,
+        "detected_by_30s": 8,
+        "detected_by_60s": 52,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.258631550430366
+      },
+      "late-range": {
+        "passes": 256,
+        "rmse_m": 6535.05056691322,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -14.702700055430645,
+        "raw_hits": 216,
+        "raw_coverage": 0.84375,
+        "raw_median_radius_m": 384.41695514471155,
+        "calibrated_hits": 216,
+        "calibrated_coverage": 0.84375,
+        "calibrated_median_radius_m": 383.5180872187381,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 5838.167207889394,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.036393964699892,
+            "raw_hits": 57,
+            "raw_coverage": 0.890625,
+            "raw_median_radius_m": 355.23563691865286,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 354.40500258810226,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 5961.781220351908,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.803544515610012,
+            "raw_hits": 55,
+            "raw_coverage": 0.859375,
+            "raw_median_radius_m": 362.39855471411994,
+            "calibrated_hits": 55,
+            "calibrated_coverage": 0.859375,
+            "calibrated_median_radius_m": 361.5511715982295,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 7410.23875415987,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.536591325042368,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 398.1082079819365,
+            "calibrated_hits": 54,
+            "calibrated_coverage": 0.84375,
+            "calibrated_median_radius_m": 397.17732630662897,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 6803.592697111038,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.434270416370305,
+            "raw_hits": 50,
+            "raw_coverage": 0.78125,
+            "raw_median_radius_m": 444.58062822747905,
+            "calibrated_hits": 50,
+            "calibrated_coverage": 0.78125,
+            "calibrated_median_radius_m": 443.54108181342355,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 49.20561150272029,
+        "detected_by_30s": 8,
+        "detected_by_60s": 52,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.258631550430366
+      },
+      "gru": {
+        "passes": 256,
+        "rmse_m": 8459.237984469439,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -15.8596541212275,
+        "raw_hits": 225,
+        "raw_coverage": 0.87890625,
+        "raw_median_radius_m": 484.8165421759503,
+        "calibrated_hits": 223,
+        "calibrated_coverage": 0.87109375,
+        "calibrated_median_radius_m": 481.2113819979695,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6210.888395081229,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.34898576575076,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 428.0515562977228,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 424.8685080915682,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 6676.074723693234,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.81334667256892,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 437.96091173861663,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 434.7041762497125,
+            "alarmed_passes": 0
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 9910.538468016974,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.699437112910948,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 537.5950186578891,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 533.5973907212523,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 10240.651737708284,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.576846933679368,
+            "raw_hits": 47,
+            "raw_coverage": 0.734375,
+            "raw_median_radius_m": 558.5035861644046,
+            "calibrated_hits": 47,
+            "calibrated_coverage": 0.734375,
+            "calibrated_median_radius_m": 554.3504793437041,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 0,
+        "capped_mean_s": 49.50019420120034,
+        "detected_by_30s": 9,
+        "detected_by_60s": 52,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.23131381285323
+      },
+      "transformer": {
+        "passes": 256,
+        "rmse_m": 8297.693204666946,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -15.85165666761147,
+        "raw_hits": 226,
+        "raw_coverage": 0.8828125,
+        "raw_median_radius_m": 482.0504758729926,
+        "calibrated_hits": 224,
+        "calibrated_coverage": 0.875,
+        "calibrated_median_radius_m": 473.61652790857966,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 5767.83156281941,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.182709154283323,
+            "raw_hits": 60,
+            "raw_coverage": 0.9375,
+            "raw_median_radius_m": 422.6919030499058,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 415.29649179376,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 6801.186734247171,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.999861113939781,
+            "raw_hits": 57,
+            "raw_coverage": 0.890625,
+            "raw_median_radius_m": 425.9564236884013,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 418.5038964276629,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 9825.965568823302,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.669133873458474,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 536.7901045226951,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 527.3984328286524,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 9966.605680182576,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.554922528764306,
+            "raw_hits": 51,
+            "raw_coverage": 0.796875,
+            "raw_median_radius_m": 557.3016730197569,
+            "calibrated_hits": 51,
+            "calibrated_coverage": 0.796875,
+            "calibrated_median_radius_m": 547.5511312280146,
+            "alarmed_passes": 1
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 2,
+        "capped_mean_s": 46.080035168282734,
+        "detected_by_30s": 11,
+        "detected_by_60s": 54,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 40.56475306958284
+      },
+      "trigger-other": {
+        "passes": 256,
+        "rmse_m": 8996.81784626794,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -16.10546577342156,
+        "raw_hits": 218,
+        "raw_coverage": 0.8515625,
+        "raw_median_radius_m": 482.89088329860056,
+        "calibrated_hits": 218,
+        "calibrated_coverage": 0.8515625,
+        "calibrated_median_radius_m": 479.15803536265474,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 6708.032402325277,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.55772730716416,
+            "raw_hits": 57,
+            "raw_coverage": 0.890625,
+            "raw_median_radius_m": 439.89866213193676,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 436.49815309406137,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 7093.871361242602,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.09773166434088,
+            "raw_hits": 54,
+            "raw_coverage": 0.84375,
+            "raw_median_radius_m": 422.759784335389,
+            "calibrated_hits": 54,
+            "calibrated_coverage": 0.84375,
+            "calibrated_median_radius_m": 419.4917624220794,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 11081.163394565581,
+            "sightings": 960,
+            "mean_nll_per_sighting": -16.071820922171568,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 542.1959764250607,
+            "calibrated_hits": 56,
+            "calibrated_coverage": 0.875,
+            "calibrated_median_radius_m": 538.0046876650597,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 10279.009371439312,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.694583200009628,
+            "raw_hits": 51,
+            "raw_coverage": 0.796875,
+            "raw_median_radius_m": 526.6009807701117,
+            "calibrated_hits": 51,
+            "calibrated_coverage": 0.796875,
+            "calibrated_median_radius_m": 522.5302446015036,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 46.6254721664221,
+        "detected_by_30s": 10,
+        "detected_by_60s": 54,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.028140596540936
+      },
+      "trigger-range": {
+        "passes": 256,
+        "rmse_m": 7314.592442921701,
+        "sightings": 3840,
+        "mean_nll_per_sighting": -14.998900313246065,
+        "raw_hits": 223,
+        "raw_coverage": 0.87109375,
+        "raw_median_radius_m": 450.4586117584164,
+        "calibrated_hits": 224,
+        "calibrated_coverage": 0.875,
+        "calibrated_median_radius_m": 452.6630554222477,
+        "by_mode": {
+          "coast": {
+            "passes": 64,
+            "rmse_m": 5463.746120737593,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.121122165860523,
+            "raw_hits": 59,
+            "raw_coverage": 0.921875,
+            "raw_median_radius_m": 407.94025800483587,
+            "calibrated_hits": 59,
+            "calibrated_coverage": 0.921875,
+            "calibrated_median_radius_m": 409.9366263581237,
+            "alarmed_passes": 0
+          },
+          "outlier": {
+            "passes": 64,
+            "rmse_m": 6047.108255646211,
+            "sightings": 960,
+            "mean_nll_per_sighting": -15.316161507871218,
+            "raw_hits": 56,
+            "raw_coverage": 0.875,
+            "raw_median_radius_m": 405.75877222769884,
+            "calibrated_hits": 57,
+            "calibrated_coverage": 0.890625,
+            "calibrated_median_radius_m": 407.74446487766204,
+            "alarmed_passes": 1
+          },
+          "burn": {
+            "passes": 64,
+            "rmse_m": 8579.361036128978,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.587469989016475,
+            "raw_hits": 58,
+            "raw_coverage": 0.90625,
+            "raw_median_radius_m": 512.4837502115693,
+            "calibrated_hits": 58,
+            "calibrated_coverage": 0.90625,
+            "calibrated_median_radius_m": 514.991731025967,
+            "alarmed_passes": 60
+          },
+          "drift": {
+            "passes": 64,
+            "rmse_m": 8601.603031328597,
+            "sightings": 960,
+            "mean_nll_per_sighting": -14.970847590236044,
+            "raw_hits": 50,
+            "raw_coverage": 0.78125,
+            "raw_median_radius_m": 503.85637262950524,
+            "calibrated_hits": 50,
+            "calibrated_coverage": 0.78125,
+            "calibrated_median_radius_m": 506.322132988239,
+            "alarmed_passes": 0
+          }
+        },
+        "orbits": 64,
+        "burn_n": 64,
+        "nonburn_n": 192,
+        "false_alarms": 1,
+        "capped_mean_s": 46.70529863446292,
+        "detected_by_30s": 9,
+        "detected_by_60s": 54,
+        "early_burn_alarms": 0,
+        "detected_within_120s": 60,
+        "detected_after_120s": 0,
+        "missed_burns": 4,
+        "median_detection_delay_s": 41.028140596540936
+      }
+    },
+    "vs_ordinary": {
+      "early-repeat": {
+        "orbits": 64,
+        "saving_s": 0.5743587490359748,
+        "paired95_s": [
+          -1.7476744646967337,
+          2.5782173181925088
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0816249553554917,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-other": {
+        "orbits": 64,
+        "saving_s": 3.2243537095108077,
+        "paired95_s": [
+          1.6923305045523893,
+          4.908096095742693
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0921040664262311,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-range": {
+        "orbits": 64,
+        "saving_s": 2.6830998032216558,
+        "paired95_s": [
+          0.42186931470499495,
+          5.539381723849997
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.8629138094238322,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-repeat": {
+        "orbits": 64,
+        "saving_s": 0.18278693496429543,
+        "paired95_s": [
+          0.0,
+          0.5483608048928863
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.093079755373148,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0703164905948563,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-range": {
+        "orbits": 64,
+        "saving_s": 0.18278693496429543,
+        "paired95_s": [
+          0.0,
+          0.5483608048928863
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.775487535763466,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "gru": {
+        "orbits": 64,
+        "saving_s": -0.11179576351576381,
+        "paired95_s": [
+          -2.532166403366769,
+          2.077882126833893
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 1,
+        "rmse_ratio": 1.0038229317193323,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "transformer": {
+        "orbits": 64,
+        "saving_s": 3.30836326940185,
+        "paired95_s": [
+          1.6510521237056843,
+          5.444984682808076
+        ],
+        "false_alarms_gained": 1,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9846530780323914,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": false,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-other": {
+        "orbits": 64,
+        "saving_s": 2.7629262712624802,
+        "paired95_s": [
+          1.4239064325844952,
+          4.173053742784545
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0676153198628717,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-range": {
+        "orbits": 64,
+        "saving_s": 2.6830998032216558,
+        "paired95_s": [
+          0.42186931470499495,
+          5.539381723849997
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.8679925595977022,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      }
+    },
+    "factorial": {
+      "late-repeat_to_early-repeat": {
+        "orbits": 64,
+        "saving_s": 0.3915718140716794,
+        "paired95_s": [
+          -1.8321787505572804,
+          2.4638327305490337
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9895206182702141,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other_to_early-other": {
+        "orbits": 64,
+        "saving_s": 3.2243537095108077,
+        "paired95_s": [
+          1.6923305045523893,
+          4.908096095742693
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0203561993324666,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": true
+      },
+      "late-range_to_early-range": {
+        "orbits": 64,
+        "saving_s": 2.5003128682573603,
+        "paired95_s": [
+          0.00787942081169693,
+          5.480178176894946
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.1127371745237598,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-repeat_to_early-other": {
+        "orbits": 64,
+        "saving_s": 2.6499949604748325,
+        "paired95_s": [
+          0.26560152556950595,
+          5.178649772700734
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0096883037127184,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-repeat_to_late-other": {
+        "orbits": 64,
+        "saving_s": -0.18278693496429543,
+        "paired95_s": [
+          -0.5483608048928863,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9791751108129152,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      }
+    },
+    "common_threshold_factorial": {
+      "late-repeat_to_early-repeat": {
+        "orbits": 64,
+        "saving_s": 1.4031637794160103,
+        "paired95_s": [
+          -0.5618362490053654,
+          3.3609414683912484
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9895206182702141,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other_to_early-other": {
+        "orbits": 64,
+        "saving_s": 2.7641771385718563,
+        "paired95_s": [
+          1.0266478716687468,
+          4.607406910348269
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0203561993324666,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": false
+      },
+      "late-range_to_early-range": {
+        "orbits": 64,
+        "saving_s": 6.282607438190879,
+        "paired95_s": [
+          2.955715549220156,
+          10.387304595321197
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.1127371745237598,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-repeat_to_early-other": {
+        "orbits": 64,
+        "saving_s": 1.3610133591558462,
+        "paired95_s": [
+          -0.9291614555722074,
+          3.5998182701252746
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0096883037127184,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-repeat_to_late-other": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9791751108129152,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      }
+    },
+    "threshold_attribution": {
+      "early-other": {
+        "at_ordinary_threshold": {
+          "orbits": 64,
+          "saving_s": 2.029942922020619,
+          "paired95_s": [
+            0.8909195513992035,
+            3.3952502502004873
+          ],
+          "false_alarms_gained": 0,
+          "false_alarms_lost": 0,
+          "rmse_ratio": 1.0921040664262311,
+          "criteria": {
+            "saving_at_least_3s": false,
+            "interval_above_zero": true,
+            "no_extra_false_alarms": true,
+            "rmse_within_5pct": false
+          },
+          "beats_simple": false,
+          "passed": false
+        },
+        "threshold_contribution_s": 1.1944107874901886
+      },
+      "early-range": {
+        "at_ordinary_threshold": {
+          "orbits": 64,
+          "saving_s": 2.6830998032216558,
+          "paired95_s": [
+            0.42186931470499495,
+            5.539381723849997
+          ],
+          "false_alarms_gained": 0,
+          "false_alarms_lost": 0,
+          "rmse_ratio": 0.8629138094238322,
+          "criteria": {
+            "saving_at_least_3s": false,
+            "interval_above_zero": true,
+            "no_extra_false_alarms": true,
+            "rmse_within_5pct": true
+          },
+          "beats_simple": true,
+          "passed": false
+        },
+        "threshold_contribution_s": 0.0
+      }
+    },
+    "vs_best_simple": {
+      "gru": {
+        "orbits": 64,
+        "saving_s": -2.79489556673742,
+        "paired95_s": [
+          -6.012240486893106,
+          -0.13168237457953413
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 1,
+        "rmse_ratio": 1.1632945501122356,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "transformer": {
+        "orbits": 64,
+        "saving_s": 0.6252634661801941,
+        "paired95_s": [
+          -2.0605510287817674,
+          2.9721056417224516
+        ],
+        "false_alarms_gained": 1,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.14107929120968,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": false,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      }
+    },
+    "common_threshold": {
+      "early-repeat": {
+        "orbits": 64,
+        "saving_s": 1.4031637794160103,
+        "paired95_s": [
+          -0.5618362490053654,
+          3.3609414683912484
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0816249553554917,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-other": {
+        "orbits": 64,
+        "saving_s": 2.7641771385718563,
+        "paired95_s": [
+          1.0266478716687468,
+          4.607406910348269
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0921040664262311,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "early-range": {
+        "orbits": 64,
+        "saving_s": 6.282607438190879,
+        "paired95_s": [
+          2.955715549220156,
+          10.387304595321197
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.8629138094238322,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": true
+      },
+      "late-repeat": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.093079755373148,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-other": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0703164905948563,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "late-range": {
+        "orbits": 64,
+        "saving_s": 0.0,
+        "paired95_s": [
+          0.0,
+          0.0
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.775487535763466,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": false,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "gru": {
+        "orbits": 64,
+        "saving_s": 3.899705777520544,
+        "paired95_s": [
+          1.4456173629475446,
+          7.175879809405782
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0038229317193323,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": true
+      },
+      "transformer": {
+        "orbits": 64,
+        "saving_s": 4.863606558786248,
+        "paired95_s": [
+          2.2324594435033096,
+          8.276597407614643
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.9846530780323914,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": true
+      },
+      "trigger-other": {
+        "orbits": 64,
+        "saving_s": 2.3027497003235293,
+        "paired95_s": [
+          0.7854064827035359,
+          3.986984655336113
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 1.0676153198628717,
+        "criteria": {
+          "saving_at_least_3s": false,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": false
+        },
+        "beats_simple": false,
+        "passed": false
+      },
+      "trigger-range": {
+        "orbits": 64,
+        "saving_s": 6.282607438190879,
+        "paired95_s": [
+          2.955715549220156,
+          10.387304595321197
+        ],
+        "false_alarms_gained": 0,
+        "false_alarms_lost": 0,
+        "rmse_ratio": 0.8679925595977022,
+        "criteria": {
+          "saving_at_least_3s": true,
+          "interval_above_zero": true,
+          "no_extra_false_alarms": true,
+          "rmse_within_5pct": true
+        },
+        "beats_simple": true,
+        "passed": true
+      }
+    },
+    "action_counts": {
+      "gru": [
+        24,
+        139,
+        37,
+        56
+      ],
+      "transformer": [
+        43,
+        52,
+        101,
+        60
+      ],
+      "trigger-other": [
+        67,
+        0,
+        189,
+        0
+      ],
+      "trigger-range": [
+        67,
+        0,
+        0,
+        189
+      ]
+    }
+  }
+}

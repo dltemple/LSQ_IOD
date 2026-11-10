@@ -152,11 +152,26 @@ def main(argv=None):
     bias.add_argument("--epochs", type=_positive, default=24)
     blind = commands.add_parser("blind", help="reproduce the blind pilot, stress checks and interactive pass")
     blind.add_argument("--output", type=Path, required=True)
+    cadence = commands.add_parser("cadence", help="test when to buy one sighting for earlier burn detection")
+    cadence.add_argument("--output", type=Path, required=True)
+    cadence.add_argument("--models", type=Path, help="replay frozen schedulers and alarm thresholds")
+    radar = commands.add_parser("radar", help="test a radar request six seconds after a suspicious reading")
+    radar.add_argument("--output", type=Path, required=True)
+    radar.add_argument("--settings", type=Path, help="replay the frozen rule and alarm thresholds")
     commands.add_parser("replay", help="check prefix-only predictions on the two published passes")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
             _run(args)
+        elif args.command == "radar":
+            from .responsive_experiment import run as run_radar
+
+            run_radar(args.output, settings=args.settings)
+        elif args.command == "cadence":
+            _torch()
+            from .cadence_experiment import run as run_cadence
+
+            run_cadence(args.output, models=args.models)
         elif args.command == "blind":
             from .blind_experiment import run as run_blind
 

@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1152 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Burn evidence shortened detection versus randomized radar slots</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Burn evidence shortened detection versus randomized radar slots</dc:title>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648
+L 1152 648
+L 1152 0
+L 0 0
+z
+" style="fill: #faf9f5"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 301.824 460.08
+L 669.312 460.08
+L 669.312 233.28
+L 301.824 233.28
+L 301.824 460.08
+z
+" style="fill: none"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="320.470817" y="474.437422" transform="rotate(-0 320.470817 474.437422)">−1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="390.37307" y="474.437422" transform="rotate(-0 390.37307 474.437422)">0</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="460.275322" y="474.437422" transform="rotate(-0 460.275322 474.437422)">1</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="530.177575" y="474.437422" transform="rotate(-0 530.177575 474.437422)">2</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #485f68" x="600.079828" y="474.437422" transform="rotate(-0 600.079828 474.437422)">3</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_6">
+    <path d="M 390.37307 460.08
+L 390.37307 233.28
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #a3b3b2; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 600.079828 291.6
+L 600.079828 242.352
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke-dasharray: 3.9,3.9; stroke-dashoffset: 0; stroke: #007568; stroke-width: 1.3"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 496.26806 248.832
+L 604.81828 248.832
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #42649a; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 467.534997 274.752
+L 559.872441 274.752
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #42649a; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_10">
+    <path d="M 371.990488 333.072
+L 493.200547 333.072
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #42649a; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_11">
+    <path d="M 329.852746 358.992
+L 438.600536 358.992
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #42649a; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_12">
+    <path d="M 532.119595 417.312
+L 641.283254 417.312
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #007568; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_13">
+    <path d="M 483.832624 443.232
+L 591.595647 443.232
+" clip-path="url(#pb2de9fc96b)" style="fill: none; stroke: #007568; stroke-width: 2.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 301.824 460.08
+L 669.312 460.08
+" style="fill: none; stroke: #d0dad6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #007568" x="600.079828" y="235.821422" transform="rotate(-0 600.079828 235.821422)">3 s goal</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="md4363b9c0a" d="M 0 3.905125
+C 1.035651 3.905125 2.029024 3.493656 2.76134 2.76134
+C 3.493656 2.029024 3.905125 1.035651 3.905125 0
+C 3.905125 -1.035651 3.493656 -2.029024 2.76134 -2.76134
+C 2.029024 -3.493656 1.035651 -3.905125 0 -3.905125
+C -1.035651 -3.905125 -2.029024 -3.493656 -2.76134 -2.76134
+C -3.493656 -2.029024 -3.905125 -1.035651 -3.905125 0
+C -3.905125 1.035651 -3.493656 2.029024 -2.76134 2.76134
+C -2.029024 3.493656 -1.035651 3.905125 0 3.905125
+z
+" style="stroke: #42649a; stroke-width: 1.7"/>
+    </defs>
+    <g clip-path="url(#pb2de9fc96b)">
+     <use xlink:href="#md4363b9c0a" x="549.029189" y="248.832" style="fill: #42649a; stroke: #42649a; stroke-width: 1.7"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m20fd8b38ac" d="M -3.905125 3.905125
+L 3.905125 3.905125
+L 3.905125 -3.905125
+L -3.905125 -3.905125
+z
+" style="stroke: #42649a; stroke-width: 1.7"/>
+    </defs>
+    <g clip-path="url(#pb2de9fc96b)">
+     <use xlink:href="#m20fd8b38ac" x="513.858013" y="274.752" style="fill: #faf9f5; stroke: #42649a; stroke-width: 1.7"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#pb2de9fc96b)">
+     <use xlink:href="#md4363b9c0a" x="433.296113" y="333.072" style="fill: #42649a; stroke: #42649a; stroke-width: 1.7"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <g clip-path="url(#pb2de9fc96b)">
+     <use xlink:href="#m20fd8b38ac" x="383.378075" y="358.992" style="fill: #faf9f5; stroke: #42649a; stroke-width: 1.7"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <defs>
+     <path id="m1b283431fc" d="M 0 3.905125
+C 1.035651 3.905125 2.029024 3.493656 2.76134 2.76134
+C 3.493656 2.029024 3.905125 1.035651 3.905125 0
+C 3.905125 -1.035651 3.493656 -2.029024 2.76134 -2.76134
+C 2.029024 -3.493656 1.035651 -3.905125 0 -3.905125
+C -1.035651 -3.905125 -2.029024 -3.493656 -2.76134 -2.76134
+C -3.493656 -2.029024 -3.905125 -1.035651 -3.905125 0
+C -3.905125 1.035651 -3.493656 2.029024 -2.76134 2.76134
+C -2.029024 3.493656 -1.035651 3.905125 0 3.905125
+z
+" style="stroke: #007568; stroke-width: 1.7"/>
+    </defs>
+    <g clip-path="url(#pb2de9fc96b)">
+     <use xlink:href="#m1b283431fc" x="586.933619" y="417.312" style="fill: #007568; stroke: #007568; stroke-width: 1.7"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <defs>
+     <path id="m62a136c5bd" d="M -3.905125 3.905125
+L 3.905125 3.905125
+L 3.905125 -3.905125
+L -3.905125 -3.905125
+z
+" style="stroke: #007568; stroke-width: 1.7"/>
+    </defs>
+    <g clip-path="url(#pb2de9fc96b)">
+     <use xlink:href="#m62a136c5bd" x="538.036544" y="443.232" style="fill: #faf9f5; stroke: #007568; stroke-width: 1.7"/>
+    </g>
+   </g>
+  </g>
+  <g id="line2d_14">
+   <path d="M 58.752 53.784
+L 1093.248 53.784
+" style="fill: none; stroke: #d0dad6; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_15">
+   <path d="M 58.752 303.912
+L 1093.248 303.912
+" style="fill: none; stroke: #d0dad6; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_16">
+   <path d="M 58.752 388.152
+L 1093.248 388.152
+" style="fill: none; stroke: #d0dad6; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_17">
+   <path d="M 58.752 548.856
+L 1093.248 548.856
+" style="fill: none; stroke: #d0dad6; stroke-linecap: square"/>
+  </g>
+  <g id="text_7">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #007568" x="58.752" y="36.936" transform="rotate(-0 58.752 36.936)">ORBIT TRACKING LAB</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="1093.248" y="36.936" transform="rotate(-0 1093.248 36.936)">RESPONSIVE RADAR   /   FIG. 07</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 30px; font-family: 'DejaVu Serif', Georgia, serif; text-anchor: start; fill: #132d38" x="58.752" y="109.512" transform="rotate(-0 58.752 109.512)">Burn evidence shortened detection versus randomized radar slots</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 13.7px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="58.752" y="147.096" transform="rotate(-0 58.752 147.096)">The rule requests radar when measured burn odds reach 1.5× prior odds. The simulated response takes 6 s; otherwise radar waits until the late slot.</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="58.752" y="198.936" transform="rotate(-0 58.752 198.936)">EVIDENCE RULE VS.</text>
+  </g>
+  <g id="text_12">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="198.936" transform="rotate(-0 247.68 198.936)">DRAW</text>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="301.824" y="198.936" transform="rotate(-0 301.824 198.936)">SECONDS SAVED  ·  PAIRED 95% INTERVAL</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="759.168" y="198.936" transform="rotate(-0 759.168 198.936)">SAVING</text>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="935.424" y="198.936" transform="rotate(-0 935.424 198.936)">Δ FALSE ALARMS</text>
+  </g>
+  <g id="text_16">
+   <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="1093.248" y="198.936" transform="rotate(-0 1093.248 198.936)">Δ POSITION RMSE</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="935.424" y="218.376" transform="rotate(-0 935.424 218.376)">per 1,536 nonburn passes</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 10.5px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #485f68" x="1093.248" y="218.376" transform="rotate(-0 1093.248 218.376)">higher is worse</text>
+  </g>
+  <g id="text_19">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="58.752" y="259.597266" transform="rotate(-0 58.752 259.597266)">Ordinary schedule</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 10.8px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="58.752" y="278.205891" transform="rotate(-0 58.752 278.205891)">Late, rotating instrument</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="251.949187" transform="rotate(-0 247.68 251.949187)">1</text>
+  </g>
+  <g id="text_22">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #42649a" x="759.168" y="252.208953" transform="rotate(-0 759.168 252.208953)">+2.27 s</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="935.424" y="252.468719" transform="rotate(-0 935.424 252.468719)">−1</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="1093.248" y="252.468719" transform="rotate(-0 1093.248 252.468719)">+0.5%</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="277.869188" transform="rotate(-0 247.68 277.869188)">2</text>
+  </g>
+  <g id="text_26">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #42649a" x="759.168" y="278.128953" transform="rotate(-0 759.168 278.128953)">+1.77 s</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="935.424" y="278.388719" transform="rotate(-0 935.424 278.388719)">+7</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="1093.248" y="278.388719" transform="rotate(-0 1093.248 278.388719)">−1.4%</text>
+  </g>
+  <g id="text_29">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="58.752" y="343.837266" transform="rotate(-0 58.752 343.837266)">Fixed radar</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 10.8px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="58.752" y="362.445469" transform="rotate(-0 58.752 362.445469)">90 s on every pass</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="336.189188" transform="rotate(-0 247.68 336.189188)">1</text>
+  </g>
+  <g id="text_32">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #42649a" x="759.168" y="336.448953" transform="rotate(-0 759.168 336.448953)">+0.61 s</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="935.424" y="336.708719" transform="rotate(-0 935.424 336.708719)">−4</text>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="1093.248" y="336.708719" transform="rotate(-0 1093.248 336.708719)">−1.2%</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="362.109188" transform="rotate(-0 247.68 362.109188)">2</text>
+  </g>
+  <g id="text_36">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #42649a" x="759.168" y="362.368953" transform="rotate(-0 759.168 362.368953)">−0.10 s</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="935.424" y="362.628719" transform="rotate(-0 935.424 362.628719)">+2</text>
+  </g>
+  <g id="text_38">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="1093.248" y="362.628719" transform="rotate(-0 1093.248 362.628719)">−4.7%</text>
+  </g>
+  <g id="text_39">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="58.752" y="428.077266" transform="rotate(-0 58.752 428.077266)">Clock-matched radar</text>
+  </g>
+  <g id="text_40">
+   <text style="font-size: 10.8px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="58.752" y="446.685891" transform="rotate(-0 58.752 446.685891)">Slots drawn without readings</text>
+  </g>
+  <g id="text_41">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="420.429188" transform="rotate(-0 247.68 420.429188)">1</text>
+  </g>
+  <g id="text_42">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #007568" x="759.168" y="420.688953" transform="rotate(-0 759.168 420.688953)">+2.81 s</text>
+  </g>
+  <g id="text_43">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="935.424" y="420.948719" transform="rotate(-0 935.424 420.948719)">+8</text>
+  </g>
+  <g id="text_44">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="1093.248" y="420.948719" transform="rotate(-0 1093.248 420.948719)">+2.5%</text>
+  </g>
+  <g id="text_45">
+   <text style="font-size: 12px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="247.68" y="446.349188" transform="rotate(-0 247.68 446.349188)">2</text>
+  </g>
+  <g id="text_46">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #007568" x="759.168" y="446.608953" transform="rotate(-0 759.168 446.608953)">+2.11 s</text>
+  </g>
+  <g id="text_47">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="935.424" y="446.868719" transform="rotate(-0 935.424 446.868719)">+12</text>
+  </g>
+  <g id="text_48">
+   <text style="font-size: 14px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: end; fill: #132d38" x="1093.248" y="446.868719" transform="rotate(-0 1093.248 446.868719)">+0.1%</text>
+  </g>
+  <g id="text_49">
+   <text style="font-size: 11.3px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="301.824" y="497.664" transform="rotate(-0 301.824 497.664)">Positive favors the evidence rule. Each policy has a calibrated threshold.</text>
+  </g>
+  <g id="text_50">
+   <text style="font-size: 13px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="58.752" y="530.064" transform="rotate(-0 58.752 530.064)">Evidence rule   ·   draw 1: 44.7 s, 22 false alarms, 4.78 km     /     draw 2: 46.0 s, 33 false alarms, 4.81 km</text>
+  </g>
+  <g id="text_51">
+   <text style="font-size: 12.4px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #132d38" x="58.752" y="580.608" transform="rotate(-0 58.752 580.608)">Keep the ordinary schedule.   Common rule vs randomized slots: +1.48 / +1.30 s.   Both intervals vs fixed radar include zero.</text>
+  </g>
+  <g id="text_52">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif; text-anchor: start; fill: #485f68" x="58.752" y="613.008" transform="rotate(-0 58.752 613.008)">Source: paired radar simulation · 512 burns per draw · delays capped at 120 s · clock control samples the validation slot distribution · radar-results.json</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb2de9fc96b">
+   <rect x="301.824" y="233.28" width="367.488" height="226.8"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -48,6 +48,19 @@ class BlindPass:
         return (*self.history, self.outcomes[index])
 
 
+@dataclass(frozen=True)
+class _Orbit:
+    """Simulation truth needed to sample another exposure on the same physical pass."""
+
+    passes: tuple[BlindPass, ...]
+    sites: list
+    epoch: float
+    initial: np.ndarray
+    impulse: np.ndarray
+    drift_times: np.ndarray
+    drift_offsets: np.ndarray
+
+
 def _maneuver_positions(initial, times, coast, onset, impulse):
     """An instantaneous velocity change leaves position continuous at onset."""
     post = states(initial, onset)
@@ -72,6 +85,17 @@ def _reference_orbit(site, altitude, epoch, rng, eop):
     radius = Constants.RE + altitude
     mid_state = np.r_[radial * radius, along * np.sqrt(GM / radius)]
     return states(mid_state, -middle)
+
+
+def _measurement_pair(rng, time, station, vectors, frame, position_map):
+    if station == 2:
+        kind, sigma = "radar", np.array([rng.uniform(15, 65)])
+    else:
+        kind, sigma = "optical", np.full(2, rng.uniform(4, 14) * Constants.AS2R)
+    h, y = _project(vectors, frame, position_map, kind)
+    look = Look(float(time), int(station), kind, h, sigma)
+    noise = rng.normal(size=len(sigma)) * sigma
+    return Sighting(look, y[0] + noise), Sighting(look, y[1] + noise)
 
 
 def _pass(rng, split, orbit_id, choice, stress, eop):
@@ -99,20 +123,15 @@ def _pass(rng, split, orbit_id, choice, stress, eop):
     initial = nominal + rng.normal(size=6) * prior
     onset = float(rng.choice(ONSET_CENTERS_S) + rng.uniform(-2, 2))
     coast = positions(initial, grid)
-    burned = _maneuver_positions(initial, grid, coast, onset, rng.normal(0, IMPULSE_STD_MPS, 3))
+    impulse = rng.normal(0, IMPULSE_STD_MPS, 3)
+    burned = _maneuver_positions(initial, grid, coast, onset, impulse)
     maps = _circular_map(nominal, times)
     clean, burn = [], []
     for i, (time, station) in enumerate(zip(times, sensors, strict=True)):
-        if station == 2:
-            kind, sigma = "radar", np.array([rng.uniform(15, 65)])
-        else:
-            kind, sigma = "optical", np.full(2, rng.uniform(4, 14) * Constants.AS2R)
         vectors = np.stack((reference[i], coast[i], burned[i])) - stations[i]
-        h, y = _project(vectors, frames[i], maps[i], kind)
-        look = Look(float(time), int(station), kind, h, sigma)
-        noise = rng.normal(size=len(sigma)) * sigma
-        clean.append(Sighting(look, y[0] + noise))
-        burn.append(Sighting(look, y[1] + noise))
+        c, b = _measurement_pair(rng, time, station, vectors, frames[i], maps[i])
+        clean.append(c)
+        burn.append(b)
 
     site = int(rng.integers(2))
     rate = float(rng.choice(DRIFT_RATES))
@@ -133,6 +152,7 @@ def _pass(rng, split, orbit_id, choice, stress, eop):
     for index, wandering in zip(affected, walk, strict=True):
         drift[index] = Sighting(clean[index].look, clean[index].residual + offset + wandering)
 
+    passes = []
     for mode, (stream, future) in enumerate(
         ((clean, coast), (single, coast), (burn, burned), (drift, coast))
     ):
@@ -142,31 +162,34 @@ def _pass(rng, split, orbit_id, choice, stress, eop):
             outcomes = (*outcomes[:2], outcomes[first_site])
         elif stress == "long-gaps":
             history = tuple(s for s in history if not 81 <= s.look.time_s <= 122)
-        yield BlindPass(
-            orbit_id,
-            mode,
-            nominal,
-            history,
-            outcomes,
-            choice,
-            _CUTOFF_S,
-            horizon,
-            future[-1] - reference[-1],
-            onset,
-            site,
-            rate,
+        passes.append(
+            BlindPass(
+                orbit_id,
+                mode,
+                nominal,
+                history,
+                outcomes,
+                choice,
+                _CUTOFF_S,
+                horizon,
+                future[-1] - reference[-1],
+                onset,
+                site,
+                rate,
+            )
         )
+    return _Orbit(
+        tuple(passes),
+        sites,
+        epoch,
+        initial,
+        impulse,
+        np.r_[onset, times[affected]],
+        np.vstack((offset, offset + walk)),
+    )
 
 
-def simulate_blind(split: str, n_orbits: int, seed: int = 0, *, stress: str | None = None) -> list[BlindPass]:
-    """Simulate coast, one bad reading, a burn and one drifting telescope per orbit.
-
-    Onset is uniform within two seconds of one of five equiprobable centers.
-    Offsets start as Gaussian 30 arcsec per channel. The persistent offset wanders
-    with independent Brownian increments and either 0.25 or 4 arcsec/√s diffusion.
-    For stresses, reuse the underlying orbits and noise. With no radar, replace a
-    radar purchase with one of the existing optical alternatives, still one sighting.
-    """
+def _blind_orbits(split, n_orbits, seed, stress=None):
     if split not in _NETWORKS:
         raise ValueError("split must be 'train', 'val' or 'test'")
     if not isinstance(n_orbits, (int, np.integer)) or n_orbits < 1:
@@ -178,10 +201,20 @@ def simulate_blind(split: str, n_orbits: int, seed: int = 0, *, stress: str | No
     with files("lsq_iod").joinpath("data", "eop.txt").open() as stream:
         eop = as_eop_table(np.loadtxt(stream).T)
     split_no = tuple(_NETWORKS).index(split)
-    episodes = []
     for i in range(n_orbits):
         key = int(seed) + i
         orbit_id = (key * (key + 1) // 2 + i) * 3 + split_no
         rng = np.random.default_rng(np.random.SeedSequence([int(seed), split_no, i, 5081]))
-        episodes.extend(_pass(rng, split, orbit_id, key % 3, stress, eop))
-    return episodes
+        yield _pass(rng, split, orbit_id, key % 3, stress, eop), rng, eop
+
+
+def simulate_blind(split: str, n_orbits: int, seed: int = 0, *, stress: str | None = None) -> list[BlindPass]:
+    """Simulate coast, one bad reading, a burn and one drifting telescope per orbit.
+
+    Onset is uniform within two seconds of one of five equiprobable centers.
+    Offsets start as Gaussian 30 arcsec per channel. The persistent offset wanders
+    with independent Brownian increments and either 0.25 or 4 arcsec/√s diffusion.
+    For stresses, reuse the underlying orbits and noise. With no radar, replace a
+    radar purchase with one of the existing optical alternatives, still one sighting.
+    """
+    return [ep for orbit, _, _ in _blind_orbits(split, n_orbits, seed, stress) for ep in orbit.passes]
