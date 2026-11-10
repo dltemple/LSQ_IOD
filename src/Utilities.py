@@ -1,11 +1,10 @@
-import os
 import math
+import os
 
 import numpy as np
 
 
 class Utilities(object):
-
     @staticmethod
     def check_folder(log_dir):
         if not os.path.exists(log_dir):
@@ -30,7 +29,7 @@ class Utilities(object):
     @staticmethod
     def mgtz(a, b):
         if a < 0 and b < 0:
-            print('Problem at MGTZ\n')
+            print("Problem at MGTZ\n")
             return -1
         if a < 0:
             return b
@@ -48,7 +47,7 @@ class Utilities(object):
         return vout.squeeze()
 
     @staticmethod
-    def alt(x, earth_radius=6378137.):
+    def alt(x, earth_radius=6378137.0):
         return Utilities.norm(x[:3]) - earth_radius
 
     @staticmethod
