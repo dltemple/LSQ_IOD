@@ -1,0 +1,26 @@
+{
+  "selected": "gru",
+  "validation_rmse_m": {
+    "physics": 1.204007580967915,
+    "mean": 1.0752545867723533,
+    "ridge": 0.5852540666432926,
+    "gru": 0.5686426276684936
+  },
+  "ridge_penalty": 0.01,
+  "ridge_validation_rmse_m": {
+    "1.0": 0.6881876371722578,
+    "0.1": 0.5945539243238263,
+    "0.01": 0.5852540666432926,
+    "0.001": 0.616951918998701
+  },
+  "correction_cap_m": 2.049797477878507,
+  "training_origins": 420,
+  "validation_origins": 70,
+  "channels": 22,
+  "gru_seeds": [
+    20191,
+    20192,
+    20193
+  ],
+  "weights_sha256": "00b6a4b214cc1cf3048f607906ef94cee1f9567011b6ae8988ac41d33cc84f52"
+}
