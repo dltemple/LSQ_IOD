@@ -4,9 +4,8 @@ from importlib.resources import files
 
 import numpy as np
 
-from .coordinates import ra_dec_to_az_el, station_geometry
+from .coordinates import ra_dec_to_az_el
 from .fit import FitResult, fit_orbit
-from .initial import double_r
 from .model import AuxParam, read_harmonics
 
 
@@ -38,14 +37,6 @@ def run_example(case: str) -> FitResult:
     with files("lsq_iod").joinpath("data", "itg_grace03.txt").open("r") as stream:
         cnm, snm = read_harmonics(stream, n_terms=11)
 
-    # Double-R estimates the middle state using only three directions, even for radar.
-    sample = [0, (len(times) - 1) // 2, len(times) - 1]
-    station, rotations = station_geometry(times[sample], site, eop)
-    az, el = observed[sample, :2].T
-    enu = np.column_stack((np.sin(az) * np.cos(el), np.cos(az) * np.cos(el), np.sin(el)))
-    lines_of_sight = np.einsum("nji,nj->ni", rotations, enu)
-    position, velocity = double_r(times[sample], lines_of_sight, station)
-    params = AuxParam(Mjd_UTC=times[sample[1]], eopdata=eop, Cnm=cnm, Snm=snm, n_a=10, m_a=10)
-    return fit_orbit(
-        times, observed, initial_state=np.r_[position, velocity], site=site, sigma=sigma, params=params
-    )
+    epoch = times[(len(times) - 1) // 2]
+    params = AuxParam(Mjd_UTC=epoch, eopdata=eop, Cnm=cnm, Snm=snm, n_a=10, m_a=10)
+    return fit_orbit(times, observed, site=site, sigma=sigma, params=params)

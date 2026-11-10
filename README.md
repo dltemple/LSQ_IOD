@@ -28,15 +28,16 @@ fit = fit_orbit(
     observations,
     site=(latitude, longitude, height),
     sigma=sigma,
-    initial_state=state_at_epoch,
     params=params,
 )
 ```
 
-- `mjd_utc`: one Modified Julian Date (UTC) per observation. `epoch` is the UTC MJD of the input **and returned** Cartesian state, in GCRS, with position in metres and velocity in metres/second.
+- `mjd_utc`: one Modified Julian Date (UTC) per observation. `epoch` is the UTC MJD of the returned Cartesian state, in GCRS, with position in metres and velocity in metres/second.
 - `observations`: one row per sighting: azimuth clockwise from north and elevation in radians, optionally followed by slant range in metres. `sigma` gives the standard deviation per channel, or per observation and channel, in those same units. Errors are weighted independently.
 - `site`: WGS84 geodetic latitude and east longitude in radians and ellipsoidal height in metres.
 - `eop`: the 13-column daily Earth-orientation format shown in [eop.txt](src/lsq_iod/data/eop.txt), **transposed** to one column per day. Supply consecutive daily records spanning the state epoch and the observations. `c` and `s` are fully normalized gravity coefficient matrices indexed by degree and order.
+
+By default, the fitter estimates its starting orbit from three sightings. To refine an existing orbit or bypass a failed initialization, supply `initial_state` at `epoch`. The default initializer assumes a low Earth orbit.
 
 If you only have three inertial unit sight lines and their station positions, `double_r(mjd_utc, sight_lines, station_positions)` estimates the middle position and velocity. See [the example runner](src/lsq_iod/examples.py) for the full path from measurements to fitted state.
 

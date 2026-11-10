@@ -1,6 +1,6 @@
 """Fit a Cartesian orbit to topocentric angles and optional slant ranges."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from operator import index
 
@@ -12,6 +12,7 @@ from scipy.optimize import least_squares
 from .coordinates import CoordinateChanges, station_geometry
 from .eop import elapsed_seconds
 from .gravity import variable_equations
+from .initial import double_r
 from .model import AuxParam
 
 
@@ -70,14 +71,31 @@ def _measure(trajectory, stations, rotations, channels):
     return values, jacobian
 
 
+def _seed_from_angles(epochs, first_rows, obs, stations, rotations, seconds, params):
+    if epochs.size < 3:
+        raise ValueError("Double-R needs three distinct sighting times; supply an initial_state")
+    middle = (epochs.size - 1) // 2
+    sample = [0, middle, epochs.size - 1]
+    az, el = obs[first_rows[sample], :2].T
+    enu = np.column_stack((np.sin(az) * np.cos(el), np.cos(az) * np.cos(el), np.sin(el)))
+    sight_lines = np.einsum("nji,nj->ni", rotations[sample], enu)
+    position, velocity = double_r(epochs[sample], sight_lines, stations[sample])
+    state = np.r_[position, velocity]
+    if seconds[middle] != 0:
+        # Double-R returns the middle sighting's state; corrections apply at the requested epoch.
+        middle_model = replace(params, Mjd_UTC=epochs[middle])
+        state = _propagate(state, np.array([-seconds[middle]]), middle_model)[0, :6]
+    return state
+
+
 def fit_orbit(
     mjd_utc: ArrayLike,
     observations: ArrayLike,
     *,
     site: ArrayLike,
     sigma: ArrayLike,
-    initial_state: ArrayLike,
     params: AuxParam,
+    initial_state: ArrayLike | None = None,
     max_iterations: int = 12,
 ) -> FitResult:
     """Fit one station's measurements to a state at `params.Mjd_UTC`.
@@ -87,6 +105,8 @@ def fit_orbit(
     The site is geodetic latitude, east longitude (radians) and WGS84 height
     (metres). Supply one positive standard deviation per channel, or per cell.
     The initial and fitted states are inertial position (m) and velocity (m/s).
+    Without an initial_state, Double-R uses the first sighting at the first,
+    middle and last distinct epochs. Its default radius assumes low Earth orbit.
 
     The optimizer can attempt at most `max_iterations` corrections. The
     result counts accepted corrections and reports why optimization stopped.
@@ -97,7 +117,6 @@ def fit_orbit(
     mjd = np.asarray(mjd_utc, dtype=float)
     obs = np.asarray(observations, dtype=float)
     errors = np.asarray(sigma, dtype=float)
-    state = np.asarray(initial_state, dtype=float)
     if mjd.ndim != 1 or not np.all(np.isfinite(mjd)):
         raise ValueError("Provide one finite MJD per observation")
     if obs.ndim != 2 or obs.shape[0] != mjd.size or obs.shape[1] not in (2, 3):
@@ -108,16 +127,20 @@ def fit_orbit(
         raise ValueError("Elevation must be within ±π/2 radians and range must be positive")
     if errors.shape not in ((obs.shape[1],), obs.shape) or not np.all(np.isfinite(errors) & (errors > 0)):
         raise ValueError("Provide a positive, finite sigma per channel or observation cell")
-    if state.shape != (6,) or not np.all(np.isfinite(state)):
-        raise ValueError("Initial state must contain six finite components")
     if index(max_iterations) < 1:
         raise ValueError("max_iterations must be a positive integer")
 
     # Only the integrator requires unique, ordered epochs. Keep measurements
     # and their individual uncertainties in the caller's original row order.
-    epochs, rows = np.unique(mjd, return_inverse=True)
+    epochs, first_rows, rows = np.unique(mjd, return_index=True, return_inverse=True)
     seconds = elapsed_seconds(params.Mjd_UTC, epochs, params.eopdata)
     stations, rotations = station_geometry(epochs, site, params.eopdata)
+    if initial_state is None:
+        state = _seed_from_angles(epochs, first_rows, obs, stations, rotations, seconds, params)
+    else:
+        state = np.asarray(initial_state, dtype=float)
+        if state.shape != (6,) or not np.all(np.isfinite(state)):
+            raise ValueError("Initial state must contain six finite components")
 
     @lru_cache(maxsize=1)
     def evaluate(trial):

@@ -119,3 +119,23 @@ def test_repeated_measurement_cannot_determine_velocity(circular_pass):
             initial_state=state,
             params=params,
         )
+
+
+def test_fits_from_angles_at_an_epoch_other_than_the_middle(circular_pass):
+    from dataclasses import replace
+
+    epochs, measurements, truth, params = circular_pass
+    # The requested state is at the first sighting, not the Double-R estimate's epoch.
+    seconds = (epochs[0] - EPOCH) * 86400
+    n = np.sqrt(GM / np.linalg.norm(truth[:3]) ** 3)
+    expected = np.r_[
+        np.cos(n * seconds) * truth[:3] + np.sin(n * seconds) * truth[3:] / n,
+        -n * np.sin(n * seconds) * truth[:3] + np.cos(n * seconds) * truth[3:],
+    ]
+    fit = fit_orbit(
+        epochs, measurements[:, :2], site=SITE, sigma=[1e-5, 1e-5], params=replace(params, Mjd_UTC=epochs[0])
+    )
+    assert fit.converged
+    assert fit.epoch_mjd_utc == epochs[0]
+    assert_allclose(fit.state[:3], expected[:3], atol=0.02, rtol=0)
+    assert_allclose(fit.state[3:], expected[3:], atol=5e-5, rtol=0)
