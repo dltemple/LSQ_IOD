@@ -158,11 +158,75 @@ def main(argv=None):
     radar = commands.add_parser("radar", help="test a radar request six seconds after a suspicious reading")
     radar.add_argument("--output", type=Path, required=True)
     radar.add_argument("--settings", type=Path, help="replay the frozen rule and alarm thresholds")
+    fleet = commands.add_parser(
+        "fleet", help="allocate a single range exposure across four visible satellites"
+    )
+    fleet.add_argument("--output", type=Path, required=True)
+    fleet.add_argument("--models", type=Path, help="replay the locked four-track allocators")
+    residual = commands.add_parser(
+        "residual", help="forecast a full revolution with a learned residual force"
+    )
+    residual.add_argument("--output", type=Path, required=True)
+    residual.add_argument("--models", type=Path, help="replay frozen classical and recurrent force models")
+    envelopes = commands.add_parser(
+        "disturbance", help="measure blackout uncertainty when the drag changes unexpectedly"
+    )
+    envelopes.add_argument("--output", type=Path, required=True)
+    envelopes.add_argument("--models", type=Path, required=True, help="locked residual dynamics models")
+    envelopes.add_argument("--settings", type=Path, help="replay previously calibrated disturbance envelopes")
+    sentinel = commands.add_parser(
+        "sentinel", help="historical Sentinel-3A orbit and independent laser replay"
+    )
+    sentinel.add_argument("--output", type=Path, required=True)
+    sentinel.add_argument(
+        "--data", type=Path, required=True, help="directory containing the normalized archive"
+    )
+    sentinel.add_argument(
+        "--settings", type=Path, help="directory containing the frozen first-day calibration"
+    )
+    sentinel.add_argument(
+        "--replication", action="store_true", help="apply the February lock to a registered May or August arc"
+    )
+    sentinel.add_argument("--workers", type=int, default=1, choices=range(1, 5), metavar="1–4")
+    sentinel.add_argument(
+        "--transfer-models", type=Path, help="also test frozen synthetic force models on the real fixes"
+    )
     commands.add_parser("replay", help="check prefix-only predictions on the two published passes")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
             _run(args)
+        elif args.command == "fleet":
+            _torch()
+            from .fleet_experiment import run as run_fleet
+
+            run_fleet(args.output, models=args.models)
+        elif args.command == "residual":
+            _torch()
+            from .residual_experiment import run as run_residual
+
+            run_residual(args.output, models=args.models)
+        elif args.command == "disturbance":
+            _torch()
+            from .residual_uncertainty import run_disturbance
+
+            run_disturbance(args.output, models=args.models, settings=args.settings)
+        elif args.command == "sentinel":
+            from .sentinel import run as run_sentinel
+
+            if args.transfer_models is not None:
+                _torch()
+            run_sentinel(
+                args.output,
+                data_dir=args.data,
+                settings=args.settings,
+                workers=args.workers,
+                replication=args.replication,
+            )
+            if args.transfer_models is not None:
+                from .sentinel_transfer import transfer
+
+                transfer(args.output, args.data, args.transfer_models)
         elif args.command == "radar":
             from .responsive_experiment import run as run_radar
 

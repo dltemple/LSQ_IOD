@@ -10,6 +10,8 @@ In the [blind tracking pilot](docs/tracking/blind/README.md), the tracker has to
 
 The [observation timing study](docs/tracking/cadence/README.md) trains a GRU and Transformer to choose when and where to observe. A [separate radar study](docs/tracking/cadence/responsive.md) tests whether a suspicious reading can trigger a useful earlier request. Both include locked replay settings and results from two new simulated test draws.
 
+The [orbit forecasting studies](docs/tracking/observatory/README.md) test what happens when observations stop. A physics model predicted Sentinel-3A one revolution ahead with 1.08–1.19 m RMS error across three historical arcs. [Compare the position and independent laser results](docs/tracking/observatory/figures/sentinel-replication.png), or [try the four-satellite replay](docs/tracking/observatory/fleet/demo.html). The companion experiments show where a learned force model helps in simulation and where it fails on the real spacecraft.
+
 ## Run a pass
 
 From the repository root, with Python 3.10 or later:

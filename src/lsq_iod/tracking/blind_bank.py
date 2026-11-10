@@ -139,6 +139,10 @@ class BlindTracker:
         centered = means - mean
         return mean, np.einsum("i,ijk->jk", weights, covs) + (centered.T * weights) @ centered
 
+    def burn_mask(self, time_s):
+        """Which predictive mixture components contain an impulse by this public time."""
+        return (self._cause == 2) & (self._onset <= time_s)
+
     def observe(self, sighting: Sighting, *, rate=None) -> float:
         """Assimilate one reading and return its pre-update mixture log density in native units."""
         maps, covs, noise, residual, s = self._predict(sighting, rate)

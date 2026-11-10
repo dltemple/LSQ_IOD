@@ -98,19 +98,26 @@ def _measurement_pair(rng, time, station, vectors, frame, position_map):
     return Sighting(look, y[0] + noise), Sighting(look, y[1] + noise)
 
 
-def _pass(rng, split, orbit_id, choice, stress, eop):
-    sites, altitude = _network(split, rng)
-    epoch = 58902 + rng.uniform(0.15, 0.75)
+def _pass(rng, split, orbit_id, choice, stress, eop, *, fleet_layout=None):
+    if fleet_layout is None:
+        sites, altitude = _network(split, rng)
+        epoch = 58902 + rng.uniform(0.15, 0.75)
+    else:
+        sites, altitude, epoch, optical_phase = fleet_layout
     nominal = _reference_orbit(sites[0], altitude, epoch, rng, eop)
     period = 2 * np.pi * np.sqrt((Constants.RE + altitude) ** 3 / GM)
     horizon = _CUTOFF_S + period
     times = np.arange(17, dtype=float) * 12
-    times[1:] += rng.uniform(-1, 1, len(times) - 1)
+    if fleet_layout is None:
+        times[1:] += rng.uniform(-1, 1, len(times) - 1)
+    else:
+        times += optical_phase
     # All three alternatives refer to the same scheduled acquisition time.
     times = np.r_[times, np.full(3, rng.uniform(198, 202))]
     first_site = int(rng.integers(2))
     pair = (first_site, 1 - first_site)
-    sensors = np.r_[np.resize([*pair, *pair, 2], len(times) - 3), 0, 1, 2]
+    cadence = [*pair, *pair, 2] if fleet_layout is None else pair
+    sensors = np.r_[np.resize(cadence, len(times) - 3), 0, 1, 2]
     stations = np.empty((len(times), 3))
     frames = np.empty((len(times), 3, 3))
     for k, site in enumerate(sites):

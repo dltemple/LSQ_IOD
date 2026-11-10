@@ -1,0 +1,13 @@
+{
+  "february_lock_sha256": "076b1abc36b674b3681c4ebf5c651db8e77d2f6855e87f3e5c9d6352d2c353b9",
+  "arcs": {
+    "2017-05-01": {
+      "product": "TU Graz TVGOGO v3",
+      "fixture_sha256": "1e61e3e2e3f7feb713f2e2b11be8a5815793ea5c9abd2f728d6ad6bcb487863e"
+    },
+    "2017-08-01": {
+      "product": "TU Graz operational kinematic orbit",
+      "fixture_sha256": "977c9093aeb6f9caac3fd730f689d7858fa69a12105cc81d0a8026dfa58f4ed3"
+    }
+  }
+}
