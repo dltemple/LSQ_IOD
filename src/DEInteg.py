@@ -23,6 +23,8 @@ def DEInteg(func, t, tout, relerr, abserr, n_eqn, y, AuxParam):
         raise ValueError("tolerances must be finite and nonnegative, with at least one positive")
     if t == tout:
         return state.copy()
+    if abserr == 0 and np.any(state == 0):
+        raise ValueError("a zero state component requires a positive absolute tolerance")
 
     def derivative(time, flat_state):
         return np.asarray(func(flat_state.reshape(state.shape), time, AuxParam)).reshape(n_eqn)
