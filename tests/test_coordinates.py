@@ -32,3 +32,14 @@ def test_horizon_quadrants_and_legacy_inverse_units():
     recovered_ra, dec_rad = az_el_to_ra_dec(az, el, 0.0, 0.0, jd)
     assert_allclose(recovered_ra, ra)
     assert_allclose(dec_rad, np.deg2rad(10.0))
+
+
+def test_each_object_rotates_at_the_time_of_its_row():
+    times = np.array([0, 300, 600])
+    sites = np.array([[6378137, 0, 0], [0, 6378137, 0], [0, 0, 6356752]])
+    rows = np.broadcast_to(sites, (3, 3, 3))
+    positions, velocities = CoordinateChanges.ecef2eci(times, rows, np.zeros_like(rows))
+    for i, site in enumerate(sites):
+        pos, vel = CoordinateChanges.ecef2eci(times, site, np.zeros(3))
+        assert_allclose(positions[i], pos)
+        assert_allclose(velocities[i], vel)

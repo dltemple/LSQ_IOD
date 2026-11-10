@@ -29,8 +29,7 @@ def main(argv=None) -> int:
     print(
         f"Optimizer:              {'converged' if fit.converged else 'stopped'} after {fit.iterations} accepted corrections"
     )
-    if not fit.converged:
-        print(fit.message)
+    print(fit.message)
     if args.residuals:
         has_range = fit.residuals.shape[1] == 3
         print("Sighting   Az (arcsec)   El (arcsec)" + ("   Range (m)" if has_range else ""))

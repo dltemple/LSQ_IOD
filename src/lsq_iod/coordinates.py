@@ -96,8 +96,16 @@ class CoordinateChanges:
         """
         pos = np.atleast_2d(ecef_pos)
         times = np.asarray(tepoch_all)
-        if times.ndim > 1 and times.shape[-1] == 1:
-            times = times[..., 0]
+        if pos.ndim == 3:
+            # Each row is one time and each column is an object.
+            if times.ndim == 3 and times.shape[-1] == 1:
+                times = times[..., 0]
+            elif times.ndim == 1:
+                times = times[:, None]
+            if np.broadcast_shapes(times.shape, pos.shape[:2]) != pos.shape[:2]:
+                raise ValueError("times must match the time and object axes of ecef_pos")
+        else:
+            times = np.atleast_1d(times).reshape(-1)
         theta = ws * times
         inertial_pos = _rotate_z(pos, theta)
         inertial_vel = None
