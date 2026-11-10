@@ -1,0 +1,5 @@
+# Additional out-of-domain transfer check
+
+Before opening Sentinel held-out scores: also replay the already-frozen synthetic residual GRU, its selected supervised linear comparator and its gravity-only control on each eligible held-out Sentinel origin. Their synthetic navigation regime was 330–485 km and known monopole+J2 gravity. Sentinel-3A flies much higher and experiences a different force field.
+
+Supply 49 inertial position/velocity fixes over the previous two nominal revolutions on the network's declared sampling grid. For each requested fix, estimate position/velocity by a one-sided polynomial using only the preceding five minutes of recorded GNSS-derived positions; no future fixes or withheld ranges enter the network. Use the same period/forecast origin as the real replay and score at the independently withheld target timestamp. No real training, normalization update, choice of weights or calibration. Compare the three identically initialized transfer models to one another; the operationally better-informed real gravity fit has a different initialization. This is a domain-transfer test, not an adoption gate or real maneuver evidence.
