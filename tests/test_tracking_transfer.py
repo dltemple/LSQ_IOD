@@ -4,8 +4,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from lsq_iod.tracking.radial_transfer import decision as radial_decision
 from lsq_iod.tracking.sentinel import Archive
-from lsq_iod.tracking.transfer_experiment import MODELS, _laser_rows, decision, summarize
+from lsq_iod.tracking.transfer_experiment import MODELS, _laser_rows, corrections_for, decision, summarize
 from lsq_iod.tracking.transfer_orbit import FEATURES, corrected_trajectory, encode_prefix
 
 FEB = Path(__file__).resolve().parents[1] / "docs/tracking/observatory"
@@ -99,3 +100,35 @@ def test_promotion_fails_when_position_gains_cost_independent_range_accuracy():
     assert group["paired95_pct"]["ridge"] == pytest.approx([50.0, 50.0])
     assert not out["pass"] and out["recommended"] == "physics"
     assert not out["per_spacecraft"]["s3b"]["laser_within_five_percent"]
+
+
+def test_radial_ablation_keeps_the_original_weights_and_two_physical_coordinates():
+    settings = FEB.parent / "transfer/reference"
+    x = np.random.default_rng(412).normal(size=(4, 12, len(FEATURES)))
+    full = corrections_for(x, settings, radial_only=False)
+    projected = corrections_for(x, settings, radial_only=True)
+    assert list(projected) == ["physics", "ridge", "gru"]
+    for m, c in projected.items():
+        np.testing.assert_array_equal(c[:, 0], full[m][:, 0])
+        np.testing.assert_array_equal(c[:, 1:], np.zeros((len(x), 2)))
+
+
+def test_radial_rule_prefers_ridge_and_separately_requires_adequate_interval_coverage():
+    radii = dict.fromkeys(("physics", "ridge", "gru"), 2.0)
+    pos = [
+        {
+            "target_utc": f"2020-02-0{d}",
+            "errors_rtn_m": {m: [1.0 if m == "physics" else 0.4, 0.0, 0.0] for m in radii},
+        }
+        for d in (1, 2)
+    ]
+    laser = [{"errors_m": dict.fromkeys(radii, 1.0)}]
+    group = summarize(pos, laser, radii, radii)
+    ships = {k: group for k in ("s3a", "s3b")}
+    blocks = {f"{s}/2020-{m:02}-01": group for s in ships for m in (2, 6, 10)}
+    good = radial_decision(ships, blocks)
+    assert good["qualifies"] == {"ridge": True, "gru": True} and good["recommended"] == "ridge"
+    assert not good["neural_win"]
+    too_narrow = {k: 0.1 for k in radii}
+    ships["s3b"] = summarize(pos, laser, radii, too_narrow)
+    assert radial_decision(ships, blocks)["recommended"] == "physics"

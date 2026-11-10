@@ -1,0 +1,68 @@
+{
+  "s3a/2020-02-01": {
+    "original_positions": 247475,
+    "retained_positions": 8261,
+    "max_distance_from_whole_second_microseconds": 0.101669264,
+    "raw_sessions_in_window": 21,
+    "distinct_session_keys": 21,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 21,
+    "retained_normal_points": 244,
+    "max_coordinate_round_trip_m": 2.0590194695730613e-07
+  },
+  "s3a/2020-06-01": {
+    "original_positions": 259164,
+    "retained_positions": 8639,
+    "max_distance_from_whole_second_microseconds": 0.1019397664,
+    "raw_sessions_in_window": 56,
+    "distinct_session_keys": 56,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 56,
+    "retained_normal_points": 815,
+    "max_coordinate_round_trip_m": 2.0498636053776098e-07
+  },
+  "s3a/2020-10-01": {
+    "original_positions": 258748,
+    "retained_positions": 8625,
+    "max_distance_from_whole_second_microseconds": 0.09987071039999999,
+    "raw_sessions_in_window": 31,
+    "distinct_session_keys": 31,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 31,
+    "retained_normal_points": 376,
+    "max_coordinate_round_trip_m": 2.0492962456141908e-07
+  },
+  "s3b/2020-02-01": {
+    "original_positions": 247652,
+    "retained_positions": 8250,
+    "max_distance_from_whole_second_microseconds": 0.10199936,
+    "raw_sessions_in_window": 19,
+    "distinct_session_keys": 19,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 19,
+    "retained_normal_points": 252,
+    "max_coordinate_round_trip_m": 2.0288047872063447e-07
+  },
+  "s3b/2020-06-01": {
+    "original_positions": 259185,
+    "retained_positions": 8640,
+    "max_distance_from_whole_second_microseconds": 0.100062176,
+    "raw_sessions_in_window": 45,
+    "distinct_session_keys": 45,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 45,
+    "retained_normal_points": 575,
+    "max_coordinate_round_trip_m": 2.0415532026789602e-07
+  },
+  "s3b/2020-10-01": {
+    "original_positions": 259096,
+    "retained_positions": 8636,
+    "max_distance_from_whole_second_microseconds": 0.1027506144,
+    "raw_sessions_in_window": 29,
+    "distinct_session_keys": 29,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 29,
+    "retained_normal_points": 334,
+    "max_coordinate_round_trip_m": 2.0394481106250187e-07
+  }
+}

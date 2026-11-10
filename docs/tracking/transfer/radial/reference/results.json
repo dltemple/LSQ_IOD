@@ -1,0 +1,1114 @@
+{
+  "version": 1,
+  "lock_sha256": "17665da51085555121cc96a047774586e452d4c76790410da7198dedc8f85641",
+  "models": [
+    "physics",
+    "ridge",
+    "gru"
+  ],
+  "radius_m": {
+    "physics": 1.994382795092519,
+    "ridge": 1.9137967941325809,
+    "gru": 1.9075460549490448
+  },
+  "radial_radius_m": {
+    "physics": 0.44370073346809513,
+    "ridge": 0.2516417730862179,
+    "gru": 0.23759415703420012
+  },
+  "spacecraft": {
+    "s3a": {
+      "models": {
+        "physics": {
+          "n": 209,
+          "rmse_m": 1.1264728486797357,
+          "radial_rmse_m": 0.3335573944301991,
+          "rtn_rmse_m": [
+            0.3335573944301991,
+            1.0303737812659937,
+            0.3098554732664787
+          ],
+          "hits": 197,
+          "radius_m": 1.994382795092519,
+          "laser_n": 1390,
+          "laser_rmse_m": 0.7760322256761387,
+          "laser_bias_m": -0.01192950865868546,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 169
+        },
+        "ridge": {
+          "n": 209,
+          "rmse_m": 1.0826945096401723,
+          "radial_rmse_m": 0.12061035515824138,
+          "rtn_rmse_m": [
+            0.12061035515824138,
+            1.0303737812659937,
+            0.3098554732664787
+          ],
+          "hits": 196,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 1390,
+          "laser_rmse_m": 0.7831886101169917,
+          "laser_bias_m": 0.0070276674930100065,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 201
+        },
+        "gru": {
+          "n": 209,
+          "rmse_m": 1.0849690718455807,
+          "radial_rmse_m": 0.13956125331869484,
+          "rtn_rmse_m": [
+            0.13956125331869487,
+            1.0303737812659937,
+            0.3098554732664787
+          ],
+          "hits": 196,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 1390,
+          "laser_rmse_m": 0.7830798558388313,
+          "laser_bias_m": 0.004920192125668789,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 193
+        }
+      },
+      "date_clusters": [
+        "2020-02-01",
+        "2020-02-02",
+        "2020-02-03",
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03",
+        "2020-10-01",
+        "2020-10-02",
+        "2020-10-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 3.8863199491113387,
+        "gru": 3.684400994022974
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          3.3584416588542316,
+          4.5565872159993495
+        ],
+        "gru": [
+          3.021038207520448,
+          4.398358182175367
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 63.84119879450595,
+        "gru": 58.15974832244357
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          59.78424291626085,
+          67.8407257147097
+        ],
+        "gru": [
+          45.770499605257754,
+          67.28081030231277
+        ]
+      }
+    },
+    "s3b": {
+      "models": {
+        "physics": {
+          "n": 207,
+          "rmse_m": 1.2074014043096124,
+          "radial_rmse_m": 0.3565460794581866,
+          "rtn_rmse_m": [
+            0.35654607945818667,
+            1.1019881684335822,
+            0.34105002709898674
+          ],
+          "hits": 192,
+          "radius_m": 1.994382795092519,
+          "laser_n": 1140,
+          "laser_rmse_m": 0.8250907714799813,
+          "laser_bias_m": 0.045101733952597305,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 155
+        },
+        "ridge": {
+          "n": 207,
+          "rmse_m": 1.1611612344681883,
+          "radial_rmse_m": 0.1326739163508283,
+          "rtn_rmse_m": [
+            0.13267391635082826,
+            1.1019881684335822,
+            0.34105002709898674
+          ],
+          "hits": 191,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 1140,
+          "laser_rmse_m": 0.8181090991877845,
+          "laser_bias_m": 0.08572976780124009,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 196
+        },
+        "gru": {
+          "n": 207,
+          "rmse_m": 1.1627510339947469,
+          "radial_rmse_m": 0.14593465217018298,
+          "rtn_rmse_m": [
+            0.145934652170183,
+            1.1019881684335822,
+            0.34105002709898674
+          ],
+          "hits": 191,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 1140,
+          "laser_rmse_m": 0.8212565969826532,
+          "laser_bias_m": 0.09330377011374047,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 187
+        }
+      },
+      "date_clusters": [
+        "2020-02-01",
+        "2020-02-02",
+        "2020-02-03",
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03",
+        "2020-10-01",
+        "2020-10-02",
+        "2020-10-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 3.829726359136054,
+        "gru": 3.698055191545546
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          3.3089961437660493,
+          4.424976327174502
+        ],
+        "gru": [
+          3.2012554215739817,
+          4.28227560464497
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 62.78912488606192,
+        "gru": 59.069904122365415
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          58.2073321889297,
+          67.11089943594202
+        ],
+        "gru": [
+          51.73934106143249,
+          66.48979280064984
+        ]
+      }
+    }
+  },
+  "blocks": {
+    "s3a/2020-02-01": {
+      "models": {
+        "physics": {
+          "n": 69,
+          "rmse_m": 1.0029579802659416,
+          "radial_rmse_m": 0.32998700121856134,
+          "rtn_rmse_m": [
+            0.3299870012185614,
+            0.9076365560781243,
+            0.2706088898697895
+          ],
+          "hits": 67,
+          "radius_m": 1.994382795092519,
+          "laser_n": 243,
+          "laser_rmse_m": 0.7895943686253334,
+          "laser_bias_m": -0.04609935961610066,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 56
+        },
+        "ridge": {
+          "n": 69,
+          "rmse_m": 0.955533165163395,
+          "radial_rmse_m": 0.1265319743039597,
+          "rtn_rmse_m": [
+            0.12653197430395968,
+            0.9076365560781243,
+            0.2706088898697895
+          ],
+          "hits": 67,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 243,
+          "laser_rmse_m": 0.8061348279598498,
+          "laser_bias_m": -0.026171547967227704,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 66
+        },
+        "gru": {
+          "n": 69,
+          "rmse_m": 0.9635368741210231,
+          "radial_rmse_m": 0.17711583380656293,
+          "rtn_rmse_m": [
+            0.17711583380656293,
+            0.9076365560781243,
+            0.2706088898697895
+          ],
+          "hits": 67,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 243,
+          "laser_rmse_m": 0.8072051008150198,
+          "laser_bias_m": -0.0368495035917525,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 58
+        }
+      },
+      "date_clusters": [
+        "2020-02-01",
+        "2020-02-02",
+        "2020-02-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 4.728494716196541,
+        "gru": 3.9304843194393646
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          3.358225139376747,
+          5.673915237624271
+        ],
+        "gru": [
+          1.5531615336138227,
+          5.316474755029965
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 61.655467083034175,
+        "gru": 46.32642099460966
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          52.26784754981204,
+          68.44637811592686
+        ],
+        "gru": [
+          20.025007826394436,
+          66.82804909111937
+        ]
+      },
+      "fixture_sha256": "0e9852fe4bab4f872aded200b8b3dcf8ec9ba1296b7810481a4a500a90e6fb52",
+      "eligible_origins": 69,
+      "archived_laser_n": 244,
+      "excluded_laser_indices": [
+        0
+      ],
+      "excluded_hours": {
+        "47": "reference gap at target",
+        "71": "target outside arc"
+      },
+      "reference_only_geometry": {
+        "n": 244,
+        "rms_m": 0.04527784532097525,
+        "bias_m": 0.023835653755489402
+      },
+      "stations_used": [
+        "7090",
+        "7105",
+        "7119",
+        "7810",
+        "7839",
+        "7840",
+        "7941"
+      ],
+      "sessions_used": 21
+    },
+    "s3a/2020-06-01": {
+      "models": {
+        "physics": {
+          "n": 70,
+          "rmse_m": 1.2929786194529813,
+          "radial_rmse_m": 0.348862394881908,
+          "rtn_rmse_m": [
+            0.34886239488190796,
+            1.2275407127800428,
+            0.20792435708031387
+          ],
+          "hits": 62,
+          "radius_m": 1.994382795092519,
+          "laser_n": 798,
+          "laser_rmse_m": 0.7933879466478325,
+          "laser_bias_m": -0.027527048394905596,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 51
+        },
+        "ridge": {
+          "n": 70,
+          "rmse_m": 1.2512247361556643,
+          "radial_rmse_m": 0.12439694758318456,
+          "rtn_rmse_m": [
+            0.12439694758318456,
+            1.2275407127800428,
+            0.20792435708031387
+          ],
+          "hits": 62,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 798,
+          "laser_rmse_m": 0.7930291124120014,
+          "laser_bias_m": 0.005303938697613916,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 66
+        },
+        "gru": {
+          "n": 70,
+          "rmse_m": 1.2504627992786834,
+          "radial_rmse_m": 0.11648378676915926,
+          "rtn_rmse_m": [
+            0.11648378676915924,
+            1.2275407127800428,
+            0.20792435708031387
+          ],
+          "hits": 62,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 798,
+          "laser_rmse_m": 0.7918971340585448,
+          "laser_bias_m": 0.00509310514318353,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 67
+        }
+      },
+      "date_clusters": [
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 3.2292787111191212,
+        "gru": 3.288207518256181
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          2.6213149973540295,
+          3.931650167158496
+        ],
+        "gru": [
+          2.696905549934381,
+          3.9559970931916433
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 64.34211614430563,
+        "gru": 66.61039181119257
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          58.897501791738804,
+          74.04604974798191
+        ],
+        "gru": [
+          61.351717102614515,
+          75.16013891415913
+        ]
+      },
+      "fixture_sha256": "8c53c422a04c91206525f1e3a67c541c97040a19fd7932a675703f3dba0d55e3",
+      "eligible_origins": 70,
+      "archived_laser_n": 815,
+      "excluded_laser_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "excluded_hours": {
+        "71": "target outside arc"
+      },
+      "reference_only_geometry": {
+        "n": 815,
+        "rms_m": 0.1730447568493936,
+        "bias_m": 0.09411721958727376
+      },
+      "stations_used": [
+        "1873",
+        "1884",
+        "1888",
+        "1890",
+        "1893",
+        "7090",
+        "7105",
+        "7110",
+        "7119",
+        "7249",
+        "7403",
+        "7501",
+        "7810",
+        "7824",
+        "7840",
+        "7841",
+        "7941"
+      ],
+      "sessions_used": 55
+    },
+    "s3a/2020-10-01": {
+      "models": {
+        "physics": {
+          "n": 70,
+          "rmse_m": 1.060823943546467,
+          "radial_rmse_m": 0.3211718700473613,
+          "rtn_rmse_m": [
+            0.3211718700473613,
+            0.9224705859945315,
+            0.41381648960217166
+          ],
+          "hits": 68,
+          "radius_m": 1.994382795092519,
+          "laser_n": 349,
+          "laser_rmse_m": 0.7246794393313943,
+          "laser_bias_m": 0.04752639533029896,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 62
+        },
+        "ridge": {
+          "n": 70,
+          "rmse_m": 1.0170411044855094,
+          "radial_rmse_m": 0.1103473566577218,
+          "rtn_rmse_m": [
+            0.11034735665772179,
+            0.9224705859945315,
+            0.41381648960217166
+          ],
+          "hits": 67,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 349,
+          "laser_rmse_m": 0.743320976354236,
+          "laser_bias_m": 0.03408481630551386,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 69
+        },
+        "gru": {
+          "n": 70,
+          "rmse_m": 1.0177718327649492,
+          "radial_rmse_m": 0.11689069457388394,
+          "rtn_rmse_m": [
+            0.11689069457388394,
+            0.9224705859945315,
+            0.41381648960217166
+          ],
+          "hits": 67,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 349,
+          "laser_rmse_m": 0.7448138389520211,
+          "laser_bias_m": 0.03360801869116051,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 68
+        }
+      },
+      "date_clusters": [
+        "2020-10-01",
+        "2020-10-02",
+        "2020-10-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 4.127248383420357,
+        "gru": 4.0583652964684465
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          3.6599668347616077,
+          4.4312655555517555
+        ],
+        "gru": [
+          3.400337778136586,
+          4.580798195967251
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 65.64227226953297,
+        "gru": 63.604940072539115
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          63.65367549738949,
+          68.19573088035862
+        ],
+        "gru": [
+          56.11314672862036,
+          69.66984239200977
+        ]
+      },
+      "fixture_sha256": "583efb649d374408d0e320430e9d39b20e6d0a06dc28473b6cfe97da84d110c2",
+      "eligible_origins": 70,
+      "archived_laser_n": 376,
+      "excluded_laser_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "excluded_hours": {
+        "71": "target outside arc"
+      },
+      "reference_only_geometry": {
+        "n": 376,
+        "rms_m": 0.08101353538411167,
+        "bias_m": 0.06482487798456667
+      },
+      "stations_used": [
+        "1890",
+        "7090",
+        "7105",
+        "7110",
+        "7124",
+        "7403",
+        "7501",
+        "7825",
+        "7839",
+        "7840",
+        "7841",
+        "7941"
+      ],
+      "sessions_used": 30
+    },
+    "s3b/2020-02-01": {
+      "models": {
+        "physics": {
+          "n": 67,
+          "rmse_m": 1.169090207329671,
+          "radial_rmse_m": 0.37360270502928594,
+          "rtn_rmse_m": [
+            0.37360270502928594,
+            1.0837259006586712,
+            0.22963254105305952
+          ],
+          "hits": 63,
+          "radius_m": 1.994382795092519,
+          "laser_n": 236,
+          "laser_rmse_m": 0.7762789431107874,
+          "laser_bias_m": 0.039892343710516025,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 49
+        },
+        "ridge": {
+          "n": 67,
+          "rmse_m": 1.1160544421961196,
+          "radial_rmse_m": 0.1355897720211912,
+          "rtn_rmse_m": [
+            0.13558977202119118,
+            1.0837259006586712,
+            0.22963254105305952
+          ],
+          "hits": 63,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 236,
+          "laser_rmse_m": 0.7489498730985549,
+          "laser_bias_m": 0.03016565326784769,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 64
+        },
+        "gru": {
+          "n": 67,
+          "rmse_m": 1.1215532162585038,
+          "radial_rmse_m": 0.17518186330456867,
+          "rtn_rmse_m": [
+            0.1751818633045687,
+            1.0837259006586712,
+            0.22963254105305952
+          ],
+          "hits": 63,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 236,
+          "laser_rmse_m": 0.7634524175080196,
+          "laser_bias_m": 0.08134413032962198,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 53
+        }
+      },
+      "date_clusters": [
+        "2020-02-01",
+        "2020-02-02",
+        "2020-02-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 4.536498963128843,
+        "gru": 4.06615253238215
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          4.416349365521288,
+          4.693162753104685
+        ],
+        "gru": [
+          3.50811906473405,
+          4.451379257129462
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 63.70749724347885,
+        "gru": 53.11011913288033
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          60.60896139718008,
+          66.05052713413991
+        ],
+        "gru": [
+          41.71927890093685,
+          61.44915162194691
+        ]
+      },
+      "fixture_sha256": "290c3a7ca0c476ae7737d6e35e8a5fa6e9811ade1b57d84aad83cffa059ac388",
+      "eligible_origins": 67,
+      "archived_laser_n": 252,
+      "excluded_laser_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "excluded_hours": {
+        "49": "reference gap at target",
+        "54": "reference gap at target",
+        "55": "reference gap at target",
+        "71": "target outside arc"
+      },
+      "reference_only_geometry": {
+        "n": 221,
+        "rms_m": 0.051761607289350565,
+        "bias_m": 0.024496905165366255
+      },
+      "stations_used": [
+        "1890",
+        "7090",
+        "7119",
+        "7501",
+        "7839",
+        "7840",
+        "7941"
+      ],
+      "sessions_used": 18
+    },
+    "s3b/2020-06-01": {
+      "models": {
+        "physics": {
+          "n": 70,
+          "rmse_m": 1.1658550377452652,
+          "radial_rmse_m": 0.3164407498161127,
+          "rtn_rmse_m": [
+            0.3164407498161127,
+            1.0938043703571605,
+            0.2503501952853385
+          ],
+          "hits": 65,
+          "radius_m": 1.994382795092519,
+          "laser_n": 570,
+          "laser_rmse_m": 0.7686049754859062,
+          "laser_bias_m": -0.053133499643381425,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 57
+        },
+        "ridge": {
+          "n": 70,
+          "rmse_m": 1.1310849130385778,
+          "radial_rmse_m": 0.1423722571699149,
+          "rtn_rmse_m": [
+            0.1423722571699149,
+            1.0938043703571605,
+            0.2503501952853385
+          ],
+          "hits": 65,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 570,
+          "laser_rmse_m": 0.757506159083379,
+          "laser_bias_m": 0.02944492095971088,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 64
+        },
+        "gru": {
+          "n": 70,
+          "rmse_m": 1.1315952176744255,
+          "radial_rmse_m": 0.14637115758167266,
+          "rtn_rmse_m": [
+            0.14637115758167263,
+            1.0938043703571605,
+            0.2503501952853385
+          ],
+          "hits": 65,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 570,
+          "laser_rmse_m": 0.75565056260897,
+          "laser_bias_m": 0.018126329796372406,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 65
+        }
+      },
+      "date_clusters": [
+        "2020-06-01",
+        "2020-06-02",
+        "2020-06-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 2.982371185180277,
+        "gru": 2.93860033723381
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          2.4129725165977334,
+          3.4650573832706644
+        ],
+        "gru": [
+          2.4017907844327335,
+          3.4461078364457443
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 55.00824174742064,
+        "gru": 53.74452953144291
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          48.35783377397145,
+          62.32887127869042
+        ],
+        "gru": [
+          48.033839447173165,
+          61.72183564955077
+        ]
+      },
+      "fixture_sha256": "99ba9158a6b336e89ec199fa4891684bc08223e53c2cb854cf02d0137e464bae",
+      "eligible_origins": 70,
+      "archived_laser_n": 575,
+      "excluded_laser_indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "excluded_hours": {
+        "71": "target outside arc"
+      },
+      "reference_only_geometry": {
+        "n": 575,
+        "rms_m": 0.20942301412799103,
+        "bias_m": 0.08946214656831454
+      },
+      "stations_used": [
+        "1873",
+        "1884",
+        "1888",
+        "1890",
+        "1893",
+        "7090",
+        "7119",
+        "7249",
+        "7810",
+        "7811",
+        "7824",
+        "7839",
+        "7840",
+        "7841",
+        "7941"
+      ],
+      "sessions_used": 44
+    },
+    "s3b/2020-10-01": {
+      "models": {
+        "physics": {
+          "n": 70,
+          "rmse_m": 1.2820150505500467,
+          "radial_rmse_m": 0.37708795851514726,
+          "rtn_rmse_m": [
+            0.3770879585151473,
+            1.1271882060774547,
+            0.4804310662931847
+          ],
+          "hits": 64,
+          "radius_m": 1.994382795092519,
+          "laser_n": 334,
+          "laser_rmse_m": 0.9432044538965684,
+          "laser_bias_m": 0.21642957600900167,
+          "radial_radius_m": 0.44370073346809513,
+          "radial_hits": 49
+        },
+        "ridge": {
+          "n": 70,
+          "rmse_m": 1.2310781629806902,
+          "radial_rmse_m": 0.11910575967682852,
+          "rtn_rmse_m": [
+            0.11910575967682852,
+            1.1271882060774547,
+            0.4804310662931847
+          ],
+          "hits": 63,
+          "radius_m": 1.9137967941325809,
+          "laser_n": 334,
+          "laser_rmse_m": 0.9533292614880574,
+          "laser_bias_m": 0.22104561729091748,
+          "radial_radius_m": 0.2516417730862179,
+          "radial_hits": 68
+        },
+        "gru": {
+          "n": 70,
+          "rmse_m": 1.2302631151901804,
+          "radial_rmse_m": 0.11036335994219315,
+          "rtn_rmse_m": [
+            0.11036335994219315,
+            1.1271882060774547,
+            0.4804310662931847
+          ],
+          "hits": 63,
+          "radius_m": 1.9075460549490448,
+          "laser_n": 334,
+          "laser_rmse_m": 0.9569441120273625,
+          "laser_bias_m": 0.23005112331718885,
+          "radial_radius_m": 0.23759415703420012,
+          "radial_hits": 69
+        }
+      },
+      "date_clusters": [
+        "2020-10-01",
+        "2020-10-02",
+        "2020-10-03"
+      ],
+      "gain_pct": {
+        "physics": 0.0,
+        "ridge": 3.973189515014053,
+        "gru": 4.036765039354428
+      },
+      "paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          3.354096388792327,
+          5.295980352777896
+        ],
+        "gru": [
+          3.3562551848037914,
+          5.370902512040033
+        ]
+      },
+      "radial_gain_pct": {
+        "physics": 0.0,
+        "ridge": 68.41432960473487,
+        "gru": 70.73272761698118
+      },
+      "radial_paired95_pct": {
+        "physics": [
+          0.0,
+          0.0
+        ],
+        "ridge": [
+          63.635518536813706,
+          75.37920976657149
+        ],
+        "gru": [
+          63.71108074927587,
+          78.16070054689779
+        ]
+      },
+      "fixture_sha256": "14c6974dca9517afe0a74af90a644bf24ae46b203019e2fcd640ca1d8d219f42",
+      "eligible_origins": 70,
+      "archived_laser_n": 334,
+      "excluded_laser_indices": [],
+      "excluded_hours": {
+        "71": "target outside arc"
+      },
+      "reference_only_geometry": {
+        "n": 334,
+        "rms_m": 0.10964783029460926,
+        "bias_m": 0.0796462608258028
+      },
+      "stations_used": [
+        "1890",
+        "7090",
+        "7105",
+        "7110",
+        "7124",
+        "7403",
+        "7501",
+        "7825",
+        "7839",
+        "7941"
+      ],
+      "sessions_used": 29
+    }
+  },
+  "gate": {
+    "recommended": "ridge",
+    "qualifies": {
+      "ridge": true,
+      "gru": true
+    },
+    "neural_win": false,
+    "per_spacecraft": {
+      "ridge": {
+        "s3a": {
+          "radial_gain_at_least_30pct": true,
+          "positive_paired_lower_bound": true,
+          "lower_radial_rmse_each_block": true,
+          "position_within_two_percent": true,
+          "independent_laser_each_block": true,
+          "laser_within_five_percent": true,
+          "radial_coverage_at_least_85pct": true,
+          "sphere_coverage_at_least_85pct": true,
+          "radial_radius_within_ten_percent": true,
+          "sphere_radius_within_ten_percent": true
+        },
+        "s3b": {
+          "radial_gain_at_least_30pct": true,
+          "positive_paired_lower_bound": true,
+          "lower_radial_rmse_each_block": true,
+          "position_within_two_percent": true,
+          "independent_laser_each_block": true,
+          "laser_within_five_percent": true,
+          "radial_coverage_at_least_85pct": true,
+          "sphere_coverage_at_least_85pct": true,
+          "radial_radius_within_ten_percent": true,
+          "sphere_radius_within_ten_percent": true
+        }
+      },
+      "gru": {
+        "s3a": {
+          "radial_gain_at_least_30pct": true,
+          "positive_paired_lower_bound": true,
+          "lower_radial_rmse_each_block": true,
+          "position_within_two_percent": true,
+          "independent_laser_each_block": true,
+          "laser_within_five_percent": true,
+          "radial_coverage_at_least_85pct": true,
+          "sphere_coverage_at_least_85pct": true,
+          "radial_radius_within_ten_percent": true,
+          "sphere_radius_within_ten_percent": true
+        },
+        "s3b": {
+          "radial_gain_at_least_30pct": true,
+          "positive_paired_lower_bound": true,
+          "lower_radial_rmse_each_block": true,
+          "position_within_two_percent": true,
+          "independent_laser_each_block": true,
+          "laser_within_five_percent": true,
+          "radial_coverage_at_least_85pct": true,
+          "sphere_coverage_at_least_85pct": true,
+          "radial_radius_within_ten_percent": true,
+          "sphere_radius_within_ten_percent": true
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 Estimate a satellite's position and velocity from one ground station's observations. Three sightings give a starting orbit. A weighted least-squares fit then uses every azimuth and elevation, plus slant range when the station measures it.
 
+**[Open the research atlas](docs/tracking/transfer/atlas/index.html)** to explore what a learned model adds to physics. Click through individual historical forecasts from two Sentinel spacecraft, compare the 2019 full-orbit correction with the new 2020 altitude-only test, and see how the same idea fared at two coastal gauges. The [research guide](docs/tracking/transfer/README.md) includes the protocols, models, observation sources and offline verification command.
+
 **Orbit tracking experiment:** [Try the one-look demo](docs/tracking/demo.html) or [read the benchmark](docs/tracking/README.md). A Bayesian filter, GRU and Transformer use the same observations to distinguish a sensor fault from a maneuver and decide which station should look next.
 
 The [persistent telescope bias study](docs/tracking/persistent-bias/README.md) adds a fourth cause: a telescope that stays misaligned across sightings. The Bayesian filter gave the lowest position error on both test samples. Accounting for orbital curvature brought its maneuver uncertainty much closer to the intended 90% coverage.

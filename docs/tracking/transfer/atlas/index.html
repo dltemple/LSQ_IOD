@@ -1,0 +1,1963 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="A local research atlas of historical Sentinel-3A and Sentinel-3B orbit forecasts, learned corrections and independent laser ranges."
+    />
+    <title>One orbit later · Sentinel-3 residual study</title>
+    <style>
+      :root {
+  --paper: #faf9f5;
+  --surface: #fffefa;
+  --ink: #132d38;
+  --secondary: #485f68;
+  --rule: #cbd6d2;
+  --teal: #006c60;
+  --teal-light: #deeee7;
+  --rust: #9d471e;
+  --rust-light: #f5e7db;
+  --blue: #365b89;
+  --serif: Georgia, "Iowan Old Style", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 16px;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.52 var(--sans);
+}
+main,
+.ribbon,
+footer {
+  width: min(1250px, calc(100% - 96px));
+  margin: 0 auto;
+}
+a {
+  color: var(--teal);
+  text-decoration-color: #83aaa0;
+  text-underline-offset: 0.19em;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+svg text {
+  font-family: var(--sans);
+}
+p {
+  margin: 0 0 0.85em;
+}
+small {
+  font-size: 0.85em;
+}
+code,
+.mono,
+time {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.08;
+}
+h1,
+h2,
+.serif {
+  font: normal clamp(2.5rem, 6.1vw, 5.65rem) / 0.98 var(--serif);
+  letter-spacing: -0.052em;
+}
+h2 {
+  font-size: clamp(2rem, 3.45vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.047em;
+}
+h3 {
+  font-size: 1.12rem;
+  letter-spacing: -0.018em;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: var(--ink);
+}
+button,
+select,
+summary,
+label[for="origin"] {
+  cursor: pointer;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #ac500f;
+  outline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.skip {
+  position: absolute;
+  left: 0.7rem;
+  top: -6rem;
+  z-index: 3;
+  background: white;
+  padding: 0.8rem;
+}
+.skip:focus {
+  top: 0.7rem;
+}
+.ribbon {
+  border-bottom: 1px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.3rem 0 1.05rem;
+  gap: 1rem;
+}
+.lab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 780;
+  letter-spacing: 0.045em;
+  color: var(--teal);
+  font-size: 0.88rem;
+  text-transform: uppercase;
+}
+.lab i {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 1.7px solid currentColor;
+  position: relative;
+}
+.lab i::before,
+.lab i::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.lab i::before {
+  width: 7px;
+  height: 1px;
+  top: 6px;
+  left: 3px;
+}
+.lab i::after {
+  height: 7px;
+  width: 1px;
+  left: 6px;
+  top: 3px;
+}
+.ribbon nav {
+  display: flex;
+  gap: 1.25rem;
+}
+.ribbon nav a {
+  font-size: 0.84rem;
+  color: var(--secondary);
+  text-decoration: none;
+}
+.ribbon nav a:hover {
+  text-decoration: underline;
+}
+.slug,
+.eyebrow {
+  font: 650 0.74rem/1.4 var(--mono);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.slug {
+  color: var(--secondary);
+  text-align: right;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(225px, 0.33fr);
+  column-gap: 5%;
+  padding: 4.25rem 0 2.7rem;
+  align-items: end;
+}
+.hero h1 {
+  margin: 0.65rem 0 1rem;
+}
+.dek {
+  font: normal clamp(1.1rem, 1.55vw, 1.4rem) / 1.47 var(--sans);
+  color: var(--secondary);
+  max-width: 52rem;
+  margin: 0;
+}
+.card-index {
+  margin: 0;
+  border-left: 2px solid var(--teal);
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  display: grid;
+  gap: 0.64rem;
+}
+.card-index dt {
+  font: 600 0.66rem/1.2 var(--mono);
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.card-index dd {
+  margin: 0.12rem 0 0;
+  font-weight: 600;
+  font-size: 0.96rem;
+}
+.mock {
+  background: #ffe2b8;
+  text-align: center;
+  padding: 0.5rem;
+  color: #6b3300;
+  font-weight: 700;
+}
+.verdict {
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.25rem 0;
+  display: grid;
+  grid-template-columns: minmax(145px, 0.24fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+.verdict p {
+  margin: 0;
+  max-width: 61rem;
+}
+.verdict strong {
+  display: block;
+  font-size: 1.18rem;
+  margin: 0 0 0.12rem;
+}
+.muted,
+.caption {
+  color: var(--secondary);
+}
+.caption {
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+.section {
+  padding: 3.3rem 0;
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 1rem;
+}
+.section-head {
+  display: flex;
+  gap: 1.4rem;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1.55rem;
+}
+.section-head h2 {
+  margin-top: 0.5rem;
+}
+.section-head .intro {
+  max-width: 36rem;
+  font-size: 1rem;
+  color: var(--secondary);
+  margin: 0;
+}
+.controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.2rem;
+  padding: 0.85rem 1rem;
+  background: #f0f3ee;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.controls label {
+  display: grid;
+  gap: 0.23rem;
+  font-size: 0.74rem;
+  font-weight: 650;
+  color: var(--secondary);
+}
+.controls select {
+  font-size: 0.97rem;
+  background-color: var(--surface);
+  border: 1px solid #a8bab3;
+  border-radius: 3px;
+  padding: 0.43rem 2rem 0.43rem 0.56rem;
+  min-height: 2.65rem;
+}
+.frozen {
+  font-size: 0.78rem;
+  color: var(--secondary);
+  margin: auto 0 0.38rem auto;
+  max-width: 18rem;
+}
+.frozen b {
+  font-weight: 700;
+  color: var(--ink);
+}
+.plot-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(270px, 0.66fr);
+  gap: clamp(1.2rem, 3.5vw, 3.25rem);
+  padding-top: 1.75rem;
+  align-items: start;
+}
+.plot-card {
+  min-width: 0;
+}
+.plot-card .titleline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.plot-card .titleline h3 {
+  font: normal clamp(1.4rem, 2.1vw, 2rem) / 1.13 var(--serif);
+  letter-spacing: -0.025em;
+}
+.plot-card figure,
+.static-figure {
+  margin: 0;
+}
+.plot-card figcaption {
+  margin: 0.25rem 0 0.75rem;
+}
+.plot-card .plot {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 510px;
+}
+.point-key {
+  display: flex;
+  gap: 0.8rem 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.79rem;
+  color: var(--secondary);
+}
+.key-dot,
+.key-x {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  vertical-align: baseline;
+  margin: 0 0.2rem 0 0;
+}
+.key-dot {
+  border-radius: 50%;
+  background: var(--teal);
+}
+.key-x {
+  font: bold 0.93rem/1 var(--sans);
+  color: var(--rust);
+  width: 0.75rem;
+}
+.key-scale {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.key-scale select {
+  font-size: 0.8rem;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+}
+.stats {
+  padding-left: clamp(0.8rem, 1.8vw, 1.8rem);
+  border-left: 1px solid var(--rule);
+}
+.delta {
+  font: normal clamp(2rem, 4vw, 3.65rem) / 1.02 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 0.5rem 0;
+}
+.delta.good,
+.positive {
+  color: var(--teal);
+}
+.delta.bad,
+.negative {
+  color: var(--rust);
+}
+.readout-title {
+  margin: 1.2rem 0 0.45rem;
+}
+.pair-table,
+.gate-table,
+.raw-table {
+  border-collapse: collapse;
+  width: 100%;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.pair-table :is(td, th),
+.gate-table :is(td, th),
+.raw-table :is(td, th) {
+  padding: 0.57rem 0.44rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  vertical-align: middle;
+  font-weight: 400;
+}
+.pair-table :is(td, th):first-child,
+.gate-table :is(td, th):first-child,
+.raw-table :is(td, th):first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.pair-table :is(td, th):last-child,
+.gate-table :is(td, th):last-child,
+.raw-table :is(td, th):last-child {
+  padding-right: 0;
+}
+.pair-table {
+  font-size: 0.86rem;
+}
+.pair-table thead th,
+.gate-table thead th,
+.raw-table thead th {
+  font-weight: 700;
+  color: var(--secondary);
+  font-size: 0.8rem;
+  vertical-align: bottom;
+}
+.pair-table td {
+  white-space: nowrap;
+}
+.pair-table thead th:last-child {
+  color: var(--teal);
+}
+.stats .caption {
+  margin: 0.8rem 0;
+}
+.caption b {
+  color: var(--ink);
+}
+.inspect {
+  margin: 1.3rem 0 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  padding: 1.1rem 1.3rem;
+}
+.inspect .bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+.inspect .bar label {
+  font-weight: 650;
+}
+.inspect time {
+  font-size: 0.91rem;
+}
+.slab {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  margin: 0.7rem 0;
+}
+.slab button {
+  display: grid;
+  place-items: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: 1.14rem;
+  line-height: 1;
+}
+.slab input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+.inspector-data {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 2rem;
+}
+.inspector-data strong {
+  display: block;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.inspector-data span {
+  display: block;
+  font: 600 0.68rem/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.inspector-data .xyz strong {
+  font-family: var(--mono);
+  font-size: 0.91rem;
+}
+.inspection-tip {
+  font-size: 0.79rem;
+  color: var(--secondary);
+  margin: 0.7rem 0 0;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.7fr;
+  margin: 1.5rem 0 2.4rem;
+  column-gap: 0.35rem;
+}
+.timeline article {
+  border-top: 3px solid #90aca5;
+  padding: 0.7rem 0.75rem 0.65rem 0;
+}
+.timeline article:last-child {
+  border-color: var(--teal);
+}
+.timeline h3 {
+  font-size: 0.98rem;
+  margin: 0.18rem 0;
+}
+.timeline p {
+  font-size: 0.86rem;
+  color: var(--secondary);
+  margin: 0;
+}
+.evidence-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(250px, 0.65fr);
+  align-items: start;
+  gap: 3rem;
+}
+.gate-table {
+  font-size: 0.9rem;
+}
+.gate-table td:nth-child(2) {
+  color: var(--secondary);
+}
+.gate-table .gate-dot {
+  display: inline-block;
+  width: 1.2rem;
+  text-align: center;
+  margin-left: 0.14rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.gate-dot.met {
+  color: var(--teal);
+}
+.gate-dot.missed {
+  color: var(--rust);
+}
+.gate-dot.unavailable {
+  color: var(--secondary);
+}
+.small-head {
+  padding-bottom: 0.55rem;
+}
+.method-note {
+  background: #edf1ed;
+  padding: 1.1rem 1.3rem;
+  color: var(--secondary);
+  font-size: 0.91rem;
+}
+.method-note h3 {
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.method-note p:last-child {
+  margin-bottom: 0;
+}
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+details {
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.9rem 0;
+}
+details summary {
+  font-weight: 600;
+}
+details[open] summary {
+  margin-bottom: 1rem;
+}
+.raw-table {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.raw-table tbody tr:nth-child(4n) td,
+.raw-table tbody tr:nth-child(4n) th {
+  border-bottom-color: #879e94;
+}
+.export-links {
+  display: flex;
+  gap: 0.45rem 1.25rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+}
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+.ideas article {
+  border-top: 2px solid var(--rule);
+  padding: 0.9rem 0 0;
+}
+.ideas article h3 {
+  font: normal 1.49rem/1.16 var(--serif);
+  letter-spacing: -0.03em;
+  margin: 0.42rem 0 0.65rem;
+}
+.ideas p {
+  font-size: 0.92rem;
+  color: var(--secondary);
+}
+.ideas .source {
+  font-size: 0.82rem;
+}
+.source-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+.source-grid p {
+  font-size: 0.92rem;
+  color: var(--secondary);
+}
+.hash {
+  overflow-wrap: anywhere;
+  font: 0.74rem/1.5 var(--mono);
+  color: var(--secondary);
+}
+footer {
+  padding: 1rem 0 2.2rem;
+  font-size: 0.78rem;
+  color: var(--secondary);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.fallback {
+  background: var(--teal-light);
+  padding: 1rem;
+}
+@media (max-width: 850px) {
+  main,
+  .ribbon,
+  footer {
+    width: calc(100% - 48px);
+  }
+  .ribbon nav {
+    gap: 0.6rem;
+  }
+  .hero {
+    padding: 3rem 0 2rem;
+    grid-template-columns: minmax(0, 1fr) 205px;
+  }
+  .plot-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(230px, 0.58fr);
+    gap: 1rem;
+  }
+  .stats {
+    padding-left: 1rem;
+  }
+  .evidence-grid {
+    gap: 1.5rem;
+  }
+  .ideas {
+    gap: 1.2rem;
+  }
+}
+@media (max-width: 680px) {
+  html {
+    scroll-behavior: auto;
+  }
+  main,
+  .ribbon,
+  footer {
+    width: calc(100% - 36px);
+  }
+  .ribbon {
+    padding: 0.95rem 0 0.85rem;
+  }
+  .ribbon nav {
+    display: none;
+  }
+  .slug {
+    font-size: 0.62rem;
+  }
+  .lab {
+    font-size: 0.73rem;
+  }
+  .hero {
+    display: block;
+    padding: 2.6rem 0 1.7rem;
+  }
+  .hero h1 {
+    font-size: clamp(3.35rem, 13vw, 4.8rem);
+  }
+  .card-index {
+    margin-top: 1.35rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border: 0;
+    border-top: 1px solid var(--rule);
+    padding: 0.8rem 0 0;
+    gap: 0.65rem;
+  }
+  .card-index dd {
+    font-size: 0.85rem;
+  }
+  .verdict {
+    display: block;
+  }
+  .verdict .eyebrow {
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+  .verdict p {
+    font-size: 0.92rem;
+  }
+  .section {
+    padding: 2.15rem 0;
+  }
+  .section-head {
+    display: block;
+    margin-bottom: 1.15rem;
+  }
+  .section-head .intro {
+    margin: 0.65rem 0 0;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem 0.7rem;
+    padding: 0.75rem;
+  }
+  .controls label:last-of-type {
+    grid-column: auto;
+  }
+  .controls select {
+    width: 100%;
+    font-size: 0.88rem;
+    padding-right: 0.8rem;
+  }
+  .frozen {
+    font-size: 0.69rem;
+    align-self: center;
+    margin: 0.8rem 0 0;
+    line-height: 1.35;
+  }
+  .plot-workspace,
+  .evidence-grid,
+  .ideas,
+  .source-grid {
+    display: block;
+  }
+  .plot-card .plot {
+    max-height: none;
+  }
+  .plot-card .point-key {
+    gap: 0.5rem 0.7rem;
+  }
+  .stats {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    margin: 1.2rem 0 0;
+    padding: 1rem 0 0;
+  }
+  .inspect {
+    padding: 0.9rem;
+  }
+  .inspect .bar {
+    display: block;
+  }
+  .inspect time {
+    font-size: 0.8rem;
+  }
+  .inspector-data {
+    gap: 0.7rem 1.15rem;
+  }
+  .timeline {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 0.65rem;
+  }
+  .gate-table {
+    font-size: 0.76rem;
+  }
+  .gate-table :is(td, th) {
+    padding: 0.55rem 0.23rem;
+  }
+  .gate-table .gate-dot {
+    width: auto;
+    margin: 0;
+  }
+  .method-note {
+    margin-top: 1.5rem;
+  }
+  .ideas article {
+    margin-top: 1.35rem;
+  }
+  .source-grid > div + div {
+    margin-top: 1.3rem;
+  }
+  .raw-table {
+    font-size: 0.76rem;
+  }
+  .export-links {
+    gap: 0.4rem 0.9rem;
+  }
+}
+@media (max-width: 365px) {
+  main,
+  .ribbon,
+  footer {
+    width: calc(100% - 26px);
+  }
+  .key-scale {
+    margin-left: 0;
+  }
+  .inspector-data {
+    gap: 0.5rem 0.8rem;
+  }
+  .hero h1 {
+    font-size: 3rem;
+  }
+  .gate-table .gate-dot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+@media print {
+  html {
+    font-size: 11px;
+  }
+  body {
+    background: white;
+  }
+  main,
+  .ribbon,
+  footer {
+    width: 100%;
+  }
+  .ribbon nav,
+  .controls,
+  .slab,
+  .key-scale,
+  .skip,
+  .navback,
+  .inspection-tip {
+    display: none;
+  }
+  .hero {
+    padding: 2rem 0 1.5rem;
+  }
+  .section {
+    padding: 1.5rem 0;
+  }
+  .plot-workspace {
+    grid-template-columns: 1.1fr 0.7fr;
+  }
+  .hero,
+  .section-head,
+  .inspect,
+  table,
+  .timeline,
+  .ideas,
+  .method-note {
+    break-inside: avoid;
+  }
+  .key-scale {
+    display: none;
+  }
+  .plot-card .plot {
+    max-height: 330px;
+  }
+  .section-head h2 {
+    font-size: 2.5rem;
+  }
+  a {
+    text-decoration: none;
+  }
+  .ideas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .controls + div {
+    padding-top: 0.8rem;
+  }
+  .ribbon {
+    padding: 0.5rem 0;
+  }
+  details:not([open]) {
+    display: none;
+  }
+}
+
+.axis-panel,
+.follow-ups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 3.5vw, 3.25rem);
+}
+.axis-panel {
+  border-top: 1px solid var(--rule);
+  margin-top: 1.5rem;
+  padding: 1rem 0 0.1rem;
+  align-items: center;
+}
+.axis-panel h3 {
+  font: normal 1.5rem/1.15 var(--serif);
+  margin: 0.35rem 0 0.45rem;
+}
+.axis-panel .caption {
+  max-width: 31rem;
+  margin-bottom: 0;
+}
+.axis-values {
+  display: grid;
+  gap: 0.45rem;
+  font-variant-numeric: tabular-nums;
+}
+.direction-row {
+  display: grid;
+  grid-template-columns: 90px minmax(75px, 1fr) 90px;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.87rem;
+}
+.direction-row b {
+  text-align: right;
+  font-weight: 650;
+  font-size: 0.83rem;
+}
+.direction-track {
+  position: relative;
+  height: 17px;
+  background: #f0f2eb;
+  border-block: 1px solid #dfe5df;
+}
+.direction-track::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  bottom: -2px;
+  background: #71877e;
+  width: 1px;
+}
+.direction-track i {
+  display: block;
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  min-width: 0;
+}
+.direction-track .less {
+  right: 50%;
+  background: var(--teal);
+}
+.direction-track .more {
+  left: 50%;
+  background: var(--rust);
+}
+.follow-ups article {
+  border-top: 2px solid var(--teal);
+  padding-top: 0.95rem;
+}
+.follow-ups h3 {
+  font: normal 1.6rem/1.1 var(--serif);
+  letter-spacing: -0.025em;
+  margin: 0.45rem 0 0.75rem;
+}
+.follow-ups article > p {
+  color: var(--secondary);
+  font-size: 0.94rem;
+}
+.follow-ups .follow-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.35rem 0 0.7rem;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.follow-table :is(td, th) {
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  white-space: nowrap;
+  padding: 0.45rem 0.22rem;
+  font-weight: 400;
+}
+.follow-table :is(td, th):first-child {
+  text-align: left;
+  padding-left: 0;
+}
+.follow-table thead th {
+  font-size: 0.76rem;
+  font-weight: 650;
+  color: var(--secondary);
+}
+.follow-ups .source {
+  font-size: 0.88rem;
+}
+@media (max-width: 680px) {
+  .axis-panel,
+  .follow-ups {
+    grid-template-columns: 1fr;
+  }
+  .direction-row {
+    grid-template-columns: 75px minmax(75px, 1fr) 84px;
+  }
+  .follow-ups {
+    gap: 1.5rem;
+  }
+}
+
+#announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 680px) {
+  .plot text[font-size="13"] {
+    font-size: 17px;
+  }
+  .plot text[font-size="15"] {
+    font-size: 19px;
+  }
+  .plot-card .point-key {
+    font-size: 0.8rem;
+  }
+}
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.35rem;
+  row-gap: .3rem;
+  align-items: baseline;
+  font-size: .83rem;
+  padding: .65rem 0 .25rem;
+}
+.study-links b { font-weight: 650; color: var(--secondary) }
+.follow-ups article { scroll-margin-top: 1.5rem }
+@media (max-width: 680px) {
+  .study-links { row-gap: .25rem; column-gap: .8rem }
+  .study-links b { width: 100% }
+  .follow-ups .follow-table { font-size: .78rem }
+}
+.follow-ups article { min-width: 0 }
+@media (max-width: 680px) {
+  .follow-ups, .axis-panel { grid-template-columns: minmax(0,1fr) }
+  .follow-table :is(td,th):first-child, .follow-table thead th { white-space: normal }
+}
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#compare">Skip to paired forecasts</a>
+
+    <div class="ribbon">
+      <span class="lab"><i aria-hidden="true"></i> Orbit Tracking Lab</span>
+      <nav aria-label="Sections">
+        <a href="#compare">Forecasts</a><a href="#decision">Decision</a
+        ><a href="#applications">Applications</a><a href="#sources">Sources</a>
+      </nav>
+      <span class="slug">Field study 02 / 2019–20</span>
+    </div>
+    <main>
+      <header class="hero">
+        <div>
+          <div class="eyebrow">Sentinel-3 · historical forecast study</div>
+          <h1>One orbit later.</h1>
+          <p class="dek">
+            Learn a correction from the last hour of navigation fixes. Then stop
+            observing, forecast one revolution ahead, and test the same
+            correction on a sister spacecraft.
+          </p>
+        </div>
+        <dl class="card-index">
+          <div>
+            <dt>Development craft</dt>
+            <dd>Sentinel-3A</dd>
+          </div>
+          <div>
+            <dt>Unseen craft</dt>
+            <dd>Sentinel-3B</dd>
+          </div>
+          <div>
+            <dt>Median forecast lead</dt>
+            <dd>100.9 min</dd>
+          </div>
+        </dl>
+      </header>
+      <section class="verdict" aria-label="Registered outcome">
+        <div class="eyebrow">Registered outcome</div>
+        <p>
+          <strong>Keep physics as the default</strong
+          ><span class="muted"
+            >July selected Recurrent GRU, but it increased total position error on both spacecraft. On unseen Sentinel-3B, 3D RMSE rose from 1.06 m to 1.68 m; radial RMSE changed from 0.34 m to 0.13 m. The comparison covers 280 forecast origins
+            and 1,054 independent laser normal points across the September
+            and November windows.</span
+          >
+        </p>
+      </section>
+      <div class="study-links" aria-label="Measured follow-up experiments"><b>Beyond the 2019 test</b><a href="#radial-result">Radial-only orbit correction, 2020 ↓</a><a href="#coast-result">Forecasting California tide gauges, 2020 ↓</a></div>
+      <section id="compare" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 &nbsp; / &nbsp; Paired forecasts</div>
+            <h2>Inspect the same orbit twice</h2>
+          </div>
+          <p class="intro">
+            Each mark compares two forecasts issued from the same position and
+            velocity. Below the diagonal, the correction reduced the distance to
+            the later GNSS position.
+          </p>
+        </div>
+        <noscript
+          ><style>
+            .interactive{display:none}
+          </style>
+          <p class="fallback">
+            The interactive selectors require JavaScript. The
+            <a href="#full-data">complete score table</a> and
+            <a href="comparison.svg">vector comparison</a> are also available
+            offline.
+          </p></noscript
+        >
+        <div class="interactive">
+          <div class="controls" role="group" aria-label="Select forecasts">
+            <label for="craft"
+              >Spacecraft<select id="craft">
+                <option value="s3a">Sentinel-3A</option>
+                <option value="s3b" selected>Sentinel-3B</option>
+              </select></label
+            ><label for="block"
+              >Test block (UTC)<select id="block">
+                <option value="all">Both blocks</option>
+              </select></label
+            ><label for="model"
+              >Compared with physics<select id="model">
+                <option value="mean">Mean residual</option>
+                <option value="ridge">Linear ridge</option>
+                <option value="gru">Recurrent GRU</option>
+                <option value="physics">Physics only</option>
+              </select></label
+            ><span class="frozen"
+              >July’s selection: <b>Recurrent GRU</b>.<br />Exploring a model
+              leaves that choice fixed.</span
+            >
+          </div>
+          <div class="plot-workspace">
+            <div class="plot-card">
+              <figure>
+                <div class="titleline">
+                  <h3>One-revolution position error</h3>
+                </div>
+                <figcaption class="caption" id="plot-pop"></figcaption>
+                <svg
+                  id="plot"
+                  class="plot"
+                  viewBox="0 0 550 395"
+                  role="img"
+                  aria-labelledby="svg-title svg-desc"
+                ></svg>
+              </figure>
+              <div class="point-key">
+                <span
+                  ><i class="key-dot" aria-hidden="true"></i> Lower error</span
+                ><span
+                  ><i class="key-x" aria-hidden="true">×</i> Higher error</span
+                ><span id="tie-key">◇ Equal</span
+                ><label class="key-scale" for="scale"
+                  >Axis spacing:
+                  <select id="scale">
+                    <option value="compressed">Compressed</option>
+                    <option value="linear">Linear</option>
+                  </select></label
+                >
+              </div>
+            </div>
+            <aside class="stats" aria-label="Model comparison">
+              <div class="eyebrow">Change in 3D RMSE</div>
+              <p class="delta" id="delta"></p>
+              <p class="caption" id="comparison-sub"></p>
+              <h3 class="readout-title">Matched measurements</h3>
+              <table class="pair-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Physics</th>
+                    <th scope="col" id="candidate-name">Correction</th>
+                  </tr>
+                </thead>
+                <tbody id="paired-table"></tbody>
+              </table>
+              <p class="caption" id="laser-note"></p>
+              <p class="caption">
+                <b>Radial error</b> is the position error along the radius from
+                Earth’s center. It matters to altimetry; no sea-surface height
+                is measured here.
+              </p>
+            </aside>
+          </div>
+          <div class="axis-panel">
+            <div>
+              <div class="eyebrow">Error by direction</div>
+              <h3>Where the error changed</h3>
+              <p class="caption">
+                Add the three changes in mean squared error to recover the total
+                3D change. Left of zero is an improvement. Units: square metres.
+              </p>
+            </div>
+            <div class="axis-values" id="axes"></div>
+          </div>
+          <div class="inspect" aria-label="Inspect an individual forecast">
+            <div class="bar">
+              <label for="origin">Individual forecast</label>
+              <time id="target-time"></time>
+            </div>
+            <div class="slab">
+              <button type="button" id="prev" aria-label="Previous forecast">
+                ←</button
+              ><input
+                type="range"
+                id="origin"
+                min="0"
+                max="0"
+                value="0"
+                aria-label="Choose forecast in target time order"
+              /><button type="button" id="next" aria-label="Next forecast">
+                →
+              </button>
+            </div>
+            <div class="inspector-data" id="individual"></div>
+            <p class="inspection-tip">
+              Choose a mark or use the slider’s arrow keys. R, T and N are
+              signed radial, along-track and cross-track position errors, in
+              metres.
+            </p>
+          </div>
+          <p class="caption" role="status" aria-live="polite" id="announce"></p>
+        </div>
+      </section>
+      <section id="decision" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 &nbsp; / &nbsp; Evidence</div>
+            <h2>What the correction had to beat</h2>
+          </div>
+          <p class="intro">
+            The 36×36 gravity model includes Earth’s rotation and the
+            gravitational pull of the Sun and Moon. Every candidate used the
+            same physical trajectory and the same earlier navigation fixes.
+          </p>
+        </div>
+        <div class="timeline" aria-label="Data split">
+          <article>
+            <span class="eyebrow">Jan–Jun / 3A</span>
+            <h3>Fit</h3>
+            <p>Learn from first-three-day blocks.</p>
+          </article>
+          <article>
+            <span class="eyebrow">Jul / 3A</span>
+            <h3>Select</h3>
+            <p>Choose by position RMSE.</p>
+          </article>
+          <article>
+            <span class="eyebrow">Aug / 3A</span>
+            <h3>Calibrate</h3>
+            <p>Freeze each model’s 90% radius.</p>
+          </article>
+          <article>
+            <span class="eyebrow">Sep + Nov / 3A &amp; 3B</span>
+            <h3>Test</h3>
+            <p>
+              First three UTC days per month. No updates to the learned weights.
+            </p>
+          </article>
+        </div>
+        <div class="evidence-grid">
+          <div>
+            <h3 class="small-head">Registered thresholds · Recurrent GRU</h3>
+            <div class="table-scroll">
+              <table class="gate-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Check</th>
+                    <th scope="col">Required</th>
+                    <th scope="col">3A</th>
+                    <th scope="col">3B</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope='row'>Pooled 3D RMSE reduction</th><td>≥ 10%</td><td>-34.3% <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td><td>-59.2% <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td></tr><tr><th scope='row'>Blocks with lower 3D RMSE</th><td>2 of 2</td><td>0 of 2 <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td><td>0 of 2 <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td></tr><tr><th scope='row'>Change in laser range RMS</th><td>≤ +5%</td><td>+10.8% <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td><td>+38.3% <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td></tr><tr><th scope='row'>Inside August radius</th><td>≥ 85%</td><td>77.1% <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td><td>75.0% <span class="gate-dot missed" aria-label="missed" title="missed">×</span></td></tr><tr><th scope='row'>Change in radius vs physics</th><td>≤ +10%</td><td>-2.4% <span class="gate-dot met" aria-label="met" title="met">✓</span></td><td>-2.4% <span class="gate-dot met" aria-label="met" title="met">✓</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="caption" style="margin:.8rem 0 0">
+              Every condition must hold on each spacecraft. Laser coverage must
+              include both blocks. A separate neural claim requires beating
+              ridge on both spacecraft.
+            </p>
+          </div>
+          <aside class="method-note">
+            <h3>Two independent measurements</h3>
+            <p>
+              <b>Navigation:</b> dated GNSS positions fit the earlier hour;
+              later positions grade the forecast. The archive was processed
+              retrospectively.
+            </p>
+            <p>
+              <b>Laser:</b> ground stations measured the round trip. No laser
+              return trained the models or selected their radii. Multiple
+              returns from one pass are correlated.
+            </p>
+            <p>
+              Overlapping hourly forecasts on six test dates per craft describe
+              these arcs. They cannot establish accuracy on a different mission.
+            </p>
+          </aside>
+        </div>
+        <details id="full-data">
+          <summary>All spacecraft, blocks and model scores</summary>
+          <div
+            class="table-scroll"
+            role="region"
+            tabindex="0"
+            aria-label="All model scores; scroll horizontally on narrow screens"
+          >
+            <table class="raw-table">
+              <thead>
+                <tr>
+                  <th>Spacecraft</th>
+                  <th>Block</th>
+                  <th>Model</th>
+                  <th>Origins</th>
+                  <th>3D RMSE</th>
+                  <th>Radial RMSE</th>
+                  <th>Inside</th>
+                  <th>Radius</th>
+                  <th>Laser N</th>
+                  <th>Laser RMS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Sentinel-3A</th><td>Both blocks</td><td>Physics only</td><td>140</td><td>1.16 m</td><td>0.35 m</td><td>133/140</td><td>1.99 m</td><td>544</td><td>0.67 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>Both blocks</td><td>Mean residual</td><td>140</td><td>1.27 m</td><td>0.35 m</td><td>117/140</td><td>1.67 m</td><td>544</td><td>0.68 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>Both blocks</td><td>Linear ridge</td><td>140</td><td>1.50 m</td><td>0.14 m</td><td>101/140</td><td>1.75 m</td><td>544</td><td>0.69 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>Both blocks</td><td>Recurrent GRU</td><td>140</td><td>1.55 m</td><td>0.14 m</td><td>108/140</td><td>1.95 m</td><td>544</td><td>0.74 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>September</td><td>Physics only</td><td>70</td><td>1.17 m</td><td>0.33 m</td><td>66/70</td><td>1.99 m</td><td>262</td><td>0.51 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>September</td><td>Mean residual</td><td>70</td><td>1.30 m</td><td>0.33 m</td><td>58/70</td><td>1.67 m</td><td>262</td><td>0.45 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>September</td><td>Linear ridge</td><td>70</td><td>1.63 m</td><td>0.15 m</td><td>44/70</td><td>1.75 m</td><td>262</td><td>0.67 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>September</td><td>Recurrent GRU</td><td>70</td><td>1.60 m</td><td>0.14 m</td><td>53/70</td><td>1.95 m</td><td>262</td><td>0.63 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>November</td><td>Physics only</td><td>70</td><td>1.14 m</td><td>0.38 m</td><td>67/70</td><td>1.99 m</td><td>282</td><td>0.79 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>November</td><td>Mean residual</td><td>70</td><td>1.23 m</td><td>0.38 m</td><td>59/70</td><td>1.67 m</td><td>282</td><td>0.84 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>November</td><td>Linear ridge</td><td>70</td><td>1.37 m</td><td>0.14 m</td><td>57/70</td><td>1.75 m</td><td>282</td><td>0.72 m</td></tr><tr><th scope="row">Sentinel-3A</th><td>November</td><td>Recurrent GRU</td><td>70</td><td>1.51 m</td><td>0.14 m</td><td>55/70</td><td>1.95 m</td><td>282</td><td>0.84 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>Both blocks</td><td>Physics only</td><td>140</td><td>1.06 m</td><td>0.34 m</td><td>137/140</td><td>1.99 m</td><td>510</td><td>0.65 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>Both blocks</td><td>Mean residual</td><td>140</td><td>1.21 m</td><td>0.34 m</td><td>118/140</td><td>1.67 m</td><td>510</td><td>0.71 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>Both blocks</td><td>Linear ridge</td><td>140</td><td>1.62 m</td><td>0.12 m</td><td>90/140</td><td>1.75 m</td><td>510</td><td>0.83 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>Both blocks</td><td>Recurrent GRU</td><td>140</td><td>1.68 m</td><td>0.13 m</td><td>105/140</td><td>1.95 m</td><td>510</td><td>0.90 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>September</td><td>Physics only</td><td>70</td><td>1.03 m</td><td>0.34 m</td><td>70/70</td><td>1.99 m</td><td>227</td><td>0.71 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>September</td><td>Mean residual</td><td>70</td><td>1.26 m</td><td>0.34 m</td><td>56/70</td><td>1.67 m</td><td>227</td><td>0.77 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>September</td><td>Linear ridge</td><td>70</td><td>1.78 m</td><td>0.13 m</td><td>37/70</td><td>1.75 m</td><td>227</td><td>0.89 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>September</td><td>Recurrent GRU</td><td>70</td><td>1.78 m</td><td>0.13 m</td><td>49/70</td><td>1.95 m</td><td>227</td><td>0.90 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>November</td><td>Physics only</td><td>70</td><td>1.09 m</td><td>0.34 m</td><td>67/70</td><td>1.99 m</td><td>283</td><td>0.60 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>November</td><td>Mean residual</td><td>70</td><td>1.16 m</td><td>0.34 m</td><td>62/70</td><td>1.67 m</td><td>283</td><td>0.66 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>November</td><td>Linear ridge</td><td>70</td><td>1.45 m</td><td>0.11 m</td><td>53/70</td><td>1.75 m</td><td>283</td><td>0.79 m</td></tr><tr><th scope="row">Sentinel-3B</th><td>November</td><td>Recurrent GRU</td><td>70</td><td>1.58 m</td><td>0.13 m</td><td>56/70</td><td>1.95 m</td><td>283</td><td>0.90 m</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <div class="export-links">
+          <b>Comparison figure:</b><a href="comparison.svg">Vector SVG</a
+          ><a href="comparison.pdf">Print PDF</a
+          ><a href="comparison.png">Full-size PNG</a
+          ><a href="../README.md">Read the scientific report</a>
+        </div>
+      </section>
+      <section id="followups" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 &nbsp; / &nbsp; Follow-up experiments</div>
+            <h2>Two further tests</h2>
+          </div>
+          <p class="intro">
+            The first changes which component of the orbit may be corrected. The
+            second changes the physical system, the sensors and the baseline.
+          </p>
+        </div>
+        <div class="follow-ups"><article id="radial-result"><span class="eyebrow">Orbit height · fresh 2020 dates</span><h3>Correct just the radial component</h3><p>The 2019 result suggested keeping gravity along and across the track. A separately registered test applied the frozen radial corrections on February, June and October dates in 2020.</p><div class="table-scroll"><table class="follow-table"><thead><tr><th scope="col">Physics → Linear ridge (m)</th><th scope="col">Sentinel-3A</th><th scope="col">Sentinel-3B</th></tr></thead><tbody><tr><th scope="row">Radial RMSE</th><td>0.334 → 0.121</td><td>0.357 → 0.133</td></tr><tr><th scope="row">3D RMSE</th><td>1.126 → 1.083</td><td>1.207 → 1.161</td></tr><tr><th scope="row">Laser RMS</th><td>0.776 → 0.783</td><td>0.825 → 0.818</td></tr><tr><th scope="row">Positions / laser points</th><td>209 / 1,390</td><td>207 / 1,140</td></tr></tbody></table></div><p class="caption">The registered rule selected Linear ridge. The GRU also qualified but did not establish an advantage over ridge. Total position error includes the other two directions.</p><a class="source" href="../radial/README.md">Read the radial follow-up →</a><div class="export-links"><b>Radial figure:</b><a href="radial-altitude.png">PNG</a><a href="radial-altitude.svg">SVG</a><a href="radial-altitude.pdf">PDF</a></div></article> <article id="coast-result"><span class="eyebrow">Water level · 2020 gauge test</span><h3>Six hours without a tide gauge</h3><p>Fit a linear correction to astronomical tides with historical data from San Francisco. Compare it with carrying the most recent observed tide residual forward. Monterey contributed no training data.</p><div class="table-scroll"><table class="follow-table"><thead><tr><th scope="col">Site</th><th scope="col">Forecasts</th><th scope="col">Persistence</th><th scope="col">Ridge</th></tr></thead><tbody><tr><th scope="row">San Francisco</th><td>8755</td><td>3.72</td><td>3.08</td></tr><tr><th scope="row">Monterey</th><td>8755</td><td>3.31</td><td>2.93</td></tr></tbody></table></div><p class="caption">Six-hour water-level RMSE, centimetres. The two California sites can experience the same weather. These are simulated outages in observed time series.</p><a class="source" href="../coast/README.md">Read the coastal experiment →</a></article></div>
+      </section>
+      <section id="applications" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 &nbsp; / &nbsp; Proposed experiments</div>
+            <h2>Other places to test the idea</h2>
+          </div>
+          <p class="intro">
+            These proposals have not been tested in this repository. Each pairs
+            a physical baseline with observations that could show a correction
+            made things worse.
+          </p>
+        </div>
+        <div class="ideas">
+          <article>
+            <span class="eyebrow">Surface radiation</span>
+            <h3>Reconstruct a missing sunlight record</h3>
+            <p>
+              Predict an hour of surface irradiance from clear-sky geometry and
+              the most recent cloud attenuation. Hold out an entire station.
+              Grade against its broadband sensor and a second estimate from
+              direct and diffuse sunlight; report overcast and clear days
+              separately.
+            </p>
+            <a
+              class="source"
+              href="https://gml.noaa.gov/grad/surfrad/overview.html"
+              >NOAA SURFRAD reference instruments ↗</a
+            >
+          </article>
+          <article>
+            <span class="eyebrow">Ocean instrumentation</span>
+            <h3>Separate sensor drift from ocean change</h3>
+            <p>
+              An Argo float’s salinity may drift as its sensor ages. Estimate
+              bias from earlier profiles. Hold out entire floats and independent
+              shipboard CTD casts; count how often a proposed correction worsens
+              a previously stable profile.
+            </p>
+            <a
+              class="source"
+              href="https://essd.copernicus.org/articles/15/383/2023/"
+              >Argo salinity bias and shipboard comparisons ↗</a
+            >
+          </article>
+          <article>
+            <span class="eyebrow">Satellite altimetry</span>
+            <h3>Put the radial error on an ocean map</h3>
+            <p>
+              At two crossing ground tracks, compare observed sea-surface
+              heights before and after an orbit correction. Match the time
+              separation and ocean corrections. A smaller 3D orbit error earns
+              no credit unless the independent crossover discrepancies also
+              shrink.
+            </p>
+            <a
+              class="source"
+              href="https://user.eumetsat.int/s3/eup-strapi-media/S3_COPAS_CLS_PR_06_084_065_44602a6e69.pdf"
+              >Copernicus crossover validation ↗</a
+            >
+          </article>
+        </div>
+      </section>
+      <section id="sources" class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">05 &nbsp; / &nbsp; Reproduction</div>
+            <h2>Follow a result to its source</h2>
+          </div>
+        </div>
+        <div class="source-grid">
+          <div>
+            <h3 class="small-head">Local evidence</h3>
+            <p>
+              Open the <a href="../protocol.md">registered protocol</a>,
+              <a href="../learners.md">learner specification</a>,
+              <a href="../reference/results.json">score summary</a> or
+              <a href="../reference/records.json">paired records</a>. This page
+              embeds the individual position errors and recomputes every
+              displayed position, radius and laser score when it is built.
+            </p>
+            <div class="caption">SHA-256 · paired records</div>
+            <div class="hash">fad984c314f89d4659505d8cd8f5b87cdf163f6a0983a95ad0b6af2b6d98d0ba</div>
+            <div class="caption">SHA-256 · score summary</div>
+            <div class="hash">7679b687759f6ebdc7bbf076bcd3470f77b95be46d80c304388fac8107837cfd</div>
+          </div>
+          <div>
+            <h3 class="small-head">Public observations</h3>
+            <p>
+              <a
+                href="https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/"
+                >TU Graz GNSS kinematic orbits</a
+              >
+              provide spacecraft positions.
+              <a
+                href="https://ilrs.gsfc.nasa.gov/data_and_products/data/npt/index.html"
+                >ILRS laser normal points</a
+              >
+              supply the separate optical measurements. The
+              <a href="../data/README.md"
+                >archive manifest and preparation notes</a
+              >
+              document source identities, dates and conventions.
+            </p>
+            <p class="caption">
+              The HTML, SVG, PNG and PDF work offline. External source links
+              require an internet connection.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Orbit Tracking Lab · historical civilian observations</span
+      ><a class="navback" href="#compare">Back to the paired plot ↑</a>
+    </footer>
+    <script type="application/json" id="data">
+      {"models":["physics","mean","ridge","gru"],"names":{"physics":"Physics only","mean":"Mean residual","ridge":"Linear ridge","gru":"Recurrent GRU"},"ships":{"s3a":"Sentinel-3A","s3b":"Sentinel-3B"},"blocks":{"2019-09-01":"September","2019-11-01":"November"},"selected":"gru","passed":false,"views":{"s3a":{"all":{"models":{"physics":{"n":140,"rmse_m":1.1575012141713708,"radial_rmse_m":0.35436305090162795,"hits":133,"radius_m":1.994382795092519,"laser_n":544,"laser_rmse_m":0.6705037281160415,"component_rms_m":[0.35436305090162795,1.0451666223173877,0.34908827043822427]},"mean":{"n":140,"rmse_m":1.2680080291049387,"radial_rmse_m":0.3539380568301833,"hits":117,"radius_m":1.6705030660464333,"laser_n":544,"laser_rmse_m":0.6822903426445203,"component_rms_m":[0.3539380568301833,1.1670436475550083,0.34724823758136897]},"ridge":{"n":140,"rmse_m":1.5042615473027168,"radial_rmse_m":0.1440683057609163,"hits":101,"radius_m":1.7502246994119282,"laser_n":544,"laser_rmse_m":0.6947384343977936,"component_rms_m":[0.1440683057609163,1.482351464103589,0.21137942860810427]},"gru":{"n":140,"rmse_m":1.5540785012155307,"radial_rmse_m":0.1390327073578514,"hits":108,"radius_m":1.9471237292896018,"laser_n":544,"laser_rmse_m":0.7428379309194717,"component_rms_m":[0.1390327073578514,1.5335572278153113,0.20983832643364664]}},"gain":{"physics":0.0,"mean":-9.547015033818118,"ridge":-29.957664742458512,"gru":-34.26150073873233},"interval":{"physics":[0.0,0.0],"mean":[-12.752320056315392,-6.709957932795363],"ridge":[-52.35473998798339,-8.70858952404696],"gru":[-53.05620926648387,-14.521206632167583]},"stations":12,"ages":[3606.600561621599,7192.900564474985]},"2019-09-01":{"models":{"physics":{"n":70,"rmse_m":1.1737016923505592,"radial_rmse_m":0.3309392232337521,"hits":66,"radius_m":1.994382795092519,"laser_n":262,"laser_rmse_m":0.5056621127729275,"component_rms_m":[0.3309392232337521,1.0458357711057495,0.4174714757054069]},"mean":{"n":70,"rmse_m":1.3018157714088618,"radial_rmse_m":0.3305098806288145,"hits":58,"radius_m":1.6705030660464333,"laser_n":262,"laser_rmse_m":0.45155785273563065,"component_rms_m":[0.3305098806288145,1.1885709947181518,0.41567596996973527]},"ridge":{"n":70,"rmse_m":1.6294418240354234,"radial_rmse_m":0.15195496755705487,"hits":44,"radius_m":1.7502246994119282,"laser_n":262,"laser_rmse_m":0.6692769578396444,"component_rms_m":[0.15195496755705487,1.606124128242771,0.22881352763117208]},"gru":{"n":70,"rmse_m":1.5970088828936408,"radial_rmse_m":0.13941158063926723,"hits":53,"radius_m":1.9471237292896018,"laser_n":262,"laser_rmse_m":0.6269353835846582,"component_rms_m":[0.13941158063926723,1.5745714786313303,0.22743447826923982]}},"gain":{"physics":0.0,"mean":-10.915386753999655,"ridge":-38.82929833492517,"gru":-36.06599473289751},"interval":{"physics":[0.0,0.0],"mean":[-14.375644388030985,-6.338691967989618],"ridge":[-63.3588525864421,3.420140585912923],"gru":[-60.55425672967385,2.6103444966877998]},"stations":8,"ages":[3686.200562794693,6770.744640380144]},"2019-11-01":{"models":{"physics":{"n":70,"rmse_m":1.1410707510885676,"radial_rmse_m":0.376331734263881,"hits":67,"radius_m":1.994382795092519,"laser_n":282,"laser_rmse_m":0.7935401032962174,"component_rms_m":[0.376331734263881,1.0444970448442235,0.26352003355997705]},"mean":{"n":70,"rmse_m":1.233273862960021,"radial_rmse_m":0.3759089184259652,"hits":59,"radius_m":1.6705030660464333,"laser_n":282,"laser_rmse_m":0.8417727899294067,"component_rms_m":[0.3759089184259652,1.1451116718956715,0.261488364935141]},"ridge":{"n":70,"rmse_m":1.367671359454178,"radial_rmse_m":0.13572413670521596,"hits":57,"radius_m":1.7502246994119282,"laser_n":282,"laser_rmse_m":0.7175849974206313,"component_rms_m":[0.13572413670521596,1.3472553621851007,0.1923717631315889]},"gru":{"n":70,"rmse_m":1.5099280128004207,"radial_rmse_m":0.13865279879673895,"hits":55,"radius_m":1.9471237292896018,"laser_n":282,"laser_rmse_m":0.8362468643993938,"component_rms_m":[0.13865279879673895,1.491415502350003,0.19062477429585578]}},"gain":{"physics":0.0,"mean":-8.080402708026014,"ridge":-19.85859405733048,"gru":-32.3255382157476},"interval":{"physics":[0.0,0.0],"mean":[-12.542047973953775,-4.422496939106524],"ridge":[-41.739588557184824,-5.709188972273238],"gru":[-53.73362254830221,-14.546429508430258]},"stations":8,"ages":[3606.600561621599,7192.900564474985]}},"s3b":{"all":{"models":{"physics":{"n":140,"rmse_m":1.0559488845173148,"radial_rmse_m":0.3389195154847395,"hits":137,"radius_m":1.994382795092519,"laser_n":510,"laser_rmse_m":0.6506888121481323,"component_rms_m":[0.3389195154847395,0.9369996986007465,0.3495614017008472]},"mean":{"n":140,"rmse_m":1.2112470287003425,"radial_rmse_m":0.33825869265287783,"hits":118,"radius_m":1.6705030660464333,"laser_n":510,"laser_rmse_m":0.7132137102510491,"component_rms_m":[0.33825869265287783,1.1103812296984388,0.3460548310796382]},"ridge":{"n":140,"rmse_m":1.6237243563318347,"radial_rmse_m":0.11907892938507116,"hits":90,"radius_m":1.7502246994119282,"laser_n":510,"laser_rmse_m":0.8342074962558939,"component_rms_m":[0.11907892938507116,1.6027171252974037,0.2315141684652639]},"gru":{"n":140,"rmse_m":1.68125162453915,"radial_rmse_m":0.1304235300787671,"hits":105,"radius_m":1.9471237292896018,"laser_n":510,"laser_rmse_m":0.8997804339323481,"component_rms_m":[0.1304235300787671,1.6606267374874792,0.22784987724160508]}},"gain":{"physics":0.0,"mean":-14.706975542098899,"ridge":-53.769219338117466,"gru":-59.21714101792603},"interval":{"physics":[0.0,0.0],"mean":[-22.369626652804584,-8.773009105053543],"ridge":[-84.92155976737874,-28.811063924772572],"gru":[-86.46354927634036,-37.56229570984963]},"stations":13,"ages":[3604.000565665774,7192.600562120788]},"2019-09-01":{"models":{"physics":{"n":70,"rmse_m":1.0257801842520342,"radial_rmse_m":0.34055841854881425,"hits":70,"radius_m":1.994382795092519,"laser_n":227,"laser_rmse_m":0.713462771946192,"component_rms_m":[0.34055841854881425,0.8793535055796574,0.4037107407345454]},"mean":{"n":70,"rmse_m":1.2575179491697384,"radial_rmse_m":0.34074499658175944,"hits":56,"radius_m":1.6705030660464333,"laser_n":227,"laser_rmse_m":0.7693969191930468,"component_rms_m":[0.34074499658175944,1.1417631454338941,0.40202134211688517]},"ridge":{"n":70,"rmse_m":1.7782157522050357,"radial_rmse_m":0.12616004594698657,"hits":37,"radius_m":1.7502246994119282,"laser_n":227,"laser_rmse_m":0.8895888146081234,"component_rms_m":[0.12616004594698657,1.7615151411672962,0.2078444409531699]},"gru":{"n":70,"rmse_m":1.7802837250601786,"radial_rmse_m":0.12768186851139227,"hits":49,"radius_m":1.9471237292896018,"laser_n":227,"laser_rmse_m":0.9047858507930188,"component_rms_m":[0.12768186851139227,1.7627963616893596,0.21367374518723953]}},"gain":{"physics":0.0,"mean":-22.591366890819774,"ridge":-73.35251543211017,"gru":-73.55411543246997},"interval":{"physics":[0.0,0.0],"mean":[-28.727388451964142,-16.149367792178747],"ridge":[-114.87890987804641,-29.07337261870879],"gru":[-111.91910103416723,-29.902390110509547]},"stations":9,"ages":[3606.7005591932684,7192.600562120788]},"2019-11-01":{"models":{"physics":{"n":70,"rmse_m":1.085279276049527,"radial_rmse_m":0.3372726486217817,"hits":67,"radius_m":1.994382795092519,"laser_n":283,"laser_rmse_m":0.5955735205794475,"component_rms_m":[0.3372726486217817,0.9912992901140133,0.28531383586094594]},"mean":{"n":70,"rmse_m":1.1631368520456877,"radial_rmse_m":0.3357539778095934,"hits":62,"radius_m":1.6705030660464333,"laser_n":283,"laser_rmse_m":0.6647247062606414,"component_rms_m":[0.3357539778095934,1.0780862072497426,0.27908194622664556]},"ridge":{"n":70,"rmse_m":1.4528972122281536,"radial_rmse_m":0.11154920731965673,"hits":53,"radius_m":1.7502246994119282,"laser_n":283,"laser_rmse_m":0.7869732240330618,"component_rms_m":[0.11154920731965673,1.4263480553082082,0.2529788701951004]},"gru":{"n":70,"rmse_m":1.5760088541365864,"radial_rmse_m":0.13310873318401642,"hits":56,"radius_m":1.9471237292896018,"laser_n":283,"laser_rmse_m":0.8957452727638505,"component_rms_m":[0.13310873318401642,1.5517446019662433,0.24119424482289714]}},"gain":{"physics":0.0,"mean":-7.173966896296635,"ridge":-33.873118587205965,"gru":-45.21689383707213},"interval":{"physics":[0.0,0.0],"mean":[-8.257171962638331,-6.765729072377424],"ridge":[-70.12206702071664,-21.77416328203259],"gru":[-75.09390838325484,-34.579744499059096]},"stations":8,"ages":[3604.000565665774,7189.600565191358]}}},"points":{"s3a":{"2019-09-01":[["2019-09-01T01:00:00+00:00","2019-09-01T02:40:41+00:00",6041.958402776736,[-0.21180223013601482,-0.7764214445176293,0.5698563956494167],[-0.238259209026361,-0.19529327094906146,0.5331410967877924],[0.12958898884697914,0.966055784472197,0.20322946302636358],[0.11905715271892467,1.1793500378950053,0.2452383011690315]],["2019-09-01T02:00:00+00:00","2019-09-01T03:40:53+00:00",6053.073298391727,[0.015999165540938387,-1.525092611727826,-0.35669137984349136],[-0.010457813349407805,-0.9439644381592582,-0.3934066787051157],[-0.07186237019705422,0.057328439545514254,-0.26877414415550815],[-0.13370460407806106,0.3345931044022459,-0.24999727605460045]],["2019-09-01T03:00:00+00:00","2019-09-01T04:41:02+00:00",6062.950974054389,[0.18232083369297233,0.8966856604424455,0.01744027747910719],[0.15586385480262616,1.4778138340110134,-0.019275021382517125],[0.13724592962829085,1.112944963126193,-0.0841119409067997],[0.1463642723398619,1.2865107574313122,-0.13088301662996293]],["2019-09-01T04:00:00+00:00","2019-09-01T05:40:59+00:00",6059.223983327481,[-0.40543274295974074,-0.779778237271627,0.4827673039396698],[-0.43188972185008695,-0.19865006370305915,0.4460520050780455],[-0.24614427937446953,1.2521525971621585,0.2646985767847873],[-0.20875814056905026,1.2478683488432813,0.25552707222858445]],["2019-09-01T05:00:00+00:00","2019-09-01T06:40:46+00:00",6046.696382950194,[0.46190499460439766,1.3765673037733097,-0.785111316775531],[0.43544801571405145,1.9576954773418775,-0.8218266156371553],[0.05619638533685606,1.4225222243411266,-0.2772777457075203],[0.09717174207809781,1.656889601139041,-0.34198425152249845]],["2019-09-01T06:00:00+00:00","2019-09-01T07:40:40+00:00",6040.781562006263,[-0.5949164458059022,-0.8929117677644183,0.7402810019606374],[-0.6213734246962483,-0.31178359419585044,0.7035657030990131],[-0.12165369763622197,1.0490567176075722,0.28591278857639635],[-0.10610236111785287,1.0303122374434996,0.22653017060394998]],["2019-09-01T07:00:00+00:00","2019-09-01T08:40:48+00:00",6048.913813559506,[0.3800571442815023,0.9864880692309115,-0.5487831975229494],[0.3536001653911561,1.5676162427994793,-0.5854984963845736],[0.0962734221038653,1.3791058005109802,-0.10502673786243416],[0.06804406360580817,1.8014351753254232,-0.2664980288889839]],["2019-09-01T08:00:00+00:00","2019-09-01T09:41:01+00:00",6061.032522334067,[0.08451210244162347,-0.8254125558802609,0.06143276422029614],[0.058055123551277274,-0.24428438231169303,0.02471746535867183],[0.1115226338750673,0.7812894385662413,-0.14291258647639515],[0.11584530717142451,0.6587604225414069,-0.24165634701345]],["2019-09-01T09:00:00+00:00","2019-09-01T10:41:01+00:00",6061.948840283139,[-0.16698612100151827,-1.7562299549615894,0.5057512583196997],[-0.19344309989186448,-1.1751017813930216,0.46903595945807536],[-0.07887440945781966,0.28892938774027077,0.399782916041342],[-0.01916688908964831,0.28304695492166787,0.3602560356796903]],["2019-09-01T10:00:00+00:00","2019-09-01T11:40:50+00:00",6050.55006106495,[0.4503611805563257,1.8275906070069263,-0.8008099385331326],[0.4239042016659795,2.4087187805754944,-0.8375252373947569],[-0.014802465185487779,1.9785242189230898,-0.3720708084667415],[0.01443996877796555,2.264720290546106,-0.3825679476106517]],["2019-09-01T11:00:00+00:00","2019-09-01T12:40:41+00:00",6041.005359225066,[-0.25059555484559826,-1.1179165317189974,0.9610988050941828],[-0.27705253373594446,-0.5367883581504296,0.9243835062325585],[0.19886956834665348,0.8509609442080508,0.6101397075657132],[0.14436035520927148,0.8683816354367793,0.6443984410536294]],["2019-09-01T12:00:00+00:00","2019-09-01T13:40:45+00:00",6045.1372409356245,[0.06635143222285642,-0.1373024508166533,-0.6360374901503346],[0.039894453332510224,0.44382572275191456,-0.6727527890119589],[-0.30061846251863233,0.6256925016575879,-0.014110445447125808],[-0.3239691378065681,0.19127014838803072,-0.13700768115456946]],["2019-09-01T13:00:00+00:00","2019-09-01T14:40:57+00:00",6057.91165563809,[-0.1625998075351821,1.491484022836557,0.13319514840722654],[-0.1890567864255283,2.0726121964051245,0.09647984954560224],[-0.02389097858607442,1.907394209055611,0.02821877641293344],[0.032172385938080084,2.186018951682627,-0.04358581624775268]],["2019-09-01T14:00:00+00:00","2019-09-01T15:41:03+00:00",6063.393182516132,[0.06578967123150073,-1.6465566276162114,0.37625301868970595],[0.03933269234115454,-1.0654284540476435,0.3395377198280816],[0.13841594280964242,0.39691057570156607,0.2325974794356671],[0.13079272117623605,0.39872452610554054,0.25679881807043253]],["2019-09-01T15:00:00+00:00","2019-09-01T16:40:54+00:00",6054.700688445001,[0.5314124126354234,0.16059577626814364,-0.7722079602827928],[0.5049554337450772,0.7417239498367114,-0.8089232591444171],[0.07337743948277176,1.3521718545101697,-0.5456464986001839],[0.1172520497083594,1.1418013396966804,-0.4921318689349743]],["2019-09-01T16:00:00+00:00","2019-09-01T17:40:42+00:00",6042.862537371478,[-0.5027763334907137,-0.30998249388251764,0.914804128651163],[-0.5292333123810599,0.2711456796860502,0.8780888297895387],[-0.1764197604696312,1.6631394091155869,0.4654144942889959],[-0.03911205929542544,1.4742948437456311,0.26965370409825096]],["2019-09-01T17:00:00+00:00","2019-09-01T18:40:42+00:00",6042.504751954594,[0.5279226362057106,0.29068018905171905,-0.5210571448631811],[0.5014656573153644,0.8718083626202868,-0.5577724437248054],[0.27188649194365566,1.4919995102681025,-0.03253924221073329],[0.17431848345834572,1.067124590526055,-0.12459708036441325]],["2019-09-01T18:00:00+00:00","2019-09-01T19:40:53+00:00",6053.954240837283,[-0.09137343985004104,-0.7672967736867984,0.26246897497706523],[-0.11783041874038723,-0.18616860011823055,0.22575367611544092],[0.06175295377011286,0.7129548902915681,-0.10764636420585788],[0.053914841472556874,0.9726137325102882,-0.15526950827720348]],["2019-09-01T19:00:00+00:00","2019-09-01T20:41:03+00:00",6063.085927968122,[-0.19943050483178987,-0.39507698090220184,0.21099015869569004],[-0.22588748372213607,0.186051192666366,0.17427485983406574],[-0.13558296013510057,1.6517817733913198,0.12175770201504181],[-0.15026250460352342,1.6522932878803045,0.12423077547929826]],["2019-09-01T20:00:00+00:00","2019-09-01T21:40:58+00:00",6058.4580894075125,[0.42464502140697136,1.1342072902695854,-0.4969853557805046],[0.39818804251662515,1.7153354638381533,-0.5337006546421289],[0.0819154770218592,1.6998283827150924,-0.436899254987237],[0.078831342508065,1.1182116158458755,-0.36538831249530257]],["2019-09-01T21:00:00+00:00","2019-09-01T22:40:45+00:00",6045.915930286192,[-0.7633586230710849,-1.2946257733752797,0.7255593806068223],[-0.7898156019614311,-0.7134975998067119,0.6888440817451981],[-0.48685627634814677,0.6962772508629209,0.3236622536539365],[-0.3793426013896202,0.653592985525751,0.21698778989892942]],["2019-09-01T22:00:00+00:00","2019-09-01T23:40:40+00:00",6040.936580062852,[0.3117218017229805,2.251490533508255,-0.5329929842671917],[0.28526482283263427,2.832618707076823,-0.5697082831288159],[-0.07706165240034107,1.9084854819126476,-0.05020258601135558],[-0.14236624664693576,1.7745395629804914,-0.13341932230889497]],["2019-09-01T23:00:00+00:00","2019-09-02T00:40:49+00:00",6049.780041682567,[0.0345820151436691,-0.7420797140261779,0.32317153314707375],[0.008125036253322906,-0.16095154045761007,0.2864562342854494],[0.34512212556521715,1.2385774743536606,-0.030612018144666797],[0.2273996847397525,1.25591841989922,-0.09215304286457005]],["2019-09-02T00:00:00+00:00","2019-09-02T01:41:01+00:00",6061.441408524306,[0.06523936241765912,-0.6402841274765368,0.23296785974783468],[0.03878238352731293,-0.05915595390796902,0.19625256088621038],[-0.11683736898075153,1.397740803516669,0.355328575872324],[-0.07382552310801188,1.4046749391141296,0.25471812180260267]],["2019-09-02T01:00:00+00:00","2019-09-02T02:41:01+00:00",6061.475393478496,[0.21578795797420203,0.848330972770273,-0.7245209741457849],[0.18933097908385582,1.4294591463388409,-0.7612362730074091],[0.005585730928263866,1.271259532471102,-0.33469322643784544],[0.024096304058877693,1.4301515672857423,-0.31303831761298573]],["2019-09-02T02:00:00+00:00","2019-09-02T03:40:49+00:00",6049.631046873455,[-0.31849235968319195,-0.5959977427221006,0.8036024829957102],[-0.34494933857353816,-0.014869569153532769,0.766887184134086],[-0.03263473463617522,1.3969725943320135,0.4188631502755202],[-0.0312042304634772,1.407964416070335,0.4822445871000512]],["2019-09-02T03:00:00+00:00","2019-09-02T04:40:40+00:00",6040.975787102223,[0.2707799709723991,0.6320145252409151,-0.6805681201796029],[0.24432299208205288,1.2131426988094829,-0.7172834190412272],[-0.17797919187416888,1.2833373426873176,-0.10176268772952224],[-0.14075583725345792,1.0204470993301185,-0.19247189109320867]],["2019-09-02T04:00:00+00:00","2019-09-02T05:40:45+00:00",6045.917292062785,[-0.19985011179210638,0.250565416979698,0.3714511604782339],[-0.22630709068245258,0.8316935905482659,0.33473586161660956],[0.19872856287437518,1.776185502168801,-0.02943909829021074],[0.2076881502437239,1.8263117272840648,-0.003841713609279984]],["2019-09-02T05:00:00+00:00","2019-09-02T06:40:58+00:00",6058.593292307462,[0.20567734025992584,-1.2146877278204329,-0.18403545260513135],[0.17922036136957964,-0.633559554251865,-0.22075075146675566],[0.033122597383351216,0.8206601212782307,-0.012998339096600253],[0.057245061492327554,0.8289973031397913,-0.12936321864625486]],["2019-09-02T06:00:00+00:00","2019-09-02T07:41:03+00:00",6063.031948443095,[0.043513441913273415,0.9325584826555924,-0.1413281613765643],[0.017056463022927223,1.5136866562241602,-0.1780434602381886],[-0.15669080149481993,2.2347652756580105,-0.32538577629831117],[-0.10727357338513163,2.347949022086272,-0.35229355454101186]],["2019-09-02T07:00:00+00:00","2019-09-02T08:40:53+00:00",6053.832016574902,[-0.24180661962461028,-0.6044402675707545,0.5175065687870221],[-0.26826359851495646,-0.0233120940021867,0.4807912699253977],[0.03457397756263417,1.4078182495404425,0.2416458681989258],[-0.004062004454740226,1.416549606561296,0.271037246293255]],["2019-09-02T08:00:00+00:00","2019-09-02T09:40:42+00:00",6042.4307045631695,[0.4128396450793095,0.7969573783508719,-0.5432339636549427],[0.3863826661889633,1.3780855519194397,-0.579949262516567],[-0.07479298862433587,2.184197872251749,-0.1969225021454909],[-0.13653089559581721,1.6599023415841574,-0.20810362855041264]],["2019-09-02T09:00:00+00:00","2019-09-02T10:40:42+00:00",6042.9105416480115,[-0.21087948252295158,-0.44374683086528305,0.49981100147116575],[-0.23733646141329778,0.13738134270328478,0.4630957026095414],[0.2795196744668411,1.4919848134365834,0.0735980884153018],[0.1752522000371512,1.4765213300988569,0.05488557604927824]],["2019-09-02T10:00:00+00:00","2019-09-02T11:40:54+00:00",6054.788074525694,[0.2031664324127307,0.47939260120327853,-0.009986429517425732],[0.17670945352238449,1.0605207747718464,-0.046701728379050046],[-0.02237295139148282,2.338139792570236,0.2362525639287029],[-0.04003338986097854,2.094503348829197,0.10816558725712133]],["2019-09-02T11:00:00+00:00","2019-09-02T12:41:03+00:00",6063.321877304861,[0.09156017801892358,0.5347922462756091,-0.017673315471688628],[0.06510319912857739,1.1159204198441768,-0.05438861433331294],[-0.022971540924139777,2.1285035664545524,-0.24623368377568142],[-0.003366332530319621,1.8770267719779232,-0.178265073691032]],["2019-09-02T12:00:00+00:00","2019-09-02T13:40:57+00:00",6057.831815022721,[-0.4717013725371362,-1.0797971658840513,0.261463269277077],[-0.4981583514274824,-0.49866899231548345,0.22474797041545272],[-0.26365507920558967,0.9461995461188779,0.029679397747125774],[-0.23444753592889214,0.9495526187662697,0.09678246022073164]],["2019-09-02T13:00:00+00:00","2019-09-02T14:40:45+00:00",6045.1426514550185,[0.3438781436775923,1.3691694164082244,-0.25683623230179997],[0.3174211647872461,1.9502975899767923,-0.2935515311634243],[-0.16375276985053544,1.848860212482606,0.127838781977332],[-0.19685080154382872,1.9486823956018706,0.04456876843664437]],["2019-09-02T14:00:00+00:00","2019-09-02T15:40:41+00:00",6041.151078441198,[-0.15048812891815738,0.7739293113659529,0.23778188975746828],[-0.1769451078085036,1.3550574849345207,0.20106659089584397],[0.2476480436584274,2.460160173843947,-0.06762973656175714],[0.1506966166688261,2.296199069594717,-0.08666050700247835]],["2019-09-02T15:00:00+00:00","2019-09-02T16:40:50+00:00",6050.624488572137,[0.20463854461601938,-1.1358968211094052,-0.06264673429467721],[0.17818156572567317,-0.5547686475408373,-0.09936203315630152],[0.06512220445396971,0.9091328130539131,-0.05498602031240278],[-0.05254318564523669,0.8937353030952435,0.06432057777201919]],["2019-09-02T16:00:00+00:00","2019-09-02T17:41:02+00:00",6062.027479497506,[0.19141975433503325,0.049303732238476415,0.014859188894448788],[0.16496277544468707,0.6304319058070442,-0.021856109967175526],[0.0713058405290183,1.7299893397262995,-0.2576482981152999],[0.1358564718393182,1.859528379998559,-0.2979312612099094]],["2019-09-02T17:00:00+00:00","2019-09-02T18:41:00+00:00",6060.856784080885,[-0.4176705640511445,-1.2796025803983009,0.36145981279487216],[-0.4441275429414907,-0.698474406829733,0.3247445139332478],[-0.2953376813673994,0.7559723863826295,0.15376070170821318],[-0.2893866763463532,0.7615803667230641,0.22440099019168644]],["2019-09-02T18:00:00+00:00","2019-09-02T19:40:48+00:00",6048.819678879423,[0.36875875491141463,2.533832785000101,-0.36645980494079883],[0.3423017760210684,3.114960958568669,-0.40317510380242316],[-0.058671995163419144,3.022667964581741,-0.06848529812547655],[-0.11360797387485017,2.1934464893332124,-0.08140497559686216]],["2019-09-02T19:00:00+00:00","2019-09-02T20:40:40+00:00",6040.797664056467,[-0.4817644302482136,-0.4787183551518834,0.3336374895905285],[-0.5082214091385597,0.10240981841668445,0.2969221907289042],[-0.09741675021626406,1.508337899417216,0.008746735106859416],[-0.12302865439129002,1.484949571638021,-0.13218073325402463]],["2019-09-02T20:00:00+00:00","2019-09-02T21:40:46+00:00",6046.7760507168905,[0.2856201860888233,0.3992284951843897,-0.36021840919420756],[0.2591632071984771,0.9803566687529575,-0.3969337080558319],[-0.017356211740825522,1.9740904860471427,-0.13628528393433295],[-0.07412730053254085,2.1680219342592753,-0.17881596693117102]],["2019-09-02T21:00:00+00:00","2019-09-02T22:40:59+00:00",6059.314678111355,[0.03764837885577724,0.01875424123277654,0.47505585980132076],[0.011191399965431045,0.5998824148013444,0.4383405609396964],[0.08246656352757244,1.4534515707167486,0.11026443256418084],[0.051500763320538524,1.9628622504808775,0.15394390410431347]],["2019-09-02T22:00:00+00:00","2019-09-02T23:41:02+00:00",6062.931185192519,[-0.04939230149952875,-1.2169925852552756,-0.12939780750721364],[-0.07584928038987494,-0.6358644116867078,-0.16611310636883794],[0.006288224995447955,0.8312663011257415,-0.18600976426129237],[-0.019682764365660344,0.8309516071618779,-0.21132233658875244]],["2019-09-02T23:00:00+00:00","2019-09-03T00:40:52+00:00",6052.8975133210315,[0.5137638067426881,0.9791270918745775,0.024978037561668276],[0.48730682785234186,1.5602552654431454,-0.011737261299956038],[0.12908804279451425,2.0508403718681083,0.02630579612055802],[0.13156317917324978,2.0020772274883014,-0.00868659962545331]],["2019-09-03T00:00:00+00:00","2019-09-03T01:40:41+00:00",6041.920030220305,[-0.47507456713369467,-0.9472367002550418,0.1307628544435446],[-0.5015315460240408,-0.366108526686474,0.0940475555819203],[-0.19349841984553678,1.0642306531566526,-0.14561308473061826],[-0.1990550652080204,1.054598198991071,-0.21295210163794046]],["2019-09-03T01:00:00+00:00","2019-09-03T02:40:43+00:00",6043.503200819033,[0.30488909946908865,1.35048808357717,-0.11205119803500954],[0.27843212057874245,1.9316162571457378,-0.14876649689663385],[-0.059862414504211314,2.5111460803863603,0.2778012699064276],[-0.05985649189887415,2.6177954517564546,0.17175077425043198]],["2019-09-03T02:00:00+00:00","2019-09-03T03:40:55+00:00",6055.733101223209,[-0.22212806415186187,0.33333271222959426,0.19776700628556781],[-0.24858504304220808,0.9144608857981621,0.1610517074239435],[0.05239230548331569,2.035587416786759,-0.13001421881934322],[-0.12519437249641216,2.1297229891767406,-0.04233637376801258]],["2019-09-03T03:00:00+00:00","2019-09-03T04:41:03+00:00",6063.430838170186,[0.018388229035632822,-0.9582166375515372,0.1232842106938595],[-0.00806874985471337,-0.37708846398296936,0.0865689118322352],[-0.001337830537079067,1.0859953991399007,-0.026641544053833205],[-0.017579113336617262,1.0885916114727405,0.018632204855761905]],["2019-09-03T04:00:00+00:00","2019-09-03T05:40:56+00:00",6056.949209933287,[0.3160787153373803,0.8856731493802112,-0.28699591517680056],[0.2896217364470341,1.466801322948779,-0.3237112140384249],[-0.03235112879977625,1.9919733472570773,-0.1469952075032478],[-0.04187261133402831,2.10136286582824,-0.1632680958584315]],["2019-09-03T05:00:00+00:00","2019-09-03T06:40:44+00:00",6044.464839662975,[-0.322884352544391,-0.2724400075357427,0.3841048203113213],[-0.3493413314347372,0.3086881660328251,0.347389521449697],[-0.0005272741482214016,1.733791094458336,0.11430419074089365],[-0.0004140859753657411,1.7351544770761134,0.12478453022193042]],["2019-09-03T06:00:00+00:00","2019-09-03T07:40:41+00:00",6041.426581650478,[0.34608599593576517,0.9091884044511623,-0.4242094786978784],[0.31962901704541896,1.4903165780197303,-0.46092477755950273],[-0.0537216393861919,2.486424122416119,-0.15272833554145016],[-0.11425028184737535,2.6557804949503643,-0.2826029578184188]],["2019-09-03T07:00:00+00:00","2019-09-03T08:40:51+00:00",6051.559327457864,[-0.31168393095604213,0.22422801519790764,0.27590700294527726],[-0.33814090984638834,0.8053561887664755,0.23919170408365295],[0.11462949172981957,2.1590706427101094,-0.24974551794340905],[-0.07010862176597021,2.2180107117046797,-0.07561612347941432]],["2019-09-03T08:00:00+00:00","2019-09-03T09:41:02+00:00",6062.354006294317,[0.004972494839798228,0.11283460587431154,-0.015604790486563054],[-0.021484484050547963,0.6939627794428793,-0.05232008934818737],[-0.018781548715104835,2.1624934652569268,-0.017606261504671154],[-0.047767507601778614,1.9198079534710988,0.032677839965091396]],["2019-09-03T09:00:00+00:00","2019-09-03T10:41:00+00:00",6060.333350071989,[0.3639293495185032,0.5795296904023267,-0.18631470194097297],[0.337472370628157,1.1606578639708944,-0.22303000080259727],[0.03733488895580689,1.8988738315894573,-0.3409718471052287],[0.01876619527579282,1.7805253418603835,-0.2495209630675196]],["2019-09-03T10:00:00+00:00","2019-09-03T11:40:47+00:00",6047.9874914224065,[-0.5530294729488032,-1.7540434185340998,0.30045068095990873],[-0.5794864518391494,-1.172915244965532,0.2637353820982844],[-0.2360984936870047,0.24344219048585436,-0.03312943904041338],[-0.22097805410871907,0.2490609622408415,0.019409055424449984]],["2019-09-03T11:00:00+00:00","2019-09-03T12:40:40+00:00",6040.691365958436,[0.38801198372153445,1.417716189311897,-0.019221918474941452],[0.36155500483118824,1.9988443628804649,-0.055937217336565766],[-0.017482579995616532,1.6657152225565017,0.2988338205961155],[-0.1633434796418669,1.7105763929348003,0.19632417873375374]],["2019-09-03T12:00:00+00:00","2019-09-03T13:40:47+00:00",6047.573561552292,[-0.21185851868814964,-0.36783384031049576,0.4263952287401825],[-0.23831549757849585,0.21329433325807207,0.38967992987855815],[-0.004428025827865445,1.3843069143255848,0.182001533595761],[0.024267478008744514,0.9730954144109072,0.15672679633310665]],["2019-09-03T13:00:00+00:00","2019-09-03T14:40:59+00:00",6059.966669903877,[0.0932681985364621,0.01774905670929766,-0.01723024850667302],[0.0668112196461159,0.5988772302778655,-0.053945547368297334],[-0.006613467345167559,1.918961933852594,0.027029003721878997],[-0.011044537329488457,1.7133846481531665,0.0394205928226411]],["2019-09-03T14:00:00+00:00","2019-09-03T15:41:02+00:00",6062.588239384326,[0.4090125344850919,-0.47587533266679116,0.06768189373700387],[0.3825555555947457,0.10525284090177667,0.030966594875379554],[0.11428871487630854,1.0960625157539834,-0.20110421649454144],[0.22133549963335886,1.4350124531608688,-0.1966564175411483]],["2019-09-03T15:00:00+00:00","2019-09-03T16:40:52+00:00",6052.052195628758,[-0.41788617935198,-1.698442728734136,0.2612511332817843],[-0.44434315824232623,-1.117314555165568,0.22453583442015998],[-0.2172956530070699,0.3294535530090703,0.0397340649781453],[-0.10510791726351792,0.30943952748984294,-0.007539313391667857]],["2019-09-03T16:00:00+00:00","2019-09-03T17:40:41+00:00",6041.593748717682,[0.3160870916320583,1.9831932547783933,-0.1806665076928086],[0.2896301127417121,2.564321428346961,-0.2173818065544329],[-0.15215633504704512,2.584027062662289,0.06500422287212243],[-0.23774660192470887,2.654718136288921,-0.035993310799336264]],["2019-09-03T17:00:00+00:00","2019-09-03T18:40:44+00:00",6044.037207253059,[-0.18979765523415537,-0.27185141060502654,0.10840303311772759],[-0.21625463412450158,0.3092767629635413,0.07168773425610328],[0.16367921732476803,1.6900312666881234,-0.3688182587586006],[0.13591533522894245,1.2655460013559592,-0.4669593706958567]],["2019-09-03T18:00:00+00:00","2019-09-03T19:40:56+00:00",6056.498739047416,[0.15187200441790139,-0.35039362600439933,0.0527848337056999],[0.12541502552755518,0.2307345475641685,0.016069534844075584],[-0.044197185690002,1.68943097532081,0.10118079258626313],[-0.009318926190789611,1.6924742191933948,0.10155112599363744]],["2019-09-03T19:00:00+00:00","2019-09-03T20:41:03+00:00",6063.403059717007,[0.3120846349246643,0.2373383535685956,0.08651053425993749],[0.2856276560343181,0.8184665271371634,0.049795235398313174],[0.13592729974438494,1.880213324018722,-0.1916716409184257],[0.08753453796509081,1.4565220730415187,-0.15588334712669424]],["2019-09-03T20:00:00+00:00","2019-09-03T21:40:56+00:00",6056.26339113074,[-0.2712578529396087,-1.5806601535502942,0.006880799333483817],[-0.2977148318299549,-0.9995319799817264,-0.029834499528140497],[-0.12302187629831934,0.4498048028585999,-0.2316728766845529],[-0.1522512303331338,0.4581335001097351,-0.16869699507252167]],["2019-09-03T21:00:00+00:00","2019-09-03T22:40:43+00:00",6043.735673149566,[0.6102777899558958,1.2993512094202542,-0.11693401028756945],[0.5838208110655496,1.880479382988822,-0.15364930914919375],[0.19329908999854867,2.4881710729441515,-0.05988135209079853],[0.16572361068194036,2.3916787746626254,-0.13444718566339797]],["2019-09-03T22:00:00+00:00","2019-09-03T23:40:41+00:00",6041.629239569079,[-0.45822963271888795,-1.1616872772182676,0.1560508130193426],[-0.48468661160923415,-0.5805591036496998,0.11933551415771829],[-0.16570859405876376,0.8461410364518649,-0.13502753568224307],[-0.15728961734582608,0.8227450960709943,-0.26004168067153827]]],"2019-11-01":[["2019-11-01T01:00:00+00:00","2019-11-01T02:40:55+00:00",6055.193278309331,[-0.14676614489776457,-0.32640424613230334,-0.20852450729180227],[-0.17322312378811078,0.2547239274362645,-0.24523980615342658],[-0.06890164598402772,1.720232282291274,-0.12554414426362176],[0.017411435273393283,1.7086478079196465,-0.19309457355352277]],["2019-11-01T02:00:00+00:00","2019-11-01T03:40:43+00:00",6043.17769974207,[0.4153078802992439,0.7236713972304946,-0.2967220970450706],[0.3888509014088977,1.3047995707990623,-0.3334373959066949],[-0.13552700641751947,1.538269935107634,-0.21552733701171334],[0.026418800523802022,1.9235044774884296,-0.23179339531384524]],["2019-11-01T03:00:00+00:00","2019-11-01T04:40:42+00:00",6042.1085704285215,[-0.27053727237261194,-1.280229857018086,0.6292821339631983],[-0.29699425126295814,-0.6991016834495181,0.592566835101574],[0.03150506305006179,0.7285629977315213,0.35507164066210806],[0.07643524108433392,0.7135735748845418,0.30366326142083233]],["2019-11-01T04:00:00+00:00","2019-11-01T05:40:53+00:00",6053.431915910301,[0.3013637480134552,0.4672672583056853,-0.36514197727148145],[0.274906769123109,1.048395431874253,-0.4018572761331058],[-0.15694349340112845,1.6781674401724143,-0.13479975166241845],[-0.18672702172958855,2.0076459313416004,-0.17401527235469336]],["2019-11-01T05:00:00+00:00","2019-11-01T06:41:02+00:00",6062.869884310782,[-0.13624397868865343,0.2027750477962697,0.5462242453280025],[-0.1627009575789996,0.7839032213648376,0.5095089464663782],[-0.023805697900851228,1.5599890730550643,0.20835693661220112],[-0.028128661020700538,1.3721343646289867,0.21923461317191328]],["2019-11-01T06:00:00+00:00","2019-11-01T07:40:58+00:00",6058.892250576581,[-0.019634279243515518,-0.5229108610040045,-0.2567159728580822],[-0.04609125813386171,0.058217312564563306,-0.2934312717197065],[0.02750929630744113,1.5233928519184285,-0.3666627694518223],[0.05041070146470132,1.5254698512355267,-0.2867136180947279]],["2019-11-01T07:00:00+00:00","2019-11-01T08:40:46+00:00",6046.347844692573,[0.4109956278237979,0.5340995599474524,0.04078806651843572],[0.3845386489334517,1.1152277335160203,0.004072767656811409],[0.03962033566620038,1.5490438007707246,0.06872615588691977],[-0.002801370062870512,1.5241171179253596,0.0642272393062448]],["2019-11-01T08:00:00+00:00","2019-11-01T09:40:40+00:00",6040.772224558433,[-0.4398384826718064,-1.0890250337315592,0.03203407420266712],[-0.4662954615621526,-0.5078968601629914,-0.004681224658957192],[-0.05637290965318714,0.9225879077385626,-0.05761651607153418],[-0.09690947646104531,0.9253116172807654,-0.13080711654721439]],["2019-11-01T09:00:00+00:00","2019-11-01T10:40:49+00:00",6049.204404588266,[0.36978974121261804,1.0256219221778753,-0.1825497823989184],[0.34333276232227183,1.6067500957464431,-0.2192650812605427],[-0.07228497109683352,1.9361409205142175,-0.03143156593539434],[-0.10799404023224951,2.266558767187238,-0.12824526181460036]],["2019-11-01T10:00:00+00:00","2019-11-01T11:41:01+00:00",6061.261872112313,[-0.12658910645479327,-1.03658322183676,0.31722972059833965],[-0.15304608534513947,-0.4554550482681923,0.2805144217367153],[0.049926603891811916,0.4617554496128391,0.03772938207826576],[-0.006309167875680241,0.21147627952442982,0.027932375788086605]],["2019-11-01T11:00:00+00:00","2019-11-01T12:41:01+00:00",6061.769999476317,[-0.054381849098757123,-0.5422336113884089,-0.08879032825775286],[-0.08083882798910332,0.038894562180158965,-0.12550562711937718],[-0.056164222124148316,1.5068974517730478,-0.14102450720491502],[0.07008811702470587,1.1770641244033304,-0.1678459407345838]],["2019-11-01T12:00:00+00:00","2019-11-01T13:40:50+00:00",6050.133117500294,[0.3576052896701207,0.7799439656446133,0.0009117880628362329],[0.33114831077977447,1.361072139213181,-0.03580351079878808],[-0.050790836520193006,1.6497291883567153,-0.10430482220051562],[-0.057353097841807255,2.2139005785815855,-0.09887879704558261]],["2019-11-01T13:00:00+00:00","2019-11-01T14:40:40+00:00",6040.924478671013,[-0.39371548936058764,-0.9218055726219043,0.35628329041499607],[-0.42017246825093385,-0.3406773990533365,0.31956799155337173],[-0.05362016364202704,1.0980510205914016,0.27764352570138406],[-0.08083921783884501,1.0935794660439047,0.1513411401438643]],["2019-11-01T14:00:00+00:00","2019-11-01T15:40:45+00:00",6045.4494666688415,[0.30448343393627275,1.716271694884037,-0.43761828845292805],[0.27802645504592655,2.297399868452605,-0.4743335873145524],[-0.09260532795706278,2.0210239237338876,0.0005200310582646472],[-0.1908380324100874,1.9500558777738148,-0.09511247690021168]],["2019-11-01T15:00:00+00:00","2019-11-01T16:40:58+00:00",6058.146363111665,[-0.3190152940279914,-0.18108256039191808,0.4431366604789378],[-0.3454722729183376,0.4000456131766498,0.40642136161731346],[0.020108726704278435,1.5261148020887352,-0.030145620480958923],[-0.04282632156648947,1.4935357189530574,0.004368901680293025]],["2019-11-01T16:00:00+00:00","2019-11-01T17:41:03+00:00",6063.124724985502,[0.12593160010741716,-1.0508142690580073,-0.2967901450772824],[0.09947462121707097,-0.4696860954894395,-0.33350544393890674],[0.0689272453733259,0.9975875582421119,-0.3464908268831738],[0.08512544856699583,0.9975121102502462,-0.3628477119677451]],["2019-11-01T17:00:00+00:00","2019-11-01T18:40:54+00:00",6054.317483975845,[0.4256176668755147,0.2055312063841009,0.3382466809847374],[0.3991606879851685,0.7866593799526688,0.3015313821231131],[0.16046414903072675,1.3402439828398032,0.1521480280159491],[0.12918930016661184,1.7880801631817027,0.0832771567937628]],["2019-11-01T18:00:00+00:00","2019-11-01T19:40:42+00:00",6042.655318297146,[-0.4505912722351658,-1.5085769140771892,0.19881983890557614],[-0.477048251125512,-0.9274487405086214,0.16210454004395183],[-0.23085625949436595,0.524492662124703,0.05734785293257061],[-0.16848678667240807,0.5079064596915441,-0.037572975826019345]],["2019-11-01T19:00:00+00:00","2019-11-01T20:40:42+00:00",6042.686019529653,[0.610725614490144,1.7812416857585567,-0.3233711787041745],[0.5842686355997978,2.3623698593271243,-0.3600864775657988],[0.15224815249180018,2.1065708231375484,0.0232597847922813],[0.0943478440744282,1.967460634837453,-0.034091093038281894]],["2019-11-01T20:00:00+00:00","2019-11-01T21:40:54+00:00",6054.265964912046,[-0.3594131045401882,-0.9479678102668904,0.2775118647488228],[-0.3858700834305344,-0.36683963669832254,0.24079656588719847],[0.0035333864131627535,1.0005058682189079,-0.24535510616228734],[-0.009824886241647623,0.9733853318147344,-0.28783174426039043]],["2019-11-01T21:00:00+00:00","2019-11-01T22:41:03+00:00",6063.181743696857,[-0.0417517183173114,0.17819821772265912,-0.09996144978672461],[-0.0682086972076576,0.7593263912912269,-0.13667674864834892],[-0.14042166786297652,1.7653346411352773,-0.1583925842529209],[-0.1582549512762089,2.1485455091744448,-0.04881650961700077]],["2019-11-01T22:00:00+00:00","2019-11-01T23:40:58+00:00",6058.184110181645,[0.14604662260227158,0.9563056511631022,0.19723140109544451],[0.11958964371192539,1.5374338247316701,0.1605161022338202],[-0.07133389790224726,1.5624547951644512,0.06826379820385067],[-0.030188764380271793,2.182171594957858,0.05052311212469704]],["2019-11-01T23:00:00+00:00","2019-11-02T00:40:45+00:00",6045.589540709297,[-0.4670152815717854,-1.7617614438296438,0.006277198476396129],[-0.4934722604621316,-1.180633270261076,-0.030438100385228185],[-0.24526708523496552,0.27137141008773624,-0.13108449946092854],[-0.2353605313981566,0.27113596400723616,-0.11755295233177729]],["2019-11-02T00:00:00+00:00","2019-11-02T01:40:40+00:00",6040.997190682839,[0.5815169376598266,1.4386622968964453,0.038974487489447096],[0.5550599587694804,2.019790470465013,0.002259188627822782],[0.09170517519995064,1.562457654808501,0.22398359996859374],[0.025223956031708017,1.552325226115693,0.2221774898379948]],["2019-11-02T01:00:00+00:00","2019-11-02T02:40:50+00:00",6050.177157060701,[-0.13202338657726728,-0.6180307106005323,0.06838381350407202],[-0.15848036546761346,-0.036902537031964444,0.03166851464244771],[0.2179733254049165,1.191790702826023,0.040375800549051204],[0.1090673169142529,1.2272191638793082,0.005428475107739833]],["2019-11-02T02:00:00+00:00","2019-11-02T03:41:01+00:00",6061.667533105151,[0.10355150334903823,-0.89262379690149,-0.2524395352275142],[0.07709452445869204,-0.31149562333292213,-0.28915483408913856],[-0.08347246658549978,0.8898545098786467,-0.19156870072239987],[-0.12957504810029663,1.1415254589594355,-0.1546718708037817]],["2019-11-02T03:00:00+00:00","2019-11-02T04:41:01+00:00",6061.1361670297265,[0.18646424666710948,0.007545331986660686,0.3706628940803326],[0.16000726777676327,0.5886735055552286,0.33394759521870826],[0.09462014668027588,1.0011683431902758,0.01996695124247333],[0.13976717923729823,1.0942572965360653,0.034071470735796416]],["2019-11-02T04:00:00+00:00","2019-11-02T05:40:49+00:00",6049.2866855061375,[-0.41202357289975805,-1.111651767428828,-0.07078578619635975],[-0.43848055179010426,-0.5305235938602602,-0.10750108505798406],[-0.16766208882798653,0.922581102952641,-0.13286472367839916],[-0.15920274694018244,0.9214777575567192,-0.13509492170795379]],["2019-11-02T05:00:00+00:00","2019-11-02T06:40:40+00:00",6040.9062483780135,[0.48285114488272013,1.5379573072335344,0.02560257394087681],[0.4563941659923739,2.1190854808021022,-0.011112724920747503],[-0.04540785726956914,2.1014330162650285,0.15479464203455773],[-0.0798922631569669,2.3433540452622603,0.12821232421016418]],["2019-11-02T06:00:00+00:00","2019-11-02T07:40:46+00:00",6046.218115735013,[-0.5662778104606253,-0.7081335326605145,0.19830118891549645],[-0.5927347893509715,-0.12700535909194666,0.16158589005387214],[-0.19145845766241915,1.2869827362298076,-0.08576082314205016],[-0.17643138828369942,1.2757553066966896,-0.13915183078778512]],["2019-11-02T07:00:00+00:00","2019-11-02T08:40:58+00:00",6058.83405522675,[0.5268158205187354,0.44366215684745436,-0.35832873999297615],[0.5003588416283893,1.0247903304160222,-0.3950440388546005],[0.21103777121681966,1.4861432046764511,-0.2174605862468768],[0.2402996545611138,1.9201377412112637,-0.26067730247517873]],["2019-11-02T08:00:00+00:00","2019-11-02T09:41:02+00:00",6062.973964460546,[0.20395506823124385,-0.9058247046735008,0.41693388060413833],[0.17749808934089767,-0.324696531104933,0.380218581742514],[0.14473134582817382,1.098768628878517,-0.007056470819830518],[0.15512008147669054,0.8758671256102251,0.013699487256481402]],["2019-11-02T09:00:00+00:00","2019-11-02T10:40:53+00:00",6053.460517516583,[-0.3545501026904524,-1.7830159959515859,-0.2526669589047883],[-0.3810070815807986,-1.201887822383018,-0.28938225776641263],[-0.11773709291748927,0.2513992773820344,-0.17054635036923846],[-0.10808773217471324,0.08132581438871456,-0.20550027667847326]],["2019-11-02T10:00:00+00:00","2019-11-02T11:40:42+00:00",6042.188313508086,[0.6223318278649496,1.9022314039047168,0.03870937010558617],[0.5958748489746034,2.4833595774732844,0.0019940712439618577],[0.14241885607979599,1.8508725962910337,0.1004308758196295],[0.07705737645558675,2.2741393285319327,0.035648055719653]],["2019-11-02T11:00:00+00:00","2019-11-02T12:40:43+00:00",6043.136682979249,[-0.45754472776872207,-1.7446768630438765,0.12954233895552272],[-0.4840017066590683,-1.1635486894753087,0.09282704009389842],[-0.07255359892767893,0.2619128912144113,-0.03492373394843956],[-0.10137552654332821,0.2563670382563523,-0.13623295238043628]],["2019-11-02T12:00:00+00:00","2019-11-02T13:40:55+00:00",6055.121137849742,[0.008618139468928254,0.8369714595131903,-0.17587415725186886],[-0.017838839421417937,1.4180996330817581,-0.21258945611349317],[-0.25911903609373244,1.137932923594243,-0.010428427397718376],[-0.27998035525469483,0.9785808712224071,-5.548700894042469e-05]],["2019-11-02T13:00:00+00:00","2019-11-02T14:41:03+00:00",6063.28729561456,[-0.13177820016737984,1.3806960069199365,0.34773312471207696],[-0.15823517905772605,1.9618241804885044,0.3110178258504526],[-0.10277659768895557,2.315509194905128,0.0935826854842648],[-0.14014867897957062,2.037869338607793,0.13624221074244597]],["2019-11-02T14:00:00+00:00","2019-11-02T15:40:57+00:00",6057.454590044773,[-0.1394477307482812,-1.720270995094645,0.009248210537521256],[-0.1659047096386274,-1.1391428215260773,-0.027467088324103058],[0.01716955892098268,0.32073806453810594,-0.09762902460062543],[0.0016768915081745994,0.3236808378181717,-0.054111445730486166]],["2019-11-02T15:00:00+00:00","2019-11-02T16:40:44+00:00",6044.845526965601,[0.6039461713991499,-0.1336231722258169,-0.02427845686714797],[0.5774891925088037,0.44750500134275095,-0.06099375572877228],[0.09837119753065471,0.7735526707657638,0.0415962136450741],[0.06329736403116326,1.4766975693721236,-0.0038639726459918505]],["2019-11-02T16:00:00+00:00","2019-11-02T17:40:41+00:00",6041.257123088996,[-0.632836277286899,-0.15590303101100006,0.33886910323495395],[-0.6592932561772451,0.42522514255756777,0.3021538043733296],[-0.3204289190105253,1.8542880527323085,0.08746673719444104],[-0.2654675850687663,1.6984800479137725,-0.06887605676888048]],["2019-11-02T17:00:00+00:00","2019-11-02T18:40:51+00:00",6051.063806880314,[0.4990404987178422,1.0888403714906596,-0.10037945176607277],[0.47258351982749597,1.6699685450592274,-0.13709475062769708],[0.149752542898473,1.7492710824616902,0.13566395749301888],[0.1260634660703167,1.7059675917796053,0.05785138433810025]],["2019-11-02T18:00:00+00:00","2019-11-02T19:41:02+00:00",6062.108711981009,[-0.13519648178442362,-0.7395845398479728,0.22887152609540906],[-0.16165346067476982,-0.15845636627940496,0.19215622723378475],[-0.03078500457510923,0.9895442642273367,-0.20713462423914702],[-0.026623915655489813,1.272484721093793,-0.14723881326595661]],["2019-11-02T19:00:00+00:00","2019-11-02T20:41:00+00:00",6060.703035314697,[-0.04255281562026278,-0.8601613753476005,-0.19878154007504828],[-0.06900979451060897,-0.2790332017790327,-0.2354968389366726],[-0.008876337593846123,1.1890246097616906,-0.23582737083220642],[0.01863636295638991,1.1883201475967493,-0.23938985077372632]],["2019-11-02T20:00:00+00:00","2019-11-02T21:40:48+00:00",6048.390936719635,[0.3887280608413586,0.13916286449514567,0.3375086744603059],[0.3622710819510124,0.7202910380637135,0.3007933755986816],[0.039318873152236866,0.743612356813609,0.2475137464439528],[-0.014919627450919126,0.9544754495413303,0.2753475866864188]],["2019-11-02T21:00:00+00:00","2019-11-02T22:40:40+00:00",6040.688429783234,[-0.6513387985765339,-0.696643443529543,-0.18479886778749025],[-0.67779577746688,-0.11551526996097516,-0.22151416664911455],[-0.2451627166721167,1.3086657625349838,-0.30899902430397996],[-0.28063934528560325,1.267729017700899,-0.40120937639273935]],["2019-11-02T22:00:00+00:00","2019-11-02T23:40:47+00:00",6047.03637007017,[0.3953587650628515,0.9184648435815244,-0.2077173767915622],[0.3689017861725053,1.4995930171500922,-0.24443267565318652],[-0.02703380182663595,1.0314540522812168,-0.20257808347044015],[-0.0885717903619952,1.8188355536415997,-0.16257549078960418]],["2019-11-02T23:00:00+00:00","2019-11-03T00:40:59+00:00",6059.591900083505,[-0.05884310350951563,-0.25138781775486235,0.28652777724605877],[-0.08530008239986182,0.3297403558137055,0.24981247838443446],[0.19978412165997086,1.5396214651756586,-0.08530569802316851],[0.07552002893267809,1.592594719220382,-0.035992997237257074]],["2019-11-03T00:00:00+00:00","2019-11-03T01:41:02+00:00",6062.746986655562,[-0.08091260458265429,-1.0326064491839395,-0.0006500705135596974],[-0.10736958347300048,-0.4514782756153717,-0.03736536937518401],[-0.11001299913700896,1.007616303182197,0.1950895220103213],[-0.1333567979111951,0.7787615445686065,0.14700626751276138]],["2019-11-03T01:00:00+00:00","2019-11-03T02:40:52+00:00",6052.486360648002,[0.29317696163927714,1.3736476516848275,-0.1120041425587544],[0.26671998274893094,1.9547758252533953,-0.1487194414203787],[-0.09195988738229671,1.3626244625263295,0.06376227455808534],[-0.11297492072316251,1.703191925824048,0.137598480757562]],["2019-11-03T02:00:00+00:00","2019-11-03T03:40:41+00:00",6041.706989766412,[-0.44340879991812543,-0.8993696907572732,-0.15566797004369476],[-0.46986577880847163,-0.3182415171887054,-0.19238326890531907],[-0.08871962836882735,1.1167992679234175,-0.26020514981806303],[-0.07693731760252853,1.11034672813174,-0.3242154963216499]],["2019-11-03T03:00:00+00:00","2019-11-03T04:40:43+00:00",6043.757803029914,[0.292545063426776,1.3759757046816108,0.17998244812246658],[0.2660880845364298,1.9571038782501786,0.14326714926084227],[-0.13036831170738677,1.382810827308382,0.42759068835087044],[-0.17111619063556488,2.2274930512471984,0.4142933634217473]],["2019-11-03T04:00:00+00:00","2019-11-03T05:40:55+00:00",6055.969905368936,[-0.35277962201225105,-0.21288116478924593,0.16281923242041915],[-0.37923660090259725,0.3682470087793219,0.12610393355879485],[0.020469848537085056,0.7613430900221723,0.08472936270540701],[-0.1255318434433485,1.251221016846815,0.10537663962530422]],["2019-11-03T05:00:00+00:00","2019-11-03T06:41:03+00:00",6063.399832168562,[0.3414794019264791,-0.7534003233722224,-0.23834072706821463],[0.31502242303613287,-0.17227214980365457,-0.27505602592983897],[0.13015834989834862,1.0151868347566435,-0.22817086998043623],[0.2568398982906118,1.0195953374688365,-0.16350135232508103]],["2019-11-03T06:00:00+00:00","2019-11-03T07:40:56+00:00",6056.6481895362795,[0.18621218032846598,0.26504860993364293,0.30922184689254206],[0.15975520143811978,0.8461767835022107,0.27250654803091773],[-0.08147834115734737,1.8950563379597438,-0.05627540694358524],[-0.04877296425904226,1.4314314658393092,-0.015345704492292778]],["2019-11-03T07:00:00+00:00","2019-11-03T08:40:44+00:00",6044.1754650131525,[-0.3506457284594098,-1.3253683279378352,-0.17536269555171452],[-0.377102707349756,-0.7442401543692674,-0.21207799441333883],[-0.027186571023256334,0.6956532651576128,-0.2872358113111244],[-0.05235976040883639,0.7009286851318066,-0.2579193210052058]],["2019-11-03T08:00:00+00:00","2019-11-03T09:40:41+00:00",6041.476240281187,[0.5385369269751721,0.9730327007029269,0.08980232274679839],[0.5120799480848259,1.5541608742714947,0.05308702388517408],[0.06795167789296913,1.3965436049310567,0.2250539015749674],[-0.06024533901136342,1.741605487367544,0.15588991556477189]],["2019-11-03T09:00:00+00:00","2019-11-03T10:40:51+00:00",6051.9732801381515,[-0.42290244811614486,-0.7114845020462688,0.04984798914824376],[-0.44935942700649106,-0.13035632847770096,0.013132690286619446],[-0.07564535657437749,0.8319064787952246,-0.17267313495762532],[-0.15595958203930055,0.8193068233230862,-0.19576644991613332]],["2019-11-03T10:00:00+00:00","2019-11-03T11:41:02+00:00",6062.535408542065,[0.19716130563278775,0.9816538249731943,-0.07655462581053255],[0.17070432674244157,1.5627819985417621,-0.11326992467215685],[0.10308714303960882,2.292741092101613,-0.00596207323660472],[0.13547680917529414,2.254668519748182,-0.0020118571280635933]],["2019-11-03T11:00:00+00:00","2019-11-03T12:41:00+00:00",6060.008362347634,[0.2572882483673799,-0.45983435551358925,0.257839089816265],[0.2308312694770337,0.12129381805497857,0.22112379095464071],[0.008433016193575116,0.9978800179524219,0.02512497274322187],[0.03599530405909246,0.8938810408047171,0.027606413850956496]],["2019-11-03T12:00:00+00:00","2019-11-03T13:40:47+00:00",6047.620849836402,[-0.6384899139400374,-1.0576668703787169,-0.23711886208161767],[-0.6649468928303836,-0.47653869681014904,-0.273834160943242],[-0.365497734524644,0.9634071413868313,-0.4430431424883573],[-0.2958340502065057,0.9500517000966537,-0.4680361657521037]],["2019-11-03T13:00:00+00:00","2019-11-03T14:40:40+00:00",6040.657982025577,[0.5966756626898854,2.3061738702777195,0.12923691030072273],[0.5702186837995392,2.8873020438462875,0.09252161143909843],[0.1451567606272725,1.7853963199939604,0.25843736333500056],[0.0800872765549302,2.692049902530229,0.18728908633962846]],["2019-11-03T14:00:00+00:00","2019-11-03T15:40:47+00:00",6047.884495988182,[-0.48853336231791195,-0.6975802605279743,0.2689384740215614],[-0.5149903412082582,-0.11645208695940645,0.2322231751599371],[-0.17082985809022433,1.320949522471094,0.10685300624523109],[-0.2679930457714205,1.1430517978439538,0.06515501903524512]],["2019-11-03T15:00:00+00:00","2019-11-03T16:41:00+00:00",6060.135052763904,[0.3210829453754691,0.04613543367153841,-0.2892077338782637],[0.2946259664851229,0.6272636072401062,-0.32592303273988804],[0.14860208185274992,1.3600687492435728,-0.1916507725518656],[0.14859930474277305,1.3421238946643512,-0.08888435794593469]],["2019-11-03T16:00:00+00:00","2019-11-03T17:41:02+00:00",6062.438405336752,[0.12642612524434635,-0.06716500205261233,0.35687162516123544],[0.09996914635400016,0.5139631715159555,0.3201563262996111],[0.017272733897400153,1.2418105967133117,0.010991477152583418],[0.0035055684321373543,1.5409636473978297,0.022900522541315638]],["2019-11-03T17:00:00+00:00","2019-11-03T18:40:51+00:00",6051.694171170779,[-0.4353103834881129,-1.6653393105297796,-0.2838166707998993],[-0.4617673623784591,-1.0842111369612117,-0.32053196966152364],[-0.1746478867321123,0.36212095329646443,-0.4359009951322695],[-0.23443006684762224,0.37280149850388744,-0.36924992694231307]],["2019-11-03T18:00:00+00:00","2019-11-03T19:40:41+00:00",6041.414364807354,[0.4475976577402677,2.0208842926849715,0.31108052861184576],[0.4211406788499215,2.602012466253539,0.27436522975022143],[-0.0031022991087064633,1.8885572805787516,0.24099190979545415],[-0.07030411039470674,2.758020263178536,0.30967005239122564]],["2019-11-03T19:00:00+00:00","2019-11-03T20:40:44+00:00",6044.266489021153,[-0.5493236516960772,-0.48786516153294424,0.025804231424919062],[-0.5757806305864234,0.0932630120356236,-0.010911067436705252],[-0.17675095604966512,1.515932655413494,-0.19249280377378142],[-0.183665079854189,1.2704956361419817,-0.275850607930689]],["2019-11-03T20:00:00+00:00","2019-11-03T21:40:56+00:00",6056.808989959566,[0.502044996658271,-0.3361699071462297,-0.2255676752750485],[0.47558801776792475,0.24495826642233814,-0.26228297413667284],[0.21223186322940202,0.5560677651907675,-0.11777838927485881],[0.2162407603254805,1.3493717117926418,-0.13606521188085094]],["2019-11-03T21:00:00+00:00","2019-11-03T22:41:03+00:00",6063.398098593852,[-0.11386815998179223,-0.6111251398992138,0.5438111917989565],[-0.14032513887213843,-0.02999696633064597,0.5070958929373323],[-0.08567199968056655,0.803131606765438,0.20809797521346518],[-0.11422274319323023,1.0458135301719835,0.20102117133945657]],["2019-11-03T22:00:00+00:00","2019-11-03T23:40:55+00:00",6055.9133191659275,[-0.008436318036780466,-0.8698175491683822,-0.42672790139764116],[-0.03489329692712666,-0.28868937559981434,-0.4634432002592655],[0.21490125202210322,1.163293947689776,-0.29164395912299734],[0.19755023938062422,0.852986879269952,-0.3123272463457075]]]},"s3b":{"2019-09-01":[["2019-09-01T01:00:00+00:00","2019-09-01T02:40:44+00:00",6044.820351828947,[0.4652040735723792,1.577853535782793,-0.7138221519050043],[0.438747094682033,2.1589817093513606,-0.7505374507666286],[0.07503384894630583,0.8061487292806566,-0.31059847405837276],[0.0371536519629484,1.0929962047595105,-0.2679293891410184]],["2019-09-01T02:00:00+00:00","2019-09-01T03:40:41+00:00",6041.154761834324,[-0.7364024150248586,0.5361174655467638,0.5965973274057572],[-0.7628593939152047,1.1172456391153316,0.5598820285441329],[-0.2609016814744733,1.6517426128740174,0.2436281202065726],[-0.24191657592034893,1.9051194989566542,0.14351992161380978]],["2019-09-01T03:00:00+00:00","2019-09-01T04:40:51+00:00",6051.007734238497,[0.11973758372146048,1.2142076997490423,-0.4493016974651508],[0.09328060483111429,1.7953358733176101,-0.48601699632677514],[-0.0655200857126853,1.5839179981281013,-0.2393793087614323],[-0.054224708618128226,2.5361886784203502,-0.1968914615004413]],["2019-09-01T04:00:00+00:00","2019-09-01T05:41:02+00:00",6062.059400706318,[-0.04952414181975027,-0.015682691869463854,0.10512246292138255],[-0.07598112071009647,0.565445481699104,0.06840716405975825],[0.01438396604669926,1.2141562760175222,0.002323497005775499],[-0.05350107239462144,1.3641773868150984,0.0035280966666823843]],["2019-09-01T05:00:00+00:00","2019-09-01T06:41:00+00:00",6060.71352711894,[0.010223898348832472,-0.9535317394376598,0.4856943140546981],[-0.01623308054151372,-0.37240356586909196,0.44897901519307376],[0.08881697019491192,1.0941340601659513,0.43512156933396057],[0.16553305590966094,1.082799558158118,0.30990008113811773]],["2019-09-01T06:00:00+00:00","2019-09-01T07:40:48+00:00",6048.6011008880205,[0.41173392836765116,0.68303540830952,-0.6944220197358856],[0.38527694947730495,1.2641635818780879,-0.7311373185975099],[-0.14027121707690587,1.7909097730103116,-0.46792754527969105],[-0.07172046469568205,1.6295971167672758,-0.4162480116012165]],["2019-09-01T07:00:00+00:00","2019-09-01T08:40:40+00:00",6040.717690729067,[-0.31534136810854707,-0.6265259284952029,0.7589914933448016],[-0.3417983469988933,-0.045397754926635114,0.7222761944831774],[0.18500749743164935,1.3099115868095224,0.31007004989373677],[0.2095267773068542,1.299305044907393,0.29277459947619294]],["2019-09-01T08:00:00+00:00","2019-09-01T09:40:46+00:00",6046.93655003879,[0.2653052711256276,-0.26757825621414544,-0.44085834731405477],[0.23884829223528137,0.3135499173544224,-0.4775736461756791],[0.05596977649323481,1.0117566568460985,-0.23644164797511086],[-0.02501893830081059,1.2005876936919617,-0.20745166910251187]],["2019-09-01T09:00:00+00:00","2019-09-01T10:40:59+00:00",6059.617981500392,[-0.13593840618155734,0.5868449567621007,0.04938221349401846],[-0.16239538507190354,1.1679731303306684,0.012666914632394145],[-0.08487640150976031,1.5443190032799121,-0.1445763052127501],[0.002267721575450521,1.6286733785774241,-0.1919502628860566]],["2019-09-01T10:00:00+00:00","2019-09-01T11:41:02+00:00",6062.810403673815,[-0.05689592492219385,-0.4990319371343564,0.5247330087514056],[-0.08335290381254004,0.08209623643421143,0.48801770988978127],[0.0638581464892355,1.5408501023328562,0.36358270743695964],[0.060036992172049344,1.542907638709364,0.38879492792014236]],["2019-09-01T11:00:00+00:00","2019-09-01T12:40:52+00:00",6052.591329812546,[0.4028858245155042,-0.6595541306919617,-0.6732790245699011],[0.376428845625158,-0.07842595712339384,-0.7099943234315254],[0.01637640000432722,0.3674334203668286,-0.24804400104599117],[-0.01036035024802695,0.35298637961547863,-0.24774468591403886]],["2019-09-01T12:00:00+00:00","2019-09-01T13:40:41+00:00",6041.700527558628,[-0.6112611774359087,0.2495210141107413,0.882056602115853],[-0.6377181563262548,0.8306491876793092,0.8453413032542287],[-0.17926711023248731,2.205039180727652,0.45372304103069594],[-0.11864477438493631,1.8548654054784317,0.3529665038201746]],["2019-09-01T13:00:00+00:00","2019-09-01T14:40:43+00:00",6043.594559894851,[0.6884522913554736,1.4113123959715979,-0.8423024355699169],[0.6619953124651274,1.9924405695401657,-0.8790177344315412],[0.37469673526231945,2.3743232404271826,-0.35954382287777437],[0.2642954050793893,2.1087030189473146,-0.5672510897894248]],["2019-09-01T14:00:00+00:00","2019-09-01T15:40:55+00:00",6055.98444331257,[-0.37750756028900995,-0.12209336157116946,0.6993205436091173],[-0.40396453917935615,0.4590348119973984,0.662605244747493],[-0.09819976791201845,1.7667884034379728,0.1157257381483151],[-0.16357101641671007,1.5499637065624932,0.20870599371239346]],["2019-09-01T15:00:00+00:00","2019-09-01T16:41:03+00:00",6063.423549604382,[-0.16312306481017613,-0.03564585741875703,0.1224958510810635],[-0.18958004370052234,0.5454823161498108,0.0857805522194392],[0.039006906255485724,1.9981123907535134,-0.03447727752807256],[-0.0878898570694278,1.8386172185674727,0.0008252988362688896]],["2019-09-01T16:00:00+00:00","2019-09-01T17:40:56+00:00",6056.66668883153,[0.45621464284436863,1.3982648448905513,-0.4679625992592017],[0.42975766395402243,1.979393018459119,-0.504677898120826],[0.18436426630712033,2.0338759549479613,-0.12453295637686584],[0.13761022680071788,1.890417940467374,-0.2232490496382402]],["2019-09-01T17:00:00+00:00","2019-09-01T18:40:44+00:00",6044.219703588421,[-0.4875061144133246,-1.5010601154565644,0.729981833011405],[-0.5139630933036707,-0.9199319418879965,0.6932665341497807],[-0.12922988016551817,0.4823257168617634,0.35650026659984446],[-0.07480638913962917,0.4481029172683493,0.24820168716195123]],["2019-09-01T18:00:00+00:00","2019-09-01T19:40:41+00:00",6041.552024535691,[0.2408095165422104,1.6018085662204018,-0.5818220353029805],[0.21435253765186418,2.1829367397889694,-0.6185373341646048],[-0.1458650989656734,1.9463460266449906,-0.20761329342580837],[-0.22264471575776434,1.943441306232355,-0.3124528276498992]],["2019-09-01T19:00:00+00:00","2019-09-01T20:40:51+00:00",6051.840444407029,[-0.15792508215195505,0.6689358652386495,0.5740373231283055],[-0.18438206104230126,1.2500640388072173,0.5373220242666812],[0.11713500790536485,1.8242346109772236,0.14633417016299033],[0.14291508051171797,1.8866367451833574,0.05549198045573711]],["2019-09-01T20:00:00+00:00","2019-09-01T21:41:02+00:00",6062.45403167682,[0.03975044610218054,-1.8272574077127897,-0.011458145840984035],[0.013293467211834345,-1.2461292341442218,-0.04817344470260835],[0.033582215466768345,0.22181282596538132,-0.06570600941183685],[0.03162858100652168,0.22142267946517347,-0.0786417452157606]],["2019-09-01T21:00:00+00:00","2019-09-01T22:41:00+00:00",6060.084898507062,[0.31489516783673577,1.2452894191860395,-0.16667934063845327],[0.28843818894638956,1.8264175927546074,-0.20339463950007758],[0.012673866740287809,1.7936033641138485,-0.13231792526507635],[-0.03201535716056636,1.5959609515035864,-0.0915639081599981]],["2019-09-01T22:00:00+00:00","2019-09-01T23:40:47+00:00",6047.76240294978,[-0.11792391516724887,-1.1987937082569455,0.5254475362544087],[-0.14438089405759508,-0.6176655346883777,0.4887322373927843],[0.1297123934558043,0.8158182599214003,0.23964239871974602],[0.10273545026402783,0.8176352335806245,0.23050098637736782]],["2019-09-01T23:00:00+00:00","2019-09-02T00:40:40+00:00",6040.707899366822,[0.3983912551903026,0.6388357536099554,-0.47051611385858283],[0.3719342762999564,1.2199639271785232,-0.5072314127202071],[-0.11847261844558532,2.04397330365246,-0.14287114020503633],[-0.03730462041532279,1.6890136388023045,-0.21068784013449426]],["2019-09-02T00:00:00+00:00","2019-09-02T01:40:47+00:00",6047.793559482583,[-0.743150035495522,-0.20752840011268608,0.47304472771793266],[-0.7696070143858682,0.37359977345588175,0.4363294288563083],[-0.26197557562754287,1.2342946484440733,0.1708727694661376],[-0.3703810661410051,1.4221586734913854,0.1907965908429241]],["2019-09-02T01:00:00+00:00","2019-09-02T02:41:00+00:00",6060.120447088111,[0.2885222355944645,0.970418155365536,-0.324877148101927],[0.2620652567041183,1.5515463289341038,-0.36159244696355136],[0.11664127551914533,2.0603673685829182,-0.22525885930991885],[0.1488140139098202,2.8621431846894154,-0.21494214754716295]],["2019-09-02T02:00:00+00:00","2019-09-02T03:41:02+00:00",6062.479142091934,[0.0655785381150692,-0.8880336685457542,0.004964022223340886],[0.039121559224723004,-0.30690549497718633,-0.03175127663828343],[-0.08571045719812154,1.0669127987761982,-0.20271399362922204],[-0.1293477446807249,0.9430733456174676,-0.1244974369601776]],["2019-09-02T03:00:00+00:00","2019-09-02T04:40:51+00:00",6051.697335948196,[-0.24806731212169836,-0.2960395104028581,0.3262651425698634],[-0.27452429101204456,0.28508866316570974,0.28954984370823905],[-0.029721844523793478,1.7277147829116615,0.08457625704223215],[-0.04202824790984211,1.7299655264874936,0.09276740204393216]],["2019-09-02T04:00:00+00:00","2019-09-02T05:40:41+00:00",6041.540228627927,[0.5723340769772487,0.5216087495380543,-0.4014907208812801],[0.5458770980869025,1.102736923106622,-0.43820601974290446],[0.09060432574416266,1.3670014986050631,-0.10183011273911075],[0.04243041294420824,1.6358840555431748,-0.19861578326568186]],["2019-09-02T05:00:00+00:00","2019-09-02T06:40:44+00:00",6044.274258769584,[-0.2982554437742503,-0.38111852233704024,0.6187205565100771],[-0.3247124226645965,0.20000965123152759,0.5820052576484528],[0.1309484777763371,1.5343831460788833,0.20952193227186172],[0.07268806626614277,1.4876454303907147,0.1503884776881902]],["2019-09-02T06:00:00+00:00","2019-09-02T07:40:56+00:00",6056.747833137198,[0.09405091589520706,-0.548584645629867,-0.27074624953795406],[0.06759393700486087,0.032543527938700856,-0.3074615483995784],[-0.038693228720962786,1.4926005357299497,-0.1380369891817079],[-0.10624040553896597,1.4889141457815618,-0.16999029749437927]],["2019-09-02T07:00:00+00:00","2019-09-02T08:41:03+00:00",6063.326412194291,[0.19098279616831662,1.268517474815312,-0.1695745044007068],[0.16452581727797044,1.84964564838388,-0.2062898032623311],[0.0715522555179576,2.4250801335398178,-0.32586622900949835],[0.08573916239328434,2.4660930209096663,-0.34831717564412334]],["2019-09-02T08:00:00+00:00","2019-09-02T09:40:55+00:00",6055.852211518442,[-0.25279525490773175,-1.2615310886664253,0.5645166180879985],[-0.27925223379807795,-0.6804029150978574,0.5278013192263742],[-0.04301153318085363,0.7576306830114399,0.28053381894302876],[-0.058448318418291595,0.7696386985927945,0.3689449843585829]],["2019-09-02T09:00:00+00:00","2019-09-02T10:40:43+00:00",6043.635088894757,[0.3929049661978001,0.4789987600465745,-0.3377638979595933],[0.36644798730745387,1.0601269336151424,-0.3744791968212176],[-0.09525389117525485,1.2987561453160716,0.11852571625840036],[-0.1326449267848811,1.2344114639788426,0.048266171374584166]],["2019-09-02T10:00:00+00:00","2019-09-02T11:40:41+00:00",6041.811661634083,[-0.46151693527028026,-0.09144308506506245,0.27606938699559885],[-0.48797391416062647,0.4896850885035054,0.23935408813397455],[-0.01677589024486692,1.6083898798548624,-0.01676845869581639],[-0.027936000164655972,1.692127104624027,-0.16905288141353725]],["2019-09-02T11:00:00+00:00","2019-09-02T12:40:52+00:00",6052.69713185557,[0.34080909429020356,0.035452054765431035,-0.2396397039962698],[0.31435211539985736,0.6165802283339988,-0.2763550028578941],[0.08415510026652623,1.8289757074827406,-0.21941126334706362],[0.11156428654611955,1.927813731394908,-0.2613140210265563]],["2019-09-02T12:00:00+00:00","2019-09-02T13:41:02+00:00",6062.809498971831,[-0.006497696556809193,0.24724118802634193,0.2362813920817922],[-0.032954675447155385,0.8283693615949097,0.19956609322016788],[-0.06848806113269018,1.4256915339220437,-0.018070121826644664],[-0.09466957824594999,1.44618446856439,-0.06695683143798639]],["2019-09-02T13:00:00+00:00","2019-09-02T14:40:59+00:00",6059.542275336599,[-0.314820599159952,0.521634495253274,0.21585356040865963],[-0.3412775780502982,1.1027626688218417,0.17913826154703533],[-0.1064798748337088,2.5450716193601672,-0.03706153935869258],[-0.09752033003806868,2.551839453161288,0.034972046034287135]],["2019-09-02T14:00:00+00:00","2019-09-02T15:40:46+00:00",6046.8845346777625,[0.3988246174553095,0.5719952407742446,-0.17054654997477947],[0.3723676385649633,1.1531234143428124,-0.20726184883640378],[-0.07362032621498277,1.7387383455905596,-0.004873342284096083],[-0.06519380453343454,2.1008201055625513,-0.07957124274492089]],["2019-09-02T15:00:00+00:00","2019-09-02T16:40:40+00:00",6040.782840078955,[-0.32392647216563486,-0.5767275193089562,0.3584811144338329],[-0.35038345105598107,0.004400654259611669,0.32176581557220857],[0.03763562797711878,1.4132165068578955,0.02521647367470775],[-0.014854486672183198,1.1936634582123071,-0.06780265361477683]],["2019-09-02T16:00:00+00:00","2019-09-02T17:40:48+00:00",6048.634675914568,[0.17524824842592784,-0.11108801656407932,-0.28892384747073746],[0.14879126953558164,0.47004015700448853,-0.3256391463323618],[-0.09882977118469866,1.9080954233171872,-0.06655214155323397],[-0.1427507248432705,1.912658305622921,-0.2182331355531651]],["2019-09-02T17:00:00+00:00","2019-09-02T18:41:00+00:00",6060.802159948678,[-0.12102705984392281,1.4383791770563696,0.3773176760793614],[-0.14748403873426902,2.0195073506249375,0.34060237721773706],[-0.14931245634730084,2.4318011307419174,0.1831715498556501],[-0.1317535772004874,2.4000676653732715,0.12367442043925003]],["2019-09-02T18:00:00+00:00","2019-09-02T19:41:02+00:00",6062.013521932525,[-0.14199161298552185,-0.5291605817244149,0.0824877745642793],[-0.16844859187586803,0.051967591844152894,0.04577247570265499],[-0.04390837571150191,1.5175492989277224,0.02746011493886691],[-0.08211075802204237,1.519276133401641,0.03786706581257802]],["2019-09-02T19:00:00+00:00","2019-09-02T20:40:50+00:00",6050.814997578323,[0.32940708179292133,1.686200770663633,-0.2976749589601967],[0.3029501029025751,2.267328944232201,-0.334390257821821],[-0.09142519305172048,2.696569707693783,-0.1464828501260264],[-0.18777092250648975,2.036928270859237,-0.10920339430225409]],["2019-09-02T20:00:00+00:00","2019-09-02T21:40:41+00:00",6041.176625281028,[-0.2291336390115323,-0.9650185409353327,0.5677272927055758],[-0.2555906179018785,-0.38389036736676485,0.5310119938439515],[0.15572635376497831,1.0150922369894388,0.20342824875499554],[0.05652478791143786,1.0330913515702835,0.21047973019999944]],["2019-09-02T21:00:00+00:00","2019-09-02T22:40:45+00:00",6045.002261842994,[0.26531344103622284,0.049904275642254706,-0.42582714370476804],[0.23885646214587664,0.6310324492108226,-0.4625424425663924],[-0.1368311593941261,1.7111488265849497,-0.0800194702118236],[-0.14565274964134034,1.476478581151367,-0.20241185022240069]],["2019-09-02T22:00:00+00:00","2019-09-02T23:40:57+00:00",6057.565547988224,[-0.36140145066082663,1.5176591321002826,0.15790942850910072],[-0.38785842955117283,2.0987873056688504,0.12119412964747642],[-0.16126971994191797,2.220616600703795,-0.24268975402554582],[-0.1630703106234831,2.389645986196158,-0.24908834231595617]],["2019-09-02T23:00:00+00:00","2019-09-03T00:41:03+00:00",6063.3353255772845,[-0.1381863511620607,-0.007726794365021768,0.06515246874710302],[-0.1646433300524069,0.5734013792035461,0.02843716988547871],[-0.08397130189337426,2.0367239180670507,-0.0725127526629271],[-0.12657333735545973,2.041058290196132,0.0017922643032881325]],["2019-09-03T00:00:00+00:00","2019-09-03T01:40:54+00:00",6054.939792283028,[0.5205682137535615,-0.3360926091816577,-0.2731763660800127],[0.49411123486321534,0.24503556438691015,-0.30989166494163706],[0.1208227137678039,1.0175309097063272,-0.1860219423303218],[0.12146270846992496,1.0919316240725208,-0.18837803837606473]],["2019-09-03T01:00:00+00:00","2019-09-03T02:40:43+00:00",6043.004477917064,[-0.3539195018798258,-0.37172170725324477,0.49277033386124536],[-0.380376480770172,0.20940646631532306,0.456055034999621],[-0.1493898859801988,1.6576462105634158,0.28904701493700047],[-0.12250057538330902,1.6513977384929728,0.2580307142402576]],["2019-09-03T02:00:00+00:00","2019-09-03T03:40:42+00:00",6042.303303249805,[0.3253952383631068,-0.17140060990521877,-0.6270373179497124],[0.2989382594727606,0.40972756366334906,-0.6637526168113367],[-0.09895119899011745,1.0021712145817425,-0.2927694422678535],[-0.08107533074024031,1.6363463492166432,-0.4369359676981034]],["2019-09-03T03:00:00+00:00","2019-09-03T04:40:53+00:00",6053.613018752064,[-0.2529905212435915,0.8056852114857362,0.4210751608728983],[-0.2794475001339377,1.386813385054304,0.384359862011274],[0.05590619519193363,2.0212015563199213,0.08531707801187927],[0.013196493855329838,2.118739490535476,0.002363503022508151]],["2019-09-03T04:00:00+00:00","2019-09-03T05:41:03+00:00",6063.068667036859,[-0.17056666369878856,0.5865618546655571,-0.059269361828498554],[-0.19702364258913474,1.167690028234125,-0.09598466069012287],[-0.19770038737383644,2.635452733037989,-0.11385534793168828],[-0.20481127603727994,2.6355953178633604,-0.10352852515645686]],["2019-09-03T05:00:00+00:00","2019-09-03T06:40:58+00:00",6058.72454476581,[0.20748074233647773,1.2527333697675667,-0.04468408148210554],[0.18102376344613152,1.8338615433361345,-0.08139938034372984],[-0.053137843389721606,2.134018132725016,-0.014019605524823252],[-0.09960517116261747,2.323457918713321,0.028537428034594248]],["2019-09-03T06:00:00+00:00","2019-09-03T07:40:46+00:00",6046.120656890521,[-0.3627191715548218,-1.254838157086287,0.286471887628566],[-0.389176150445168,-0.6737099835177192,0.2497565887669417],[-0.08504083662819756,0.7631059442014245,0.05741720702239583],[-0.11525434239671531,0.7659990269664774,0.048463622653313054]],["2019-09-03T07:00:00+00:00","2019-09-03T08:40:40+00:00",6040.877339675551,[0.35954705013157306,1.6286434832875147,-0.2634372020346418],[0.33309007124122686,2.2097716568560823,-0.30015250089626616],[-0.10753615104163544,2.4887077350908684,0.12486832901325795],[-0.20139622860510475,2.3162048619137545,0.050923317826437164]],["2019-09-03T08:00:00+00:00","2019-09-03T09:40:49+00:00",6049.4952643391,[-0.10127937639706251,-0.41107674309315434,0.11191624317391215],[-0.1277363552874087,0.1700514304754135,0.07520094431228783],[0.2455891065488946,1.5822722189925278,-0.21658318027731915],[0.12602831786382562,1.4655431316531768,-0.18926180610853677]],["2019-09-03T09:00:00+00:00","2019-09-03T10:41:01+00:00",6061.298804343114,[0.15886161791191583,-0.8464014660183801,0.13900078448858483],[0.13240463902156963,-0.26527329244981224,0.10228548562696052],[0.0387228379199613,1.1998578454670898,0.14669519922540378],[0.03727211781764851,1.1997863075852329,0.13786546999277904]],["2019-09-03T10:00:00+00:00","2019-09-03T11:41:01+00:00",6061.588929870533,[0.17657732488114947,0.07103730490265238,-0.2306780085573992],[0.15012034599080326,0.6521654784712202,-0.2673933074190235],[-0.10406925776927628,1.1893976800516959,-0.10733389218127115],[-0.07609534922413708,1.2172993317121281,-0.1715606070096226]],["2019-09-03T11:00:00+00:00","2019-09-03T12:40:49+00:00",6049.987785523499,[-0.2801352080697713,0.08436099995410201,0.22006862635507776],[-0.30659218696011753,0.6654891735226698,0.18335332749345346],[0.01454882973413435,2.100839025014299,-0.0004929129712497593],[0.01612386829140594,2.1061251859008414,0.05768070681108026]],["2019-09-03T12:00:00+00:00","2019-09-03T13:40:40+00:00",6040.925615618866,[0.5352890483447788,0.23198169150784606,-0.22648816578206787],[0.5088320694544326,0.8131098650764139,-0.2632034646436922],[0.08929643776780527,1.8753973547893512,-0.034191379098300084],[0.012322508794010867,1.9016826255172672,-0.14573703660693016]],["2019-09-03T13:00:00+00:00","2019-09-03T14:40:45+00:00",6045.74294181397,[-0.36018725729784506,-0.1027712524076414,0.18503044332871948],[-0.38664423618819127,0.47835692116092643,0.14831514446709518],[0.017553276141633878,1.8649987604692218,-0.24724604936610284],[-0.05014837432472902,1.632784879643583,-0.3005354094935694]],["2019-09-03T14:00:00+00:00","2019-09-03T15:40:58+00:00",6058.262315571012,[0.1188150053187974,0.41382277374843945,-0.10653550088057226],[0.09235802642845121,0.9949509473170073,-0.14325079974219657],[0.10237793293094921,2.459144410077788,-0.24091900779805864],[0.07234234941785063,2.2792812954145116,-0.10365802557854517]],["2019-09-03T15:00:00+00:00","2019-09-03T16:41:03+00:00",6063.213750428105,[0.14454765867707883,0.3024219589048525,0.17511294397769095],[0.11809067978673264,0.8835501324734203,0.13839764511606664],[-0.11714526449672599,2.156301687837782,-0.1457814940543195],[-0.07169797321481566,2.1493374108502357,-0.07695721704601077]],["2019-09-03T16:00:00+00:00","2019-09-03T17:40:54+00:00",6054.127839518341,[-0.3125848778639484,-0.15453686078605272,0.042889740372748605],[-0.3390418567542946,0.4265913127825151,0.0061744415111242915],[-0.07714587620026231,1.870955463835725,-0.16596192878735144],[-0.062300963247384766,1.8644740371349908,-0.20735545234303138]],["2019-09-03T17:00:00+00:00","2019-09-03T18:40:42+00:00",6042.539768768455,[0.607321749134395,0.052218797391718114,0.02078471064162747],[0.5808647702440488,0.6333469709602859,-0.015930588219996843],[0.14758662707416165,1.747691391149166,0.18433969568304726],[0.1101446194664884,1.8753383654844822,0.030604500008880348]],["2019-09-03T18:00:00+00:00","2019-09-03T19:40:42+00:00",6042.683284956561,[-0.3709235954631671,-0.6582548704465575,0.25755671768102756],[-0.3973805743535133,-0.07712669687798968,0.22084141881940325],[-0.0879485209904714,1.358103208674979,0.021135685821407818],[-0.16338888573621568,1.2163449789916259,-0.08857381184388596]],["2019-09-03T19:00:00+00:00","2019-09-03T20:40:54+00:00",6054.524488657989,[0.051268986886762624,0.6534829109323941,-0.1157286776090573],[0.024812007996416433,1.234611084500962,-0.1524439764706816],[-0.10825165478478144,2.3866509991193983,-0.00978048965218084],[-0.11416608828419741,2.6944185812429557,-0.021481524473020278]],["2019-09-03T20:00:00+00:00","2019-09-03T21:41:03+00:00",6063.250874230626,[0.15071315152581044,1.51089607984023,0.073080355991716],[0.12425617263546425,2.092024253408798,0.03636505713009169],[0.07914435865923218,2.9449120161594724,-0.3370129014719655],[0.13006773244229586,2.594210241251462,-0.34900430423280626]],["2019-09-03T21:00:00+00:00","2019-09-03T22:40:57+00:00",6057.938737059703,[-0.4732395159313829,-0.9894512592298952,0.13074531469483214],[-0.4996964948217291,-0.40832308566132736,0.09403001583320783],[-0.324913669988674,1.0428028909626863,-0.09199267660323002],[-0.3164150136167455,1.0411263337214356,-0.10126850988213926]],["2019-09-03T22:00:00+00:00","2019-09-03T23:40:45+00:00",6045.278554219456,[0.36253089587783005,1.7563126290969873,0.034012602624687055],[0.33607391698748385,2.3374408026655553,-0.002702696236937259],[-0.032615016142817255,2.452811892315709,0.32734695655031965],[-0.09450697875244474,1.8542855364898239,0.31476506557881867]]],"2019-11-01":[["2019-11-01T01:00:00+00:00","2019-11-01T02:41:03+00:00",6063.523396128888,[-0.10332178722867975,0.33718152446804833,0.07170330507999537],[-0.12977876611902595,0.9183096980366161,0.03498800621837105],[0.051034864126154475,1.5906174511763158,-0.17974970776347024],[-0.035917792991386796,1.8731038386777823,-0.08722092638298393]],["2019-11-01T02:00:00+00:00","2019-11-01T03:40:56+00:00",6056.998107308563,[-0.033646167723410975,-0.5038189440577577,0.07052468088178768],[-0.060103146613757166,0.0773092295108101,0.03380938202016336],[0.073349739353133,1.5415322211359865,-0.011695676856107784],[0.0503631749094032,1.5410477774784868,-0.04407122576893634]],["2019-11-01T03:00:00+00:00","2019-11-01T04:40:44+00:00",6044.571973533671,[0.39224953435884063,-0.3509108640221712,-0.16775943896312362],[0.36579255546849443,0.23021730954639663,-0.20447473782474793],[-0.01245939342632596,1.0488560395584932,-0.04875514993648422],[0.03385361552927579,0.9376316691212789,-0.07243197765579695]],["2019-11-01T04:00:00+00:00","2019-11-01T05:40:41+00:00",6041.337492163999,[-0.39543260695053317,-0.7372477942506217,0.3192326611959479],[-0.4218895858408794,-0.15611962068205387,0.28251736233432356],[-0.04579430762174769,1.2776776264791558,0.17959631615465071],[-0.02488327862770573,1.2604076645075069,0.04768972961709028]],["2019-11-01T05:00:00+00:00","2019-11-01T06:40:51+00:00",6051.4675669726785,[0.43750415688941485,0.275451260209164,-0.4548341859058205],[0.41104717799906865,0.8565794337777318,-0.4915494847674448],[-0.05391359351637309,1.4411606247728899,-0.29729459517079526],[-0.006875937021466494,1.9416752871049825,-0.39601416621183927]],["2019-11-01T06:00:00+00:00","2019-11-01T07:41:02+00:00",6062.268579484825,[-0.33733210217582954,0.4752572867589111,0.5427324772083327],[-0.36378908106617575,1.056385460327479,0.5060171783467085],[-0.18191957013546384,2.262999898810902,0.136904637526024],[-0.14506580744062986,1.913824257112476,0.07530182923388523]],["2019-11-01T07:00:00+00:00","2019-11-01T08:41:00+00:00",6060.4011145616,[0.06037550788219882,-0.1432788871207613,-0.1951563404460616],[0.03391852899185263,0.4378492864478065,-0.2318716393076859],[0.1853780741079849,1.8999474502331055,-0.3013175061214538],[0.16626490790953552,1.9028916710772652,-0.2555151181218541]],["2019-11-01T08:00:00+00:00","2019-11-01T09:40:48+00:00",6048.121641173356,[0.4565152349163243,0.1450698428184504,0.16873112587229522],[0.4300582560259781,0.7261980163870182,0.1320158270106709],[0.006365622640620017,1.5351629817948838,0.1479263293447269],[-0.0057250769092959675,1.5279546669944963,0.1157416688232982]],["2019-11-01T09:00:00+00:00","2019-11-01T10:40:40+00:00",6040.670241978971,[-0.2822061592260229,-1.4538482657085858,0.1953173706147146],[-0.3086631381163691,-0.872720092140018,0.1586020717530903],[0.014499178448174166,0.5711375646089463,0.08100188642318744],[0.04082200893619531,0.5588338500512526,-0.02016628025316053]],["2019-11-01T10:00:00+00:00","2019-11-01T11:40:47+00:00",6047.344686419971,[0.5532776647823487,0.5079678059635653,-0.08553038048841435],[0.5268206858920026,1.089095979532133,-0.12224567935003866],[0.10352832589628003,1.578653809704513,0.15611515862437175],[0.018615097217971388,1.3030256377877385,0.09934474721970571]],["2019-11-01T11:00:00+00:00","2019-11-01T12:40:59+00:00",6059.980630681638,[-0.35346169559549495,-0.005561444576053287,0.21810789060804875],[-0.37991867448584116,0.5755667289925146,0.18139259174642444],[-4.44101953282483e-05,1.959188982207219,-0.2472110141792085],[-0.1357534539894717,1.7008821352157606,-0.1464708564846594]],["2019-11-01T12:00:00+00:00","2019-11-01T13:41:02+00:00",6062.726685730985,[-0.11230862418947324,-0.7729609161164099,-0.2985928047493115],[-0.13876560307981944,-0.1918327425478421,-0.3353081036109358],[-0.029989025551317855,1.2076219526940875,-0.3763000434547943],[-0.03187832557193043,1.2234523598925608,-0.29771005186053756]],["2019-11-01T13:00:00+00:00","2019-11-01T14:40:52+00:00",6052.121715466334,[0.293879665196461,0.3463770365073803,0.28303313050633194],[0.2674226863061148,0.9275052100759481,0.24631783164470764],[-0.03135724463549899,1.1531215345545562,0.3033954918727211],[-0.1283163360549574,1.6557491221192304,0.24433067811847647]],["2019-11-01T14:00:00+00:00","2019-11-01T15:40:41+00:00",6041.57144152093,[-0.07810100071320114,0.08357763618666803,-0.13502463182144517],[-0.10455797960354733,0.6647058097552359,-0.17173993068306947],[0.26234777677074184,2.097309351689253,-0.3100929276542307],[0.20079953770939318,2.110498787518642,-0.2594225267704305]],["2019-11-01T15:00:00+00:00","2019-11-01T16:40:44+00:00",6044.010535985049,[0.3441400199699118,-0.7547646481516576,0.17947909178467714],[0.3176830410795656,-0.17363647458308973,0.14276379292305283],[0.054760535967760815,0.8748349313597733,0.15051642709307617],[-0.029980058076878424,1.2605969198737066,0.1841285697872985]],["2019-11-01T16:00:00+00:00","2019-11-01T17:40:56+00:00",6056.433261531623,[-0.20813804725243723,-0.12638488427716868,0.34770680000018933],[-0.23459502614278344,0.4547432892913992,0.310991501138565],[0.05431691796775623,1.370566663860607,0.03655852890879352],[0.012015481993624011,1.4581219174514424,0.07106515584524886]],["2019-11-01T17:00:00+00:00","2019-11-01T18:41:03+00:00",6063.280625665098,[-0.09051812760370262,-0.3147925681697396,-0.14830259866968182],[-0.11697510649404881,0.2663356053988282,-0.18501789753130612],[-0.13973840250662484,1.7241853849615592,-0.20477132993679445],[-0.10876678568232724,1.7349215974380747,-0.14538264968421039]],["2019-11-01T18:00:00+00:00","2019-11-01T19:40:56+00:00",6056.215138586412,[0.17541787412257792,1.78401619843835,0.23418292011665479],[0.14896089523223172,2.3651443720069176,0.19746762125503048],[-0.1320735155484561,2.2490027424923813,0.1321094453553981],[-0.14424637149447955,2.323599240581317,0.1405157021132698]],["2019-11-01T19:00:00+00:00","2019-11-01T20:40:43+00:00",6043.932509490025,[-0.37860248320034723,-1.490131663933423,-0.16428869423219294],[-0.40505946209069343,-0.9090034903648552,-0.20100399309381725],[-0.08965267846690411,0.5311212464629766,-0.3451598718025207],[-0.13246644117155063,0.5389301785701888,-0.3191912068888153]],["2019-11-01T20:00:00+00:00","2019-11-01T21:40:41+00:00",6041.735705619138,[0.3001043711858503,0.943351197256409,0.01779181468718212],[0.2736473922955041,1.5244793708249769,-0.018923484174442194],[-0.1368453439768924,1.3908050857275374,0.2603910269910252],[-0.2895501305233492,1.7355880867907716,0.16392661968555922]],["2019-11-01T21:00:00+00:00","2019-11-01T22:40:52+00:00",6052.320653356571,[-0.14781678004450918,-0.309965352643352,0.5117664312435504],[-0.17427375893485536,0.2711628209252158,0.47505113238192603],[0.15200861356058312,1.6306035323408188,0.3340200397599888],[0.10684767700030254,1.676761200329894,0.21911159838327116]],["2019-11-01T22:00:00+00:00","2019-11-01T23:41:02+00:00",6062.662854676438,[0.27125419462053013,-1.6156892727671013,-0.5330287505973058],[0.24479721573018393,-1.0345610991985335,-0.5697440494589301],[0.013248951829808786,0.4154887131302154,-0.4359772971527125],[0.05004250618654743,0.41981608045875896,-0.43580197338988724]],["2019-11-01T23:00:00+00:00","2019-11-02T00:40:59+00:00",6059.792682893286,[0.4122891346972118,0.7035854037551267,0.44853129373371553],[0.3858321558068656,1.2847135773236946,0.4118159948720912],[0.2552015173219564,1.7722149055425835,0.06464156597333282],[0.33507365208197387,1.8611693547454462,0.08812398592039816]],["2019-11-02T00:00:00+00:00","2019-11-02T01:40:47+00:00",6047.31719118419,[-0.44726426545416487,-1.546615435783417,-0.21674996047705758],[-0.47372124434451107,-0.9654872622148492,-0.2534652593386819],[-0.20776331661649505,0.48706539128026627,-0.3086808554825844],[-0.24256139749631583,0.489607663965808,-0.33320563536916914]],["2019-11-02T01:00:00+00:00","2019-11-02T02:40:40+00:00",6040.771736577509,[0.39272965213254263,1.8005142269038885,0.23968732784208108],[0.3662726732421964,2.3816424004724563,0.20297202898045677],[-0.02539923522267412,1.8726008573101975,0.35725125010329695],[-0.045227179280536045,2.536111934623344,0.43691366067102766]],["2019-11-02T02:00:00+00:00","2019-11-02T03:40:48+00:00",6048.252367890822,[-0.589114529262758,0.4418943628057175,0.060988840994575924],[-0.6155715081531041,1.0230225363742853,0.02427354213295161],[-0.08742980969117542,2.2098479118615635,-0.048232619544229985],[-0.22955753616235852,2.195703414100459,-0.10008810140267894]],["2019-11-02T03:00:00+00:00","2019-11-02T04:41:00+00:00",6060.5417589690205,[0.3366799660153599,0.16007046864028304,-0.25084120153173367],[0.31022298712501367,0.7411986422088509,-0.287556500393358],[0.07927261030233612,1.6108859753927016,-0.16993607273541123],[0.0541499967072544,2.0605327025171585,-0.1251284656791257]],["2019-11-02T04:00:00+00:00","2019-11-02T05:41:02+00:00",6062.158579323251,[-0.14476351688243577,0.17753931500378692,0.23389427120657869],[-0.17122049577278198,0.7586674885723548,0.19717897234495438],[-0.18353457682341215,1.6789970636710336,-0.10137654893609072],[-0.23869606950297462,1.796570158781315,0.00266774308505513]],["2019-11-02T05:00:00+00:00","2019-11-02T06:40:51+00:00",6051.30881136816,[-0.08755465287630163,-0.3864150122916369,-0.025684933779341376],[-0.11401163176664782,0.19471316127693095,-0.06240023264096569],[0.1261583563739271,1.6508098545452272,-0.10125802380363508],[0.16486016784150628,1.646751773028798,-0.09040959421764533]],["2019-11-02T06:00:00+00:00","2019-11-02T07:40:41+00:00",6041.394303982184,[0.4310562052253898,1.028051882953394,0.004023740251763719],[0.4045992263350436,1.6091800565219618,-0.032691558609860595],[-0.08816903900756146,2.2268443449540323,-0.008448462091692671],[-0.1172400377383005,2.126780888482826,-0.015315737156458165]],["2019-11-02T07:00:00+00:00","2019-11-02T08:40:44+00:00",6044.638397190175,[-0.42755134491950286,-1.0156146516220823,0.17070321359619717],[-0.45400832380984907,-0.4344864780535145,0.13398791473457286],[-0.028606980614238664,0.9812639624137565,-0.0637938979264481],[-0.02346038126824551,0.9660530616466703,-0.1630231227943823]],["2019-11-02T08:00:00+00:00","2019-11-02T09:40:57+00:00",6057.157710966104,[0.3542496660008827,0.26214008929075927,-0.16730079479836024],[0.3277926871105365,0.8432682628593271,-0.20401609365998455],[0.0119092965846333,0.9964870097497284,-0.03925923924393879],[0.029402676102854686,1.3201798720703903,0.014767600288477845]],["2019-11-02T09:00:00+00:00","2019-11-02T10:41:03+00:00",6063.3668717356695,[-0.005370111073457723,0.17302349060785904,0.2272061634362822],[-0.031827089963803915,0.7541516641764269,0.1904908645746579],[-0.039694916207599844,1.9316500822833964,-0.012802620494935524],[-0.018642429935836938,1.6884800297099831,-0.08555544270255255]],["2019-11-02T10:00:00+00:00","2019-11-02T11:40:55+00:00",6055.421947448429,[-0.2574808823511914,-1.586335180912155,0.06685566038407087],[-0.2839378612415376,-1.0052070073435873,0.030140361522446556],[-0.0660128492118846,0.45237653319262483,-0.026226235679583473],[-0.05073956646087879,0.4522371915993735,0.010727141307344062]],["2019-11-02T11:00:00+00:00","2019-11-02T12:40:43+00:00",6043.317813822383,[0.41168967482065205,0.4699736723604782,0.15686376100137556],[0.38523269593030585,1.051101845929046,0.12014846213975125],[-0.040799514277287785,0.5443362517437678,0.33050472553847166],[-0.1226715911537894,0.9538983498277966,0.35043415966294444]],["2019-11-02T12:00:00+00:00","2019-11-02T13:40:42+00:00",6042.063370915199,[-0.48589791016104705,-0.42199954559727637,0.22913845447131845],[-0.5123548890513933,0.15912862797129146,0.19242315560969414],[-0.06550209580045874,1.2374125112826908,0.15427725547324564],[-0.1456247480636192,1.148664811223505,0.06342484615467311]],["2019-11-02T13:00:00+00:00","2019-11-02T14:40:53+00:00",6053.151071233815,[0.633794978371496,0.69605510534209,-0.24275413947002691],[0.6073379994811499,1.2771832789106579,-0.2794694383316512],[0.24341339441947407,1.222440505279822,0.0028925061031823684],[0.2634569316389929,1.5396401090732557,-0.11947174310463923]],["2019-11-02T14:00:00+00:00","2019-11-02T15:41:02+00:00",6062.940251678496,[-0.12646652278568,-0.7695084581198661,0.4844861531997459],[-0.1529235016760262,-0.1883802845512983,0.4477708543381216],[-0.006883674891035793,1.2050702776818705,-0.052550585698171004],[-0.008214873702673042,1.2249279441364849,0.026327135869539664]],["2019-11-02T15:00:00+00:00","2019-11-02T16:40:59+00:00",6059.103424226079,[-0.20978499119568428,-1.2582448118980258,-0.13133200901317535],[-0.23624197008603048,-0.677116638329458,-0.16804730787479966],[0.009918475661188197,0.7708974943515658,-0.321020142422322],[-0.04761561404021261,0.7846094020745527,-0.17734780939274764]],["2019-11-02T16:00:00+00:00","2019-11-02T17:40:46+00:00",6046.497108294152,[0.3473739199268129,1.8547191357930182,0.23062652255277463],[0.3209169410364667,2.435847309361586,0.19391122369115033],[-0.03402522326352608,1.9358255309112666,0.2962417626692393],[-0.1202699429822065,2.6640116369160296,0.23209482944233756]],["2019-11-02T17:00:00+00:00","2019-11-02T18:40:40+00:00",6040.845965798782,[-0.30747211708978534,-1.4324640932770039,-0.13624912189260985],[-0.33392909598013154,-0.851335919708436,-0.17296442075423415],[0.035690484621440366,0.5790031601945214,-0.33095047606250255],[0.07612977381674174,0.5410155411331112,-0.5361208790580091]],["2019-11-02T18:00:00+00:00","2019-11-02T19:40:49+00:00",6049.161120970547,[0.40241432171158353,0.5688395188448802,0.08018820786431366],[0.37595734282123733,1.149967692413448,0.043472909002689346],[-0.04832197671058647,1.263589664553377,0.2268334873591195],[0.006875104756668693,2.0691774137231094,0.05672939047403961]],["2019-11-02T19:00:00+00:00","2019-11-02T20:41:01+00:00",6061.0551316686015,[-0.0924699591641687,-0.1693398984869029,0.38596907282261433],[-0.11892693805451489,0.41178827508166493,0.34925377396099],[0.10161498130513061,1.5751291149895015,0.04124340960361467],[0.06601630413526907,1.5749291173680646,0.005610793453625584]],["2019-11-02T20:00:00+00:00","2019-11-02T21:41:01+00:00",6061.880792341626,[-0.03791768282220537,-1.7408834742059272,-0.3159077032694039],[-0.06437466171255156,-1.1597553006373593,-0.3526230021310282],[0.01915213838617328,0.3046721455734409,-0.4347140255480434],[-0.030509763419003445,0.308481888560618,-0.3573375589287127]],["2019-11-02T21:00:00+00:00","2019-11-02T22:40:50+00:00",6050.336096611413,[0.45863509703226424,1.2266886995724644,0.37685848859684257],[0.43217811814191803,1.8078168731410322,0.34014318973521823],[0.11821209419670625,1.9094865673257928,0.19102039877484392],[0.08740130578134753,2.033907907592453,0.2115493588948772]],["2019-11-02T22:00:00+00:00","2019-11-02T23:40:41+00:00",6041.021398881663,[-0.3070026199319167,-1.9894250564014369,-0.08235838722713743],[-0.3334595988222629,-1.408296882832869,-0.11907368608876173],[-0.019934575112838693,0.0325516011652518,-0.2580627816408259],[-0.06882960186931258,0.03883301853132237,-0.25874573159769]],["2019-11-02T23:00:00+00:00","2019-11-03T00:40:45+00:00",6045.357441725247,[0.5404618190491343,1.251928385279929,0.19202322960524137],[0.5140048401587881,1.8330565588484968,0.15530793074361707],[0.04628766820266572,1.7650028370828206,0.3952380237423648],[-0.0069189126333385476,1.790597816969468,0.42219583895356705]],["2019-11-03T00:00:00+00:00","2019-11-03T01:40:58+00:00",6058.038428918034,[-0.6766738698438005,-0.9173958553919036,0.26311938738765484],[-0.7031308487341467,-0.3362676818233358,0.22640408852603053],[-0.28860093615648896,0.6484998847116185,-0.035919868484772466],[-0.4269134838794474,0.8258813760628579,0.05452542420328582]],["2019-11-03T01:00:00+00:00","2019-11-03T02:41:03+00:00",6063.210012873119,[0.34262443167803563,-0.006005935597278675,-0.5350691855518483],[0.31616745278768943,0.5751222379712891,-0.5717844844134726],[0.17797562158999974,1.210755793558165,-0.50272987570155],[0.29741931059545623,1.5517895940023678,-0.46318570956384186]],["2019-11-03T02:00:00+00:00","2019-11-03T03:40:54+00:00",6054.488985480935,[0.15060536179338146,0.08159724524215609,0.7007834999908125],[0.12414838290303527,0.6627254188107239,0.6640682011291882],[-0.12091133578471258,1.6107524069746921,0.4346947142891929],[-0.07298308707901568,1.6471255915293928,0.4541103483105159]],["2019-11-03T03:00:00+00:00","2019-11-03T04:40:42+00:00",6042.717492709712,[-0.1720178928937498,-1.0487056835671742,-0.36987151930400064],[-0.198474871784096,-0.46757750999860637,-0.406586818165625],[0.1692594297749752,0.965658891225641,-0.2039352388560084],[0.15852971420242062,0.4964674264024531,-0.21076482852493267]],["2019-11-03T04:00:00+00:00","2019-11-03T05:40:42+00:00",6042.567949236042,[0.5505254155509313,-0.27073040474552024,0.20420078841708353],[0.5240684366605851,0.3103977688230476,0.16748548955545922],[0.006020795813829971,1.1089472502813629,0.32304936795948147],[0.0493223280085785,1.207900322935192,0.17296443065371758]],["2019-11-03T05:00:00+00:00","2019-11-03T06:40:54+00:00",6054.059258053762,[-0.33223534737857585,-0.28326716549267944,0.29084742619689474],[-0.35869232626892206,0.2978610080758884,0.2541321273352704],[0.02992964154922262,1.3592292316450025,0.03351179104822122],[-0.04794168831169243,1.1535195900175381,0.007935687339738151]],["2019-11-03T06:00:00+00:00","2019-11-03T07:41:03+00:00",6063.15871909841,[0.06138492203640235,-0.47696295651229553,-0.2977473170463396],[0.034927943146056156,0.1041652170562723,-0.33446261590796394],[-0.11060655847241667,1.189514680292364,-0.2723766012209904],[-0.06263560558585048,1.1825127763339627,-0.20101932951586696]],["2019-11-03T07:00:00+00:00","2019-11-03T08:40:58+00:00",6058.379535837032,[0.30219184580996167,0.571639566786677,0.2673489361254203],[0.27573486691961546,1.152767740355245,0.23063363726379602],[0.056691600557574995,2.1520841973651876,-0.11482960747046339],[0.05290867304863195,1.455676518265569,-0.040832171978242626]],["2019-11-03T08:00:00+00:00","2019-11-03T09:40:45+00:00",6045.733122709157,[-0.4093386565271141,-1.8954366045662185,-0.21911122171557926],[-0.4357956354174603,-1.3143084309976507,-0.25582652057720356],[-0.14945185798860205,0.13418820799976183,-0.34056768502239826],[-0.14243661127605656,0.13292478044120903,-0.34632399768025796]],["2019-11-03T09:00:00+00:00","2019-11-03T10:40:40+00:00",6040.922567274107,[0.3515644161022315,1.4207765960320866,0.46309367536599483],[0.3251074372118853,2.0019047696006544,0.4263783765043705],[-0.1417383570812032,1.4260404096524426,0.5094699685858824],[-0.23622862518375248,1.8133540716600516,0.4877147655268494]],["2019-11-03T10:00:00+00:00","2019-11-03T11:40:50+00:00",6050.005813335877,[-0.24135030914138908,-0.713930485266393,0.12909350476616568],[-0.26780728803173526,-0.1328023116978252,0.09237820590454138],[0.10571501919287726,0.7467565855934482,0.08866857498080541],[0.0470849975178573,0.46032393006267047,-0.015832973927468047]],["2019-11-03T11:00:00+00:00","2019-11-03T12:41:01+00:00",6061.643956288471,[0.22393348983217737,-0.6805794327995766,-0.18000432768281371],[0.19747651094183116,-0.09945125923100873,-0.21671962654443802],[-0.0696129556292514,0.6052618874631074,-0.10492522731549195],[0.03208935429625176,0.7687500106535846,-0.21417836267841517]],["2019-11-03T12:00:00+00:00","2019-11-03T13:41:01+00:00",6061.29089169359,[0.036184921425319705,0.696447166583424,0.34592404870958215],[0.009727942534973513,1.2775753401519918,0.3092087498479578],[-0.11868432019594116,1.5888060575871061,0.10778145114223184],[-0.09902084155139906,1.7127730858162211,0.09325737084735758]],["2019-11-03T13:00:00+00:00","2019-11-03T14:40:49+00:00",6049.545789473989,[-0.30172889239249495,-0.3991280140460604,-0.2274417263123215],[-0.32818587128284116,0.18200015952250742,-0.26415702517394585],[-0.0552234862970053,1.6321292655743251,-0.3495017487274262],[-0.05809735832319993,1.63484344307233,-0.30006050867487866]],["2019-11-03T14:00:00+00:00","2019-11-03T15:40:40+00:00",6040.857648277051,[0.46152629094449915,1.0713465935011106,0.26467878258089195],[0.43506931205415295,1.6524747670696784,0.22796348371926764],[-0.04958643573167698,1.8192252798832034,0.4579281299044128],[-0.0614956841602341,2.540628676253629,0.35386827017935074]],["2019-11-03T15:00:00+00:00","2019-11-03T16:40:46+00:00",6046.091762048257,[-0.3345616823224284,-1.2052295033788403,-0.12811204402906196],[-0.3610186612127746,-0.6241013298102724,-0.16482734289068626],[0.0016198854951812725,0.8087119975541122,-0.30891935747823895],[-0.08112032141926273,0.7796218902876282,-0.4107405310831144]],["2019-11-03T16:00:00+00:00","2019-11-03T17:40:58+00:00",6058.631695652013,[0.35390416507794265,-0.9669104050726637,-0.035256272517375425],[0.32744718618759644,-0.38578223150409585,-0.07197157137899973],[0.0315626950282728,0.25241840597059395,-0.05900588471447493],[0.10277715705176294,1.0301852304193972,-0.0726655773747319]],["2019-11-03T17:00:00+00:00","2019-11-03T18:41:03+00:00",6063.095327920202,[0.023416923637282802,0.786304662914167,0.6048127629546225],[-0.0030400552530633895,1.3674328364827348,0.5680974640929982],[-0.0879902852690497,2.3287100816108772,0.3287016940156775],[-0.045328144951707616,2.686552957892502,0.3069683732958062]],["2019-11-03T18:00:00+00:00","2019-11-03T19:40:53+00:00",6053.738753397596,[-0.20766469928221454,-1.1988138177634369,-0.3935443063115289],[-0.23412167817256074,-0.617685644194869,-0.43025960517315326],[-0.022577760620427795,0.8425920150250543,-0.4021901903624445],[-0.01912550374984273,0.842293881944205,-0.3921194346423247]],["2019-11-03T19:00:00+00:00","2019-11-03T20:40:42+00:00",6042.248530370454,[0.48123056050195934,1.92376288998986,0.23080006336258502],[0.45477358161161313,2.5048910635584276,0.1940847645009607],[0.05742800972846701,2.125206464752584,0.2352597364094],[-0.01972421169819749,2.868528660042947,0.23412176792697317]],["2019-11-03T20:00:00+00:00","2019-11-03T21:40:42+00:00",6042.9405494014445,[-0.3412832162321134,-2.088244056152614,-0.04596398355303091],[-0.3677401951224596,-1.5071158825840463,-0.08267928241465522],[0.0812675040380802,-0.09316587903346285,-0.25280608830724227],[-0.0348580232965886,-0.0757328206373562,-0.2859052854924097]],["2019-11-03T21:00:00+00:00","2019-11-03T22:40:54+00:00",6054.945762895443,[0.20252639806901446,0.4044582358295021,0.13693924614812755],[0.17606941917866825,0.98558640939807,0.10022394728650325],[-0.17617345638472615,0.7301708738131573,0.26450869873304095],[-0.1994531157546373,0.9819673132886448,0.2640039651899474]],["2019-11-03T22:00:00+00:00","2019-11-03T23:41:03+00:00",6063.348986812148,[-0.20571998054227567,0.8550739333327919,0.17178724072985668],[-0.23217695943262184,1.4362021069013597,0.13507194186823238],[-0.16874240790651218,1.7268469691897013,-0.05472281732942694],[-0.10837905941816928,1.9439100187049227,-0.10166629290078893]]]}},"origin_n":280,"range_n":1054,"median_period_min":100.86687896472425,"hash":{"records":"fad984c314f89d4659505d8cd8f5b87cdf163f6a0983a95ad0b6af2b6d98d0ba","results":"7679b687759f6ebdc7bbf076bcd3470f77b95be46d80c304388fac8107837cfd"}}
+    </script>
+    <script>
+      "use strict";
+const D = JSON.parse(document.getElementById("data").textContent),
+  $ = (id) => document.getElementById(id),
+  NS = "http://www.w3.org/2000/svg";
+const states = {
+  which: D.selected === "physics" ? "gru" : D.selected,
+  pts: [],
+  pick: 0,
+  domain: 1,
+};
+const f = (x, d = 2) =>
+    x == null || !Number.isFinite(x) ? "n/a" : x.toFixed(d),
+  m = (x, d = 2) => (x == null ? "n/a" : f(x, d) + " m"),
+  num = (n) => n.toLocaleString("en-US"),
+  p = (a, b) => (b ? (100 * a) / b : 0);
+const date = (s) =>
+    new Date(s).toISOString().slice(0, 16).replace("T", " ") + " UTC",
+  norm = (v) => Math.hypot(v[0], v[1], v[2]),
+  name = (k) => D.names[k];
+function elem(tag, attrs = {}, label) {
+  const el = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+  if (label != null) el.textContent = label;
+  return el;
+}
+function cell(tag, txt) {
+  const td = document.createElement(tag);
+  td.textContent = txt;
+  return td;
+}
+function niceTop(value) {
+  const pow = 10 ** Math.floor(Math.log10(value || 1));
+  return ([1, 2, 2.5, 4, 5, 7.5, 10].find((k) => k * pow >= value) ?? 10) * pow;
+}
+const maxErr = Object.values(D.points)
+  .flatMap((x) => Object.values(x))
+  .flat()
+  .reduce((v, r) => Math.max(v, ...r.slice(3).map(norm)), 0);
+states.domain = niceTop(maxErr * 1.015 || 1);
+$("model").value = states.which;
+function blocks() {
+  const ship = $("craft").value,
+    prev = $("block").value,
+    el = $("block");
+  el.replaceChildren(new Option("Both blocks", "all"));
+  Object.keys(D.points[ship]).forEach((k) =>
+    el.add(new Option(D.blocks[k] + " 01–03", k)),
+  );
+  el.value = [...el.options].some((o) => o.value === prev) ? prev : "all";
+}
+
+function showDirections(baseline, candidate) {
+  const panel = $("axes");
+  panel.replaceChildren();
+  if (!candidate.n) {
+    panel.textContent = "No matched positions for these dates.";
+    return;
+  }
+  const delta = candidate.component_rms_m.map(
+    (value, j) => value ** 2 - baseline.component_rms_m[j] ** 2,
+  );
+  const limit = Math.max(...delta.map(Math.abs), 1e-12);
+  for (const [j, label] of ["Radial", "Along-track", "Cross-track"].entries()) {
+    const row = document.createElement("div");
+    row.className = "direction-row";
+    const value = delta[j];
+    const track = document.createElement("div");
+    track.className = "direction-track";
+    track.setAttribute("aria-hidden", "true");
+    const bar = document.createElement("i");
+    bar.className = value < 0 ? "less" : "more";
+    bar.style.width = Math.abs(value / limit) * 48 + "%";
+    track.append(bar);
+    const diff =
+      Math.abs(value) < 0.0005
+        ? "0.000"
+        : (value < 0 ? "−" : "+") + f(Math.abs(value), 3);
+    row.append(cell("span", label), track, cell("b", diff + " m²"));
+    panel.append(row);
+  }
+}
+
+function draw() {
+  const ship = $("craft").value,
+    block = $("block").value,
+    model = $("model").value,
+    mi = D.models.indexOf(model),
+    stats = D.views[ship][block],
+    base = stats.models.physics,
+    cand = stats.models[model];
+  const pts = (
+    block === "all"
+      ? Object.values(D.points[ship]).flat()
+      : D.points[ship][block]
+  )
+    .slice()
+    .sort((a, b) => a[1].localeCompare(b[1]));
+  states.pts = pts;
+  states.which = model;
+  states.pick = Math.max(0, Math.min(states.pick, pts.length - 1));
+  const gain = stats.gain[model],
+    gainLabel =
+      gain == null
+        ? "n/a"
+        : Math.abs(gain) < 1e-7
+          ? "No change"
+          : f(Math.abs(gain), 1) + "% " + (gain > 0 ? "lower" : "higher");
+  $("delta").textContent = gainLabel;
+  $("delta").className =
+    "delta " +
+    (gain == null || Math.abs(gain) < 1e-7 ? "" : gain > 0 ? "good" : "bad");
+  const interval = stats.interval?.[model],
+    win = pts.filter((r) => norm(r[3 + mi]) < norm(r[3]) - 1e-10).length;
+  $("comparison-sub").textContent =
+    Array.isArray(interval) && interval.length === 2 && model !== "physics"
+      ? "Paired 95% interval for the reduction: " +
+        f(interval[0], 1) +
+        "% to " +
+        f(interval[1], 1) +
+        "%. Resampling unit: UTC target day."
+      : model === "physics"
+        ? "The two axes show the same gravity forecast."
+        : "Compared on exactly the same forecast targets.";
+  $("plot-pop").textContent =
+    D.ships[ship] +
+    " · " +
+    (block === "all"
+      ? "1–3 Sep and 1–3 Nov 2019"
+      : "1–3 " + D.blocks[block] + " 2019") +
+    " · " +
+    pts.length +
+    " matched origins · " +
+    win +
+    " smaller with " +
+    name(model) +
+    ".";
+  $("candidate-name").textContent = name(model);
+  const body = $("paired-table");
+  showDirections(base, cand);
+  body.replaceChildren();
+  const rows = [
+    ["3D position RMSE", m(base.rmse_m, 3), m(cand.rmse_m, 3)],
+    ["Radial RMSE", m(base.radial_rmse_m, 3), m(cand.radial_rmse_m, 3)],
+    ["Laser range RMS", m(base.laser_rmse_m, 3), m(cand.laser_rmse_m, 3)],
+    ["Inside 90% sphere", base.hits + "/" + base.n, cand.hits + "/" + cand.n],
+    ["Sphere radius", m(base.radius_m), m(cand.radius_m)],
+  ];
+  rows.forEach((row) => {
+    const tr = document.createElement("tr");
+    const th = cell("th", row[0]);
+    th.scope = "row";
+    tr.append(th, cell("td", row[1]), cell("td", row[2]));
+    body.append(tr);
+  });
+  $("laser-note").textContent = stats.ages.length
+    ? num(cand.laser_n) +
+      " measured normal points from " +
+      stats.stations +
+      " stations; forecast leads " +
+      f(stats.ages[0] / 3600, 2) +
+      "–" +
+      f(stats.ages[1] / 3600, 2) +
+      " h."
+    : "No eligible independent laser ranges in this view.";
+  $("announce").textContent = "";
+  const plot = $("plot");
+  plot.replaceChildren();
+  const left = 63,
+    right = 523,
+    top = 36,
+    btm = 338,
+    W = right - left,
+    H = btm - top,
+    domain = states.domain;
+  const compressed = $("scale").value === "compressed",
+    val = (t) =>
+      compressed ? Math.log1p(t / 0.1) / Math.log1p(domain / 0.1) : t / domain,
+    X = (t) => left + W * val(t),
+    Y = (t) => btm - H * val(t);
+  plot.append(
+    elem(
+      "title",
+      { id: "svg-title" },
+      D.ships[ship] +
+        ": " +
+        name(model) +
+        " versus physics, one-orbit position error in metres",
+    ),
+    elem(
+      "desc",
+      { id: "svg-desc" },
+      "One mark per paired forecast. Below diagonal means smaller model error. " +
+        pts.length +
+        " origins; " +
+        win +
+        " smaller. " +
+        (compressed
+          ? "Axis spacing is log(1 + error / 0.1 metres); zeros are retained."
+          : "Linear axes.") +
+        " See the adjacent metrics and complete data table.",
+    ),
+    elem("path", {
+      d: "M" + left + " " + btm + " H" + right + " V" + top + " Z",
+      fill: "#e7f1eb",
+    }),
+  );
+  let ticks = [];
+  if (compressed) {
+    ticks = [0];
+    for (let pow = -4; pow <= Math.ceil(Math.log10(domain)); pow++)
+      for (const k of [1, 3]) {
+        let t = k * 10 ** pow;
+        if (
+          t < domain &&
+          Y(ticks[ticks.length - 1]) - Y(t) > 38 &&
+          Y(t) - top > 36
+        )
+          ticks.push(t);
+      }
+    ticks.push(domain);
+  } else ticks = [0, domain / 4, domain / 2, (3 * domain) / 4, domain];
+  for (const tick of ticks) {
+    let x = X(tick),
+      y = Y(tick),
+      t = Number(tick.toPrecision(3));
+    plot.append(
+      elem("line", {
+        x1: x,
+        x2: x,
+        y1: top,
+        y2: btm,
+        stroke: "#cad7d2",
+        "stroke-width": 0.7,
+      }),
+      elem("line", {
+        x1: left,
+        x2: right,
+        y1: y,
+        y2: y,
+        stroke: "#cad7d2",
+        "stroke-width": 0.7,
+      }),
+      elem(
+        "text",
+        {
+          x: x,
+          y: btm + 21,
+          "text-anchor": "middle",
+          "font-size": 13,
+          fill: "#485f68",
+        },
+        t,
+      ),
+      elem(
+        "text",
+        {
+          x: left - 9,
+          y: y + 5,
+          "text-anchor": "end",
+          "font-size": 13,
+          fill: "#485f68",
+        },
+        t,
+      ),
+    );
+  }
+  plot.append(
+    elem("line", {
+      x1: left,
+      y1: btm,
+      x2: right,
+      y2: top,
+      stroke: "#71877e",
+      "stroke-width": 1.55,
+      "stroke-dasharray": "5 5",
+    }),
+    elem(
+      "text",
+      { x: left, y: 19, "font-size": 15, fill: "#132d38", "font-weight": 650 },
+      name(model) + " error (m)",
+    ),
+    elem(
+      "text",
+      {
+        x: (left + right) / 2,
+        y: 384,
+        "font-size": 15,
+        "font-weight": 650,
+        "text-anchor": "middle",
+        fill: "#132d38",
+      },
+      "Physics-only error (m)",
+    ),
+  );
+  const marks = elem("g");
+  const hitboxes = elem("g");
+  pts.forEach((r, i) => {
+    let a = norm(r[3]),
+      b = norm(r[3 + mi]),
+      x = X(a),
+      y = Y(b),
+      diff = b - a;
+    let mark;
+    if (Math.abs(diff) < 1e-10)
+      mark = elem("path", {
+        d: "M" + x + " " + (y - 3.2) + " l3.2 3.2 -3.2 3.2 -3.2 -3.2 Z",
+        fill: "#f4f2eb",
+        stroke: "#647383",
+        "stroke-width": 1,
+      });
+    else if (diff < 0)
+      mark = elem("circle", {
+        cx: x,
+        cy: y,
+        r: 3.4,
+        fill: "#007568",
+        opacity: 0.78,
+      });
+    else
+      mark = elem("path", {
+        d: "M" + (x - 2.9) + " " + (y - 2.9) + " l5.8 5.8 m0 -5.8 l-5.8 5.8",
+        stroke: "#9d471e",
+        "stroke-width": 1.55,
+        opacity: 0.85,
+      });
+    marks.append(mark);
+    const hit = elem("circle", {
+      cx: x,
+      cy: y,
+      r: 7,
+      fill: "transparent",
+      "data-i": i,
+      style: "cursor:pointer",
+    });
+    hit.append(
+      elem(
+        "title",
+        {},
+        date(r[1]) +
+          ": physics " +
+          m(a, 3) +
+          ", " +
+          name(model) +
+          " " +
+          m(b, 3),
+      ),
+    );
+    hitboxes.append(hit);
+  });
+  plot.append(marks);
+  const halo = elem("circle", {
+    id: "halo",
+    r: 8.5,
+    stroke: "#132d38",
+    "stroke-width": 2,
+    fill: "none",
+    "pointer-events": "none",
+  });
+  plot.append(halo, hitboxes);
+  plot.onclick = (e) => {
+    let id = e.target.getAttribute("data-i");
+    if (id !== null) {
+      states.pick = +id;
+      selectPoint();
+    }
+  };
+  states.X = X;
+  states.Y = Y;
+  $("origin").max = Math.max(0, pts.length - 1);
+  selectPoint();
+}
+function selectPoint() {
+  const i = states.pick,
+    pts = states.pts,
+    which = states.which,
+    el = $("origin"),
+    row = pts[i],
+    h = $("halo"),
+    out = $("individual");
+  out.replaceChildren();
+  el.value = i;
+  $("prev").disabled = i === 0;
+  $("next").disabled = i >= pts.length - 1;
+  el.disabled = pts.length < 2;
+  if (!row) {
+    $("target-time").textContent = "No eligible target";
+    h.setAttribute("visibility", "hidden");
+    return;
+  }
+  const b = row[3],
+    c = row[3 + D.models.indexOf(which)],
+    t = date(row[1]),
+    val = (x) => f(x, 3);
+  h.setAttribute("visibility", "visible");
+  h.setAttribute("cx", states.X(norm(b)));
+  h.setAttribute("cy", states.Y(norm(c)));
+  $("target-time").dateTime = row[1];
+  $("target-time").textContent = "Target " + t;
+  el.setAttribute(
+    "aria-valuetext",
+    "Forecast " + (i + 1) + " of " + pts.length + ", target " + t,
+  );
+  const items = [
+    ["Forecast origin", date(row[0])],
+    ["Physics error", m(norm(b), 3)],
+    [name(which) + " error", m(norm(c), 3)],
+    ["Compared model · R / T / N (m)", c.map(val).join(" / ")],
+  ];
+  for (const [k, v] of items) {
+    const d = document.createElement("div");
+    if (k.includes("R / T")) d.className = "xyz";
+    d.append(cell("span", k), cell("strong", v));
+    out.append(d);
+  }
+}
+["model", "scale", "block"].forEach((id) =>
+  $(id).addEventListener("change", () => {
+    states.pick = 0;
+    draw();
+    $("announce").textContent = "Updated " + $("plot-pop").textContent;
+  }),
+);
+$("craft").addEventListener("change", () => {
+  blocks();
+  states.pick = 0;
+  draw();
+  $("announce").textContent = "Updated " + $("plot-pop").textContent;
+});
+$("origin").addEventListener("input", (e) => {
+  states.pick = +e.target.value;
+  selectPoint();
+});
+$("prev").addEventListener("click", () => {
+  if (states.pick > 0) states.pick--;
+  selectPoint();
+});
+$("next").addEventListener("click", () => {
+  if (states.pick < states.pts.length - 1) states.pick++;
+  selectPoint();
+});
+blocks();
+draw();
+    </script>
+  </body>
+</html>

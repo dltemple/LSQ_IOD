@@ -1,4 +1,4 @@
-"""Reduce three calendar days of archived Sentinel-3A GPS orbits and ILRS laser measurements."""
+"""Reduce three calendar days of archived Sentinel-3 GNSS orbits and ILRS laser measurements."""
 
 import argparse
 import gzip
@@ -18,6 +18,11 @@ _START = date(2017, 2, 1)
 _DAYS = 3
 _DAY = 86400
 _C = 299792458.0
+# ILRS COSPAR IDs and mechanical LRR origins (m), GMV-CPOD-TN-0027 v2.0, Table 3-8.
+_SPACECRAFT = {
+    "s3a": ("sentinel3a", 1601101, (1.134030, 0.647905, 0.801180)),
+    "s3b": ("sentinel3b", 1803901, (1.134030, 0.637905, 0.801180)),
+}
 
 
 class _Session(TypedDict):
@@ -90,7 +95,7 @@ def _station_models(coordinate_file, eccentricity_file):
     return evaluate
 
 
-def _crd_sessions(text, start, stop):
+def _crd_sessions(text, start, stop, *, target_id=1601101):
     """Choose the highest release of a dated normal-point session, retaining all its returns."""
     sessions: dict[tuple[datetime, str], _Session] = {}
     station = None
@@ -104,7 +109,7 @@ def _crd_sessions(text, start, stop):
         if tag == "h2":
             station = (a[1], a[2] + f"{int(a[3]):02d}{int(a[4]):02d}", int(a[5]))
         elif tag == "h3":
-            target = int(a[2]) == 1601101
+            target = int(a[2]) == target_id
         elif tag == "h4":
             year, month, day, hour, minute, second = map(int, a[2:8])
             start_time = datetime(year, month, day, hour, minute, second)
@@ -245,20 +250,30 @@ def _orbit_points(path, product):
 
 
 def prepare(
-    source: Path, output: Path, *, start: date = _START, manifest: Path | None = None, product="tvgogo-v3"
+    source: Path,
+    output: Path,
+    *,
+    start: date = _START,
+    manifest: Path | None = None,
+    product="tvgogo-v3",
+    satellite="s3a",
 ):
     """Normalize a fixed three-day slice without selecting observations by residual."""
+    if satellite not in _SPACECRAFT:
+        raise ValueError(f"unsupported Sentinel spacecraft: {satellite}")
+    target_name, target_id, reflector = _SPACECRAFT[satellite]
     stop = start + timedelta(days=_DAYS)
     dates = [start + timedelta(days=i) for i in range(_DAYS)]
     orbit_files = [source / f"kin-{d}.txt.gz" for d in dates]
-    crd_files = sorted({source / f"sentinel3a_{d:%Y%m}.npt" for d in dates})
+    crd_files = sorted({source / f"{target_name}_{d:%Y%m}.npt" for d in dates})
+    mass_filename = f"{satellite}.mhf"
     if manifest is not None:
         inputs = json.loads(manifest.read_text())
         expected = {p.name for p in orbit_files + crd_files} | {
             "finals2000A.all",
             "slrf2014b.snx",
             "ecc_xyz.snx",
-            "s3a.mhf",
+            mass_filename,
         }
         if set(inputs) != expected:
             raise ValueError("manifest does not match the selected dates and reference files")
@@ -276,10 +291,12 @@ def prepare(
     if np.any(np.diff(seconds) <= 0) or np.max(abs((utc - _mjd(start)) * _DAY - seconds)) > 2e-6:
         raise ValueError("GPS reference epochs are not unique chronological integer seconds")
     sample = (seconds >= 0) & (seconds < _DAYS * _DAY) & (seconds % 30 == 0)
-    sessions = _crd_sessions("\n".join(p.read_text() for p in crd_files), start, stop)
+    sessions = _crd_sessions("\n".join(p.read_text() for p in crd_files), start, stop, target_id=target_id)
+    if not sessions:
+        raise ValueError(f"no eligible CRD sessions for {target_name} (COSPAR {target_id})")
     station_model = _station_models(source / "slrf2014b.snx", source / "ecc_xyz.snx")
     data = _laser(sessions, station_model)
-    mass = np.loadtxt(source / "s3a.mhf")
+    mass = np.loadtxt(source / mass_filename)
     mass_mjd = np.array(
         [_mjd(date(*map(int, row[:3]))) + (row[3] * 3600 + row[4] * 60 + row[5]) / _DAY for row in mass]
     )
@@ -296,7 +313,7 @@ def prepare(
         orbit_ecef_m=positions,
         eop=eop,
         slr_com_body_m=com,
-        slr_com_to_lrr_body_m=np.array([1.134030, 0.647905, 0.801180]) - com,
+        slr_com_to_lrr_body_m=np.array(reflector) - com,
     )
     output.parent.mkdir(exist_ok=True, parents=True)
     np.savez_compressed(output, **data)
@@ -316,6 +333,7 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--product", choices=("tvgogo-v3", "operational"), default="tvgogo-v3")
+    parser.add_argument("--satellite", choices=tuple(_SPACECRAFT), default="s3a")
     parser.add_argument(
         "--start", type=date.fromisoformat, default=_START, help="first UTC date (YYYY-MM-DD)"
     )
@@ -325,7 +343,14 @@ if __name__ == "__main__":
     args = parser.parse_args()
     print(
         json.dumps(
-            prepare(args.source, args.output, start=args.start, manifest=args.manifest, product=args.product),
+            prepare(
+                args.source,
+                args.output,
+                start=args.start,
+                manifest=args.manifest,
+                product=args.product,
+                satellite=args.satellite,
+            ),
             indent=2,
         )
     )

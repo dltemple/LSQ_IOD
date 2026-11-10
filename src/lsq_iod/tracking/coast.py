@@ -217,11 +217,33 @@ def score_locked(output: Path, data: Path, settings: Path):
         "settings_sha256": _sha(lock_path),
         "test_manifest_sha256": _sha(data / "test.json"),
         "stations": stations,
+        "omit_same_utc_month": {},
         "passes_two_station_rule": all(
             s["ridge_vs"]["persistence"]["gain_percent"] >= 5 and s["methods"]["ridge"]["coverage90"] >= 0.85
             for s in stations.values()
         ),
     }
+    for omitted in sorted(set.union(*[set(s["target_months"]) for s in stations.values()])):
+        sums = np.array(
+            [
+                [
+                    sum(
+                        m[k]["n"] * m[k]["rmse_cm"] ** 2
+                        for month, m in s["target_months"].items()
+                        if month != omitted
+                    )
+                    for k in ("ridge", "persistence")
+                ]
+                for s in stations.values()
+            ]
+        )
+        result["omit_same_utc_month"][omitted] = {
+            "pooled_gain_percent": float(100 * (1 - np.sqrt(sums[:, 0].sum() / sums[:, 1].sum()))),
+            "station_gain_percent": {
+                site: float(100 * (1 - np.sqrt(ridge / persistence)))
+                for site, (ridge, persistence) in zip(stations, sums, strict=True)
+            },
+        }
     write_json(output / "coast-results.json", result)
     return result
 

@@ -38,6 +38,25 @@ def test_conflicting_laser_releases_at_the_same_epoch_are_not_silently_mixed():
         _crd_sessions(_session(0, 0.005, "2") + _session(0, 0.006, "2"), date(2017, 2, 1), date(2017, 2, 4))
 
 
+def test_same_epoch_observations_of_the_two_spacecraft_remain_distinct():
+    first = _session(0, 0.005, "2")
+    second = _session(0, 0.006, "2").replace("sentinel3a 1601101 8010 41335", "sentinel3b 1803901 8011 43437")
+    for target, expected in ((1601101, 0.005), (1803901, 0.006)):
+        sessions = _crd_sessions(first + second, date(2017, 2, 1), date(2017, 2, 4), target_id=target)
+        ranges = _laser(sessions, lambda *_: (np.ones(3), np.zeros(3)))
+        assert ranges["slr_tof_s"].tolist() == [expected]
+
+
+def test_sentinel_3b_uses_its_dated_mass_history_and_its_own_reflector_origin():
+    folder = Path(__file__).resolve().parents[1] / "docs/tracking/transfer/data/s3b"
+    for start, x in (("2019-09-01", 1.491), ("2019-11-01", 1.492)):
+        with np.load(folder / f"{start}.npz", allow_pickle=False) as d:
+            center = d["slr_com_body_m"]
+            np.testing.assert_allclose(np.unique(center, axis=0), [[x, 0.213, 0.012]])
+            origin = center + d["slr_com_to_lrr_body_m"]
+            np.testing.assert_allclose(np.unique(origin, axis=0), [[1.134030, 0.637905, 0.801180]])
+
+
 def test_calendar_and_source_digests_are_verified_before_normalizing(tmp_path):
     source = Path(__file__).resolve().parents[1] / "docs/tracking/observatory/sentinel-data/sources.json"
     with pytest.raises(ValueError, match="manifest does not match the selected dates"):

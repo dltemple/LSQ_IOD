@@ -1,0 +1,42 @@
+{
+  "finals2000A.all": {
+    "url": "https://datacenter.iers.org/data/9/finals2000A.all",
+    "bytes": 3776544,
+    "sha256": "4c2308a3a782f561a84f549ab0e074e745aa950facd9dff56e2e60a7eac8f042"
+  },
+  "slrf2014b.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2020/SLRF2014_POS+VEL_2030.0_200428.snx",
+    "bytes": 169728,
+    "sha256": "ed4c0826e247c0430689c2bc5f521128ac38e60276d1d90730f5daaeffb9a599"
+  },
+  "ecc_xyz.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2026/slrecc.260527.ILRS.xyz.snx",
+    "bytes": 113240,
+    "sha256": "b51b9496d4cc23129450b9e2593854fb8b7c2f56d59980b6cf144415f98686a7"
+  },
+  "s3a.mhf": {
+    "url": "https://sentiwiki.copernicus.eu/__attachments/a_c7934b7e6f24052c2be7c6ff81e992c8750d1ba9f46b22595331c8d5259be7a0/s3a.mhf?cb=6acbe7e1b5d9e6e1308663c1be145e2a",
+    "bytes": 9150,
+    "sha256": "39a7d4b283469c979581c341fc853890aceaf32da1b7962e84f2b33bb85ffa07"
+  },
+  "kin-2019-09-01.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3A/kinematicOrbit/2019/Sentinel-3A_kinematicOrbit_2019-09-01.txt.gz",
+    "bytes": 3719093,
+    "sha256": "4a35f5772dde586d64977b49203bfe29ab576509f56be8a53043958d933d7a81"
+  },
+  "kin-2019-09-02.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3A/kinematicOrbit/2019/Sentinel-3A_kinematicOrbit_2019-09-02.txt.gz",
+    "bytes": 3657504,
+    "sha256": "88551d70058cc99816c6b0f19d9e48bfa8570e96afa483a192f4d712d1c644a6"
+  },
+  "kin-2019-09-03.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3A/kinematicOrbit/2019/Sentinel-3A_kinematicOrbit_2019-09-03.txt.gz",
+    "bytes": 3660577,
+    "sha256": "4861587cbf0fc287a89cb4670043a8abee16521689a5d6c370151168909d1077"
+  },
+  "sentinel3a_201909.npt": {
+    "url": "https://edc.dgfi.tum.de/pub/slr/data/npt_crd/sentinel3a/2019/sentinel3a_201909.npt",
+    "bytes": 991929,
+    "sha256": "399dd67826261dbb5df0d67fa3b349313f78290f21269f8ee6bbcbad9e45c51a"
+  }
+}
