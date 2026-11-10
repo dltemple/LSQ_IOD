@@ -1,5 +1,7 @@
 # One more sighting
 
+Later studies: [a persistent telescope offset](persistent-bias/README.md) and [a blind tracker with no event alert](blind/README.md). Each has its own observation schedule and results.
+
 A telescope sees a satellite off its predicted path. Did the instrument give a bad reading, or did the satellite change velocity? [Open the offline demo](demo.html), play through the alert, choose **one** measurement, then reveal the hidden cause. You can switch estimators without getting another reading.
 
 This is a controlled simulation of orbit **tracking** around an existing reference orbit. The original LSQ_IOD tools still handle orbit acquisition from observations. The tracker knows the possible impulse time, but it does not know whether an event occurred. Its three explanations have equal prior probability in this experiment.

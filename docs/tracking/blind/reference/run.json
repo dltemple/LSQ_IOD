@@ -1,0 +1,11 @@
+{
+  "selected_classical": "fixed-fast",
+  "pilot_eligible_for_training": false,
+  "neural_models_trained": 0,
+  "test_draws_scored": 0,
+  "validation_orbits": 128,
+  "pilot_orbits": 32,
+  "calibration_orbits": 128,
+  "stress_orbits": 32,
+  "numpy": "2.5.4"
+}

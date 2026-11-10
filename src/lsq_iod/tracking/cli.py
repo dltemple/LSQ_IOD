@@ -150,11 +150,17 @@ def main(argv=None):
     bias.add_argument("--val-orbits", type=_positive, default=128)
     bias.add_argument("--test-orbits", type=_positive, default=256)
     bias.add_argument("--epochs", type=_positive, default=24)
+    blind = commands.add_parser("blind", help="reproduce the blind pilot, stress checks and interactive pass")
+    blind.add_argument("--output", type=Path, required=True)
     commands.add_parser("replay", help="check prefix-only predictions on the two published passes")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
             _run(args)
+        elif args.command == "blind":
+            from .blind_experiment import run as run_blind
+
+            run_blind(args.output)
         elif args.command == "bias":
             _torch()
             from .bias_experiment import run as run_bias

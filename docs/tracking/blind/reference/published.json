@@ -1,0 +1,56 @@
+{
+  "radar": {
+    "prefix_n": 15,
+    "tail_n": 3,
+    "tail_times_s": [
+      12.000009720213711,
+      23.99998486507684,
+      36.00000275764614
+    ],
+    "scores": {
+      "prefix-fit": {
+        "sight_line_rms_arcsec": 143.6395244723201,
+        "range_rms_m": 18.80184818054105
+      },
+      "fixed-fast": {
+        "sight_line_rms_arcsec": 141.031192271358,
+        "range_rms_m": 15.487338512072306
+      },
+      "adaptive": {
+        "sight_line_rms_arcsec": 141.031192271358,
+        "range_rms_m": 15.487338512072302
+      },
+      "fixed-middle": {
+        "sight_line_rms_arcsec": 141.031192271358,
+        "range_rms_m": 15.487338512072306
+      }
+    }
+  },
+  "optical": {
+    "prefix_n": 34,
+    "tail_n": 7,
+    "tail_times_s": [
+      2.4503186345100403,
+      4.956682026386261,
+      7.394206523895264,
+      9.905719757080078,
+      12.423469126224518,
+      14.943350851535797,
+      17.409400641918182
+    ],
+    "scores": {
+      "prefix-fit": {
+        "sight_line_rms_arcsec": 1758.529790648857
+      },
+      "fixed-fast": {
+        "sight_line_rms_arcsec": 1473.962006382168
+      },
+      "adaptive": {
+        "sight_line_rms_arcsec": 1473.962006382168
+      },
+      "fixed-middle": {
+        "sight_line_rms_arcsec": 1473.962006382168
+      }
+    }
+  }
+}

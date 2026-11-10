@@ -6,6 +6,8 @@ Estimate a satellite's position and velocity from one ground station's observati
 
 The [persistent telescope bias study](docs/tracking/persistent-bias/README.md) adds a fourth cause: a telescope that stays misaligned across sightings. The Bayesian filter gave the lowest position error on both test samples. Accounting for orbital curvature brought its maneuver uncertainty much closer to the intended 90% coverage.
 
+In the [blind tracking pilot](docs/tracking/blind/README.md), the tracker has to recognize a burn without an alert. Knowing the true onset and drift rate reduced simulated forecast error by only 0.52%. [Play a pass](docs/tracking/blind/demo.html) to see how the evidence changes before the first alarm.
+
 ## Run a pass
 
 From the repository root, with Python 3.10 or later:

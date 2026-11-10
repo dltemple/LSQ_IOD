@@ -12,6 +12,15 @@ def positions(state, times):
     circular orbit. A single epoch state can be evaluated at multiple times;
     an array of states can be propagated to one common horizon.
     """
+    return _propagate(state, times, velocity=False)
+
+
+def states(state, times):
+    """Position and velocity at elapsed times, in metres and metres per second."""
+    return _propagate(state, times, velocity=True)
+
+
+def _propagate(state, times, *, velocity):
     state = np.asarray(state, dtype=float)
     times = np.asarray(times, dtype=float)
     if state.ndim == 0 or state.shape[-1] != 6:
@@ -44,4 +53,10 @@ def positions(state, times):
         raise RuntimeError("Kepler's equation did not converge")
     f = 1 - (axis / radius) * (2 * np.sin(delta / 2) ** 2)
     g = times - (delta - np.sin(delta)) / motion
-    return f[..., None] * r + g[..., None] * v
+    position = f[..., None] * r + g[..., None] * v
+    if not velocity:
+        return position
+    final_radius = np.linalg.norm(position, axis=-1)
+    fdot = -np.sqrt(GM * axis) * np.sin(delta) / (radius * final_radius)
+    gdot = 1 - (axis / final_radius) * (2 * np.sin(delta / 2) ** 2)
+    return np.concatenate((position, fdot[..., None] * r + gdot[..., None] * v), axis=-1)
