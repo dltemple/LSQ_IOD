@@ -191,11 +191,51 @@ def main(argv=None):
     sentinel.add_argument(
         "--transfer-models", type=Path, help="also test frozen synthetic force models on the real fixes"
     )
+    transfer = commands.add_parser("transfer", help="test a residual correction on two historical spacecraft")
+    transfer.add_argument("--data", type=Path, required=True, help="directory of dated s3a and s3b fixtures")
+    transfer.add_argument("--output", type=Path, required=True)
+    transfer.add_argument("--settings", type=Path, help="use a sealed 2019 model and radius lock")
+    transfer.add_argument("--fit-only", action="store_true", help="stop before extracting any test features")
+    transfer.add_argument("--workers", type=int, default=1, choices=range(1, 5), metavar="1–4")
+    radial = commands.add_parser("radial", help="test a frozen altitude correction on separate 2020 dates")
+    radial.add_argument("--data", type=Path, required=True)
+    radial.add_argument("--models", type=Path, required=True, help="original 2019 learner lock")
+    radial.add_argument("--settings", type=Path, help="use the sealed radial-only calibration")
+    radial.add_argument("--calibrate-only", action="store_true")
+    radial.add_argument("--workers", type=int, default=1, choices=range(1, 5), metavar="1–4")
+    radial.add_argument("--output", type=Path, required=True)
+    coast = commands.add_parser("coast", help="replay historical six-hour coastal gauge forecasts")
+    coast.add_argument("--data", type=Path, required=True)
+    coast.add_argument("--settings", type=Path, help="apply frozen San Francisco training and calibration")
+    coast.add_argument("--output", type=Path, required=True)
     commands.add_parser("replay", help="check prefix-only predictions on the two published passes")
     args = parser.parse_args(argv)
     try:
         if args.command == "run":
             _run(args)
+        elif args.command == "transfer":
+            from .transfer_experiment import run as run_transfer
+
+            if args.settings is None:
+                _torch()
+            run_transfer(
+                args.output, args.data, settings=args.settings, workers=args.workers, fit_only=args.fit_only
+            )
+        elif args.command == "coast":
+            from .coast import run as run_coast
+
+            run_coast(args.output, data=args.data, settings=args.settings)
+        elif args.command == "radial":
+            from .radial_transfer import run as run_radial
+
+            run_radial(
+                args.output,
+                args.data,
+                args.models,
+                settings=args.settings,
+                workers=args.workers,
+                calibrate_only=args.calibrate_only,
+            )
         elif args.command == "fleet":
             _torch()
             from .fleet_experiment import run as run_fleet
@@ -224,9 +264,9 @@ def main(argv=None):
                 replication=args.replication,
             )
             if args.transfer_models is not None:
-                from .sentinel_transfer import transfer
+                from .sentinel_transfer import transfer as run_synthetic_transfer
 
-                transfer(args.output, args.data, args.transfer_models)
+                run_synthetic_transfer(args.output, args.data, args.transfer_models)
         elif args.command == "radar":
             from .responsive_experiment import run as run_radar
 

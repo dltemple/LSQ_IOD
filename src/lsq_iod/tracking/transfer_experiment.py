@@ -133,14 +133,21 @@ def _geometry(arc):
     return {"n": len(idx), "rms_m": float(np.sqrt(np.mean(errors**2))), "bias_m": float(np.mean(errors))}
 
 
+def corrections_for(x, settings, *, radial_only):
+    corrections = transfer_models.predict(x, settings)
+    if not radial_only:
+        return corrections
+    return {m: corrections[m] * [1.0, 0.0, 0.0] for m in ("physics", "ridge", "gru")}
+
+
 def _score_block(job):
-    key, fixture, features, settings = job
+    key, fixture, features, settings, radial_only = job
     sat, block = key.split("/")
     arc = Archive(fixture)
     d = _read(features)
     if d["fixture_sha256"].item() != arc.digest or _utc(0, arc.start_mjd)[:10] != block:
         raise ValueError(f"features do not match the dated arc {key}")
-    corrections = transfer_models.predict(d["x"], settings)
+    corrections = corrections_for(d["x"], settings, radial_only=radial_only)
     origins, laser = [], []
     for i, t in enumerate(d["origin_s"]):
         values = {m: a[i] for m, a in corrections.items()}
@@ -181,21 +188,28 @@ def _score_block(job):
     return origins, laser, support
 
 
-def summarize(origins, laser, radius):
+def _paired_gains(loss, dates, methods, seed):
+    unique = np.unique(dates)
+    daily = np.stack([loss[dates == d].sum(0) for d in unique])
+    draws = np.random.default_rng(seed).integers(len(unique), size=(4000, len(unique)))
+    resampled = daily[draws].sum(1)
+    rms = np.sqrt(loss.mean(0))
+    gains = 100 * (1 - rms / rms[0])
+    ci = np.percentile(100 * (1 - np.sqrt(resampled / resampled[:, :1])), [2.5, 97.5], axis=0)
+    return dict(zip(methods, gains.tolist(), strict=True)), dict(zip(methods, ci.T.tolist(), strict=True))
+
+
+def summarize(origins, laser, radius, radial_radius=None):
     if not origins:
         raise ValueError("no supported position labels")
-    e = np.asarray([[r["errors_rtn_m"][m] for m in MODELS] for r in origins])
+    methods = [m for m in MODELS if m in radius]
+    e = np.asarray([[r["errors_rtn_m"][m] for m in methods] for r in origins])
     loss = np.sum(e * e, axis=2)
     rms = np.sqrt(loss.mean(0))
     dates = np.array([r["target_utc"][:10] for r in origins])
-    unique = np.unique(dates)
-    daily = np.stack([loss[dates == d].sum(0) for d in unique])
-    draws = np.random.default_rng(190911).integers(len(unique), size=(4000, len(unique)))
-    resampled = daily[draws].sum(1)
-    gains = 100 * (1 - rms / rms[0])
-    ci = np.percentile(100 * (1 - np.sqrt(resampled / resampled[:, :1])), [2.5, 97.5], axis=0)
+    gains, ci = _paired_gains(loss, dates, methods, 202002 if radial_radius is not None else 190911)
     models = {}
-    for j, m in enumerate(MODELS):
+    for j, m in enumerate(methods):
         ranges = np.asarray([r["errors_m"][m] for r in laser])
         models[m] = {
             "n": len(origins),
@@ -208,12 +222,22 @@ def summarize(origins, laser, radius):
             "laser_rmse_m": float(np.sqrt(np.mean(ranges**2))) if len(laser) else None,
             "laser_bias_m": float(ranges.mean()) if len(laser) else None,
         }
-    return {
+        if radial_radius is not None:
+            models[m].update(
+                radial_radius_m=radial_radius[m],
+                radial_hits=int((np.abs(e[:, j, 0]) <= radial_radius[m]).sum()),
+            )
+    result = {
         "models": models,
-        "date_clusters": unique.tolist(),
-        "gain_pct": dict(zip(MODELS, gains.tolist(), strict=True)),
-        "paired95_pct": dict(zip(MODELS, ci.T.tolist(), strict=True)),
+        "date_clusters": np.unique(dates).tolist(),
+        "gain_pct": gains,
+        "paired95_pct": ci,
     }
+    if radial_radius is not None:
+        result["radial_gain_pct"], result["radial_paired95_pct"] = _paired_gains(
+            e[:, :, 0] ** 2, dates, methods, 202002
+        )
+    return result
 
 
 def decision(selected, ships, blocks):
@@ -244,19 +268,20 @@ def decision(selected, ships, blocks):
     }
 
 
-def score_locked(output, data, settings, *, workers=1):
-    output, data, settings = map(Path, (output, data, settings))
+def read_lock(settings):
     lock = json.loads((settings / "lock.json").read_text())
     if lock["features"] != list(FEATURES) or any(
         _digest(settings / f) != h for f, h in lock["file_sha256"].items()
     ):
         raise ValueError("feature definition or learned artifact differs from the lock")
-    if any(_digest(data / (k + ".npz")) != lock["fixture_sha256"][k] for k in TEST):
-        raise ValueError("test fixture differs from the locked source")
+    return lock
+
+
+def evaluate_arcs(output, data, settings, keys, radius, workers, *, radial_radius=None):
     output.mkdir(parents=True, exist_ok=True)
     cache = output / "prefixes"
-    extract(data, cache, TEST, workers)
-    jobs = [(k, data / (k + ".npz"), cache / (k + ".npz"), settings) for k in TEST]
+    extract(data, cache, keys, workers)
+    jobs = [(k, data / (k + ".npz"), cache / (k + ".npz"), settings, radial_radius is not None) for k in keys]
     if workers == 1:
         rows = list(map(_score_block, jobs))
     else:
@@ -264,15 +289,30 @@ def score_locked(output, data, settings, *, workers=1):
             rows = list(pool.map(_score_block, jobs))
     origins = [item for oo, _, _ in rows for item in oo]
     laser = [item for _, ll, _ in rows for item in ll]
-    radius = lock["radius_m"]
     blocks = {
-        key: {**summarize(positions, ranges, radius), **support}
-        for key, (positions, ranges, support) in zip(TEST, rows, strict=True)
+        key: {**summarize(positions, ranges, radius, radial_radius), **support}
+        for key, (positions, ranges, support) in zip(keys, rows, strict=True)
     }
     ships = {
-        sat: summarize([r for r in origins if r["sat"] == sat], [r for r in laser if r["sat"] == sat], radius)
+        sat: summarize(
+            [r for r in origins if r["sat"] == sat],
+            [r for r in laser if r["sat"] == sat],
+            radius,
+            radial_radius,
+        )
         for sat in ("s3a", "s3b")
     }
+    write_json(output / "records.json", {"origins": origins, "laser": laser})
+    return ships, blocks
+
+
+def score_locked(output, data, settings, *, workers=1):
+    output, data, settings = map(Path, (output, data, settings))
+    lock = read_lock(settings)
+    if any(_digest(data / (k + ".npz")) != lock["fixture_sha256"][k] for k in TEST):
+        raise ValueError("test fixture differs from the locked source")
+    radius = lock["radius_m"]
+    ships, blocks = evaluate_arcs(output, data, settings, TEST, radius, workers)
     selected = lock["selected"]
     result = {
         "version": 1,
@@ -284,7 +324,6 @@ def score_locked(output, data, settings, *, workers=1):
         "blocks": blocks,
         "gate": decision(selected, ships, blocks),
     }
-    write_json(output / "records.json", {"origins": origins, "laser": laser})
     write_json(output / "results.json", result)
     print("Historical transfer decision:", result["gate"], flush=True)
     return result
