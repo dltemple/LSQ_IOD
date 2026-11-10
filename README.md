@@ -2,6 +2,8 @@
 
 Estimate a satellite's position and velocity from one ground station's observations. Three sightings give a starting orbit. A weighted least-squares fit then uses every azimuth and elevation, plus slant range when the station measures it.
 
+**Orbit tracking experiment:** [Try the one-look demo](docs/tracking/demo.html) or [read the benchmark](docs/tracking/README.md). A Bayesian filter, GRU and Transformer use the same observations to distinguish a sensor fault from a maneuver and decide which station should look next.
+
 ## Run a pass
 
 From the repository root, with Python 3.10 or later:

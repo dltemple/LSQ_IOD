@@ -1,0 +1,165 @@
+"""Train and replay the synthetic one-look tracking benchmark on CPU."""
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from .benchmark import best_fixed, calibrate, evaluate, report, training_arrays
+from .sim import simulate
+
+
+def _positive(value):
+    n = int(value)
+    if n < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return n
+
+
+def _new_output(path):
+    path.mkdir(parents=True, exist_ok=True)
+    if any(path.iterdir()):
+        raise ValueError(f"select an empty output directory: {path}")
+
+
+def _write(path, data):
+    path.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+
+
+def _read(path):
+    return json.loads(path.read_text())
+
+
+def _torch():
+    try:
+        import torch
+    except ModuleNotFoundError as err:
+        raise ValueError(
+            "install lsq-iod[tracking] for the GRU and Transformer, or use --classical-only"
+        ) from err
+    torch.set_num_threads(1)
+    return torch
+
+
+def _score(output, run, gates, n_orbits, seed):
+    episodes = simulate("test", n_orbits, seed)
+    rows = evaluate(episodes, gates)
+    summary = report(rows, run["fixed"], run["radius_scale"], run.get("worst_mode_scale"))
+    summary.update(test_seed=seed, setup=run)
+    _write(output / "metrics.json", summary)
+    with (output / "episodes.jsonl").open("w") as stream:
+        for row in rows:
+            stream.write(json.dumps(row, allow_nan=False) + "\n")
+    from .demo import write_demo
+
+    write_demo(output / "demo.html", rows, summary)
+    print(f"{n_orbits} held-out orbits × 3 causes, one paid observation per policy")
+    print("Method         Fixed baseline        Fixed RMSE     Adaptive RMSE   Coverage of 90% region")
+    for name, result in summary["methods"].items():
+        fixed = result["validation_fixed"]
+        adaptive = result["policies"]["adaptive"]
+        print(
+            f"{name:14s} {fixed:20s} {result['policies'][fixed]['position_rmse_m'] / 1000:8.2f} km"
+            f" {adaptive['position_rmse_m'] / 1000:13.2f} km {adaptive['coverage90']:13.1%}"
+        )
+    print(f"Interactive demo: {(output / 'demo.html').resolve()}")
+
+
+def _run(args):
+    import scipy
+
+    _new_output(args.output)
+    run = {
+        "seed": args.seed,
+        "val_orbits": args.val_orbits,
+        "train_orbits": 0,
+        "validation_criterion": "minimum one-revolution position RMSE for fixed offers",
+        "gates": {},
+        "numpy": np.__version__,
+        "scipy": scipy.__version__,
+    }
+    gates = {}
+    val = simulate("val", args.val_orbits, args.seed)
+    if not args.classical_only:
+        run["torch"] = str(_torch().__version__)
+        from .learned import save_gate, train_gate
+
+        train = simulate("train", args.train_orbits, args.seed)
+        x, y = training_arrays(train)
+        vx, vy = training_arrays(val)
+        run.update(train_orbits=args.train_orbits, epochs=args.epochs)
+        for name in ("gru", "transformer"):
+            print(f"Training {name}: {len(train)} scenarios, {args.epochs} epochs max", flush=True)
+            model = train_gate(name, x, y, vx, vy, seed=args.seed, epochs=args.epochs)
+            gates[name] = model
+            save_gate(model, args.output / f"{name}.npz")
+            run["gates"][name] = {
+                "best_epoch": model.best_epoch,
+                "validation_nll": model.val_nll,
+                "parameters": sum(p.numel() for p in model.parameters()),
+            }
+    vr = evaluate(val, gates)
+    run["fixed"] = best_fixed(vr, ("robust", "bank", *gates))
+    run["calibration_seed"] = args.seed + 1
+    run["calibration_orbits"] = args.val_orbits
+    cr = evaluate(simulate("val", args.val_orbits, args.seed + 1), gates)
+    run["radius_scale"] = calibrate(cr, run["fixed"])
+    run["worst_mode_scale"] = calibrate(cr, run["fixed"], worst_mode=True)
+    _write(args.output / "run.json", run)
+    _score(args.output, run, gates, args.test_orbits, args.seed)
+
+
+def _replay(args):
+    from .replay import replay_published
+
+    data = replay_published()
+    print(json.dumps(data, indent=2, allow_nan=False))
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    run = commands.add_parser("run", help="train gates, choose fixed baselines on validation, then test once")
+    run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--seed", type=int, default=71)
+    run.add_argument("--train-orbits", type=_positive, default=512)
+    run.add_argument("--val-orbits", type=_positive, default=128)
+    run.add_argument("--test-orbits", type=_positive, default=256)
+    run.add_argument("--epochs", type=_positive, default=24)
+    run.add_argument(
+        "--classical-only", action="store_true", help="skip both learned gates; no PyTorch required"
+    )
+    score = commands.add_parser(
+        "score", help="score saved models and frozen comparator choices without retraining"
+    )
+    score.add_argument("--models", type=Path, required=True)
+    score.add_argument("--output", type=Path, required=True)
+    score.add_argument("--test-orbits", type=_positive, default=256)
+    score.add_argument("--seed", type=int, default=None, help="defaults to the run seed")
+    commands.add_parser("replay", help="check prefix-only predictions on the two published passes")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "run":
+            _run(args)
+        elif args.command == "score":
+            saved = _read(args.models / "run.json")
+            gates = {}
+            if saved["gates"]:
+                _torch()
+                from .learned import load_gate
+
+                gates = {name: load_gate(args.models / f"{name}.npz") for name in saved["gates"]}
+            _new_output(args.output)
+            _score(
+                args.output, saved, gates, args.test_orbits, saved["seed"] if args.seed is None else args.seed
+            )
+        else:
+            _replay(args)
+    except (ValueError, FileNotFoundError) as exc:
+        parser.exit(2, f"{parser.prog}: {exc}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

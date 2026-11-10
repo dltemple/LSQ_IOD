@@ -14,8 +14,8 @@ def _read_table(filename: str, **options):
         return np.loadtxt(stream, **options)
 
 
-def run_example(case: str) -> FitResult:
-    """Estimate the inertial state at the middle sighting of a published pass."""
+def load_example(case: str):
+    """Return UTC MJDs, az/el(/range), WGS84 site, channel sigmas and the reference model."""
     if case == "radar":
         data = _read_table("geo.csv", delimiter=",", skiprows=1)
         times, observed = data[:, 0], data[:, 1:]
@@ -39,4 +39,10 @@ def run_example(case: str) -> FitResult:
 
     epoch = times[(len(times) - 1) // 2]
     params = AuxParam(Mjd_UTC=epoch, eopdata=eop, Cnm=cnm, Snm=snm, n_a=10, m_a=10)
+    return times, observed, site, np.asarray(sigma), params
+
+
+def run_example(case: str) -> FitResult:
+    """Estimate the inertial state at the middle sighting of a published pass."""
+    times, observed, site, sigma, params = load_example(case)
     return fit_orbit(times, observed, site=site, sigma=sigma, params=params)

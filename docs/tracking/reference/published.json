@@ -1,0 +1,28 @@
+{
+  "protocol": "Fit the first 85% of each pass (rounded down). Predict the tail from that fit alone, or update only after scoring each successive sighting. The latter sees more data.",
+  "prior": "Sequential Cartesian corrections use the synthetic 150 m, 0.75 m/s per-axis prior at the cutoff, not a calibrated pass covariance. Neither pass labels causes or provides orbital truth. No event is assumed.",
+  "cases": {
+    "radar": {
+      "fit_rows": 15,
+      "held_out_rows": 3,
+      "frozen_prefix": {
+        "sight_line_rms_arcsec": 143.6395244723201,
+        "range_rms_m": 18.80184818054105
+      },
+      "updated_after_each_score": {
+        "sight_line_rms_arcsec": 141.031192271358,
+        "range_rms_m": 15.487338512072311
+      }
+    },
+    "optical": {
+      "fit_rows": 34,
+      "held_out_rows": 7,
+      "frozen_prefix": {
+        "sight_line_rms_arcsec": 1758.529790648857
+      },
+      "updated_after_each_score": {
+        "sight_line_rms_arcsec": 1473.962006382168
+      }
+    }
+  }
+}

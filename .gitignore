@@ -9,3 +9,5 @@ build/
 dist/
 /src/SOFA_cy.c
 *.so
+
+/tracking-runs/

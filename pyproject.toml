@@ -12,13 +12,15 @@ dependencies = ["numpy>=1.24", "scipy>=1.15", "pyerfa>=2.0"]
 
 [project.optional-dependencies]
 dev = ["build", "mypy", "pytest>=7", "ruff"]
+tracking = ["torch>=2.4"]
 
 [project.scripts]
 lsq-iod = "lsq_iod.__main__:main"
+orbit-tracker = "lsq_iod.tracking.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-packages = ["lsq_iod"]
+packages = ["lsq_iod", "lsq_iod.tracking"]
 py-modules = ["Accelerations", "Constants", "CoordinateChanges", "DEInteg", "IERS", "SOFA", "Utilities", "anglesdr", "aux_params"]
 
 [tool.setuptools.package-data]
