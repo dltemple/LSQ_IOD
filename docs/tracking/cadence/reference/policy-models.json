@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "actions": [
+    "wait",
+    "early-repeat",
+    "early-other",
+    "early-range"
+  ],
+  "seeds": [
+    173,
+    317,
+    563
+  ],
+  "architectures": [
+    "gru",
+    "transformer"
+  ],
+  "epochs": 24,
+  "batch_size": 64,
+  "scale_seconds": 120.0,
+  "features": 31,
+  "training_passes": 2048,
+  "parameters": {
+    "gru": 6403,
+    "transformer": 5719
+  }
+}
