@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "training_lock_sha256": "d21cd9e38a6c5e00b39f574c8277205543650fbbfdf6a0fba8a3d8fc11df4bbc",
+  "calibration": "s3a/2019-08-01",
+  "calibration_sha256": "8f37509a21a11e0153ba69568f076a485865f81bb096f352a0613e4d4fff58d3",
+  "origins": 70,
+  "quantile_rank": 64,
+  "test": [
+    "s3a/2020-02-01",
+    "s3a/2020-06-01",
+    "s3a/2020-10-01",
+    "s3b/2020-02-01",
+    "s3b/2020-06-01",
+    "s3b/2020-10-01"
+  ],
+  "radius_m": {
+    "physics": 1.994382795092519,
+    "ridge": 1.9137967941325809,
+    "gru": 1.9075460549490448
+  },
+  "radial_radius_m": {
+    "physics": 0.44370073346809513,
+    "ridge": 0.2516417730862179,
+    "gru": 0.23759415703420012
+  },
+  "fixture_sha256": {
+    "s3a/2020-02-01": "0e9852fe4bab4f872aded200b8b3dcf8ec9ba1296b7810481a4a500a90e6fb52",
+    "s3a/2020-06-01": "8c53c422a04c91206525f1e3a67c541c97040a19fd7932a675703f3dba0d55e3",
+    "s3a/2020-10-01": "583efb649d374408d0e320430e9d39b20e6d0a06dc28473b6cfe97da84d110c2",
+    "s3b/2020-02-01": "290c3a7ca0c476ae7737d6e35e8a5fa6e9811ade1b57d84aad83cffa059ac388",
+    "s3b/2020-06-01": "99ba9158a6b336e89ec199fa4891684bc08223e53c2cb854cf02d0137e464bae",
+    "s3b/2020-10-01": "14c6974dca9517afe0a74af90a644bf24ae46b203019e2fcd640ca1d8d219f42"
+  }
+}

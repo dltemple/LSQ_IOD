@@ -1,0 +1,90 @@
+{
+  "seed": 71,
+  "val_orbits": 128,
+  "train_orbits": 512,
+  "validation_criterion": "minimum one-revolution position RMSE for fixed offers",
+  "gates": {
+    "gru": {
+      "best_epoch": 9,
+      "validation_nll": 1.027767539024353,
+      "parameters": 6787
+    },
+    "transformer": {
+      "best_epoch": 7,
+      "validation_nll": 1.014913558959961,
+      "parameters": 5815
+    }
+  },
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "torch": "2.15.0",
+  "epochs": 24,
+  "fixed": {
+    "robust": "immediate-optical",
+    "bank": "second-optical",
+    "gru": "second-optical",
+    "transformer": "second-optical"
+  },
+  "calibration_seed": 72,
+  "calibration_orbits": 128,
+  "radius_scale": {
+    "robust": {
+      "no-look": 5.411459896684144,
+      "immediate-optical": 5.694571107800404,
+      "second-optical": 5.56513707653302,
+      "range": 5.555119684617051,
+      "adaptive": 5.709894174387517
+    },
+    "bank": {
+      "no-look": 5.174226203228813,
+      "immediate-optical": 5.605613636619099,
+      "second-optical": 5.376050538937202,
+      "range": 5.817121695381915,
+      "adaptive": 5.605676403217909
+    },
+    "gru": {
+      "no-look": 5.1864110623577595,
+      "immediate-optical": 5.334590758306472,
+      "second-optical": 4.384009567419148,
+      "range": 4.16671470548712,
+      "adaptive": 4.192652458908248
+    },
+    "transformer": {
+      "no-look": 5.172769822653018,
+      "immediate-optical": 5.3100810521399096,
+      "second-optical": 4.717853353257419,
+      "range": 4.059566521717459,
+      "adaptive": 4.340265401625906
+    }
+  },
+  "worst_mode_scale": {
+    "robust": {
+      "no-look": 11.36371361336592,
+      "immediate-optical": 11.831170551779953,
+      "second-optical": 11.682356533626312,
+      "range": 11.641922615874519,
+      "adaptive": 11.878804433855592
+    },
+    "bank": {
+      "no-look": 10.725997882348913,
+      "immediate-optical": 11.484778644712076,
+      "second-optical": 11.583407081571082,
+      "range": 11.473216257734546,
+      "adaptive": 11.337830827990318
+    },
+    "gru": {
+      "no-look": 10.78938012805988,
+      "immediate-optical": 11.389610482854446,
+      "second-optical": 11.065922598814772,
+      "range": 10.009531189638826,
+      "adaptive": 10.728044959279964
+    },
+    "transformer": {
+      "no-look": 10.738038764243802,
+      "immediate-optical": 11.365063343769874,
+      "second-optical": 11.007153125603608,
+      "range": 10.361527937543306,
+      "adaptive": 10.780983994480819
+    }
+  }
+}

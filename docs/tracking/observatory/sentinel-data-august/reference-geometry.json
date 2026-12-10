@@ -1,0 +1,46 @@
+{
+  "method": "Two-sided quintic interpolation of all native UTC 30s-grid GNSS positions in GCRS, no fitted laser parameter. Each actual ILRS point counted once. Geometry diagnostic, not a temporal forecast.",
+  "residual": "observed minus predicted one-way-equivalent metres",
+  "all": {
+    "points": 659,
+    "mean_m": -0.060791768616437064,
+    "median_m": -0.055779169080778956,
+    "rms_m": 0.10219601000692141,
+    "p95_abs_m": 0.1919027140131222,
+    "max_abs_m": 0.42715955642051995
+  },
+  "by_utc_date": {
+    "2017-08-01": {
+      "points": 316,
+      "mean_m": -0.04488284299864811,
+      "median_m": -0.035863172612152994,
+      "rms_m": 0.06520871397287999,
+      "p95_abs_m": 0.11659609866910614,
+      "max_abs_m": 0.13405063818208873
+    },
+    "2017-08-02": {
+      "points": 209,
+      "mean_m": -0.058713325983332246,
+      "median_m": -0.06838606647215784,
+      "rms_m": 0.10170046719819048,
+      "p95_abs_m": 0.14712903194595126,
+      "max_abs_m": 0.3283528108149767
+    },
+    "2017-08-03": {
+      "points": 134,
+      "mean_m": -0.10155008955330436,
+      "median_m": -0.06476656801532954,
+      "rms_m": 0.15875543271116865,
+      "p95_abs_m": 0.39084976176964115,
+      "max_abs_m": 0.42715955642051995
+    }
+  },
+  "elevation_degrees": [
+    11.026014739400727,
+    77.83173767015757
+  ],
+  "tropo_metres": [
+    2.24921763272687,
+    12.374074892297696
+  ]
+}

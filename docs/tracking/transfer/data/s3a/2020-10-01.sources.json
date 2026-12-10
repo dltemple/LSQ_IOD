@@ -1,0 +1,42 @@
+{
+  "finals2000A.all": {
+    "url": "https://datacenter.iers.org/data/9/finals2000A.all",
+    "bytes": 3776544,
+    "sha256": "4c2308a3a782f561a84f549ab0e074e745aa950facd9dff56e2e60a7eac8f042"
+  },
+  "slrf2014b.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2020/SLRF2014_POS+VEL_2030.0_200428.snx",
+    "bytes": 169728,
+    "sha256": "ed4c0826e247c0430689c2bc5f521128ac38e60276d1d90730f5daaeffb9a599"
+  },
+  "ecc_xyz.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2026/slrecc.260527.ILRS.xyz.snx",
+    "bytes": 113240,
+    "sha256": "b51b9496d4cc23129450b9e2593854fb8b7c2f56d59980b6cf144415f98686a7"
+  },
+  "s3a.mhf": {
+    "url": "https://sentiwiki.copernicus.eu/__attachments/a_c7934b7e6f24052c2be7c6ff81e992c8750d1ba9f46b22595331c8d5259be7a0/s3a.mhf?cb=6acbe7e1b5d9e6e1308663c1be145e2a",
+    "bytes": 9150,
+    "sha256": "39a7d4b283469c979581c341fc853890aceaf32da1b7962e84f2b33bb85ffa07"
+  },
+  "kin-2020-10-01.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3A/kinematicOrbit/2020/Sentinel-3A_kinematicOrbit_2020-10-01.txt.gz",
+    "bytes": 3667128,
+    "sha256": "44a2f1d3b3ac5796a1b150c74ac257d298729e412343827d4260eb0e830f6705"
+  },
+  "kin-2020-10-02.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3A/kinematicOrbit/2020/Sentinel-3A_kinematicOrbit_2020-10-02.txt.gz",
+    "bytes": 3657829,
+    "sha256": "cc008ce2b12c3869ea05fa6209f55ffb754e3e79eb07a982869cbffafb657df4"
+  },
+  "kin-2020-10-03.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3A/kinematicOrbit/2020/Sentinel-3A_kinematicOrbit_2020-10-03.txt.gz",
+    "bytes": 3656752,
+    "sha256": "7e86287ee978d1cf9d4964c412e88b27a5b3be817e6cc1be3b27fa3690c42fbf"
+  },
+  "sentinel3a_202010.npt": {
+    "url": "https://edc.dgfi.tum.de/pub/slr/data/npt_crd/sentinel3a/2020/sentinel3a_202010.npt",
+    "bytes": 1076882,
+    "sha256": "b84d1d947eb0f344067d2d96c223af7fea138a8530bd9cdd1f5fdf7199c7c626"
+  }
+}

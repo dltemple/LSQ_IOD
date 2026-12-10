@@ -1,0 +1,4615 @@
+[
+  {
+    "index": 0,
+    "station": "7105",
+    "reference_minus_observed_m": 0.029982984997332096,
+    "tropo_m": 9.847859484130144,
+    "elevation_deg": 14.137597286170134
+  },
+  {
+    "index": 1,
+    "station": "7105",
+    "reference_minus_observed_m": 0.03261606930755079,
+    "tropo_m": 9.702889243523085,
+    "elevation_deg": 14.361965682050519
+  },
+  {
+    "index": 2,
+    "station": "7105",
+    "reference_minus_observed_m": 0.030433874111622572,
+    "tropo_m": 9.492317881924182,
+    "elevation_deg": 14.700259738690939
+  },
+  {
+    "index": 3,
+    "station": "7105",
+    "reference_minus_observed_m": 0.026826645247638226,
+    "tropo_m": 9.322166359522493,
+    "elevation_deg": 14.984977705742203
+  },
+  {
+    "index": 4,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02285622712224722,
+    "tropo_m": 9.19679350544234,
+    "elevation_deg": 15.201640019465838
+  },
+  {
+    "index": 5,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02348668104968965,
+    "tropo_m": 9.139789384279108,
+    "elevation_deg": 15.302158248370132
+  },
+  {
+    "index": 6,
+    "station": "7105",
+    "reference_minus_observed_m": 0.025697986828163266,
+    "tropo_m": 9.136851249869867,
+    "elevation_deg": 15.307373932542205
+  },
+  {
+    "index": 7,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02540215919725597,
+    "tropo_m": 9.206155294863741,
+    "elevation_deg": 15.185253434377383
+  },
+  {
+    "index": 8,
+    "station": "7105",
+    "reference_minus_observed_m": 0.024939944269135594,
+    "tropo_m": 9.268040193946192,
+    "elevation_deg": 15.077781904605356
+  },
+  {
+    "index": 9,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02509606652893126,
+    "tropo_m": 9.465313033859811,
+    "elevation_deg": 14.744751724510808
+  },
+  {
+    "index": 10,
+    "station": "7105",
+    "reference_minus_observed_m": 0.027350984048098326,
+    "tropo_m": 9.621552707990997,
+    "elevation_deg": 14.490853864520085
+  },
+  {
+    "index": 11,
+    "station": "7105",
+    "reference_minus_observed_m": 0.030588796827942133,
+    "tropo_m": 9.974819296536236,
+    "elevation_deg": 13.946530519512333
+  },
+  {
+    "index": 12,
+    "station": "7105",
+    "reference_minus_observed_m": 0.03243846073746681,
+    "tropo_m": 10.329334147460264,
+    "elevation_deg": 13.43814252651981
+  },
+  {
+    "index": 13,
+    "station": "7105",
+    "reference_minus_observed_m": 0.030777959153056145,
+    "tropo_m": 10.661106403250617,
+    "elevation_deg": 12.9932360673385
+  },
+  {
+    "index": 14,
+    "station": "7105",
+    "reference_minus_observed_m": 0.03018437698483467,
+    "tropo_m": 11.160767091089223,
+    "elevation_deg": 12.373302009450104
+  },
+  {
+    "index": 15,
+    "station": "7105",
+    "reference_minus_observed_m": 0.03174323122948408,
+    "tropo_m": 11.778415044497246,
+    "elevation_deg": 11.679630027998616
+  },
+  {
+    "index": 16,
+    "station": "7105",
+    "reference_minus_observed_m": 0.03280659904703498,
+    "tropo_m": 12.37407492220921,
+    "elevation_deg": 11.075872642146578
+  },
+  {
+    "index": 17,
+    "station": "7838",
+    "reference_minus_observed_m": 0.04102663695812225,
+    "tropo_m": 4.906014859012684,
+    "elevation_deg": 29.583288384592567
+  },
+  {
+    "index": 18,
+    "station": "7838",
+    "reference_minus_observed_m": 0.05554582201875746,
+    "tropo_m": 4.666618869417697,
+    "elevation_deg": 31.282926811080074
+  },
+  {
+    "index": 19,
+    "station": "7838",
+    "reference_minus_observed_m": 0.071845424012281,
+    "tropo_m": 3.163488597192105,
+    "elevation_deg": 50.164243056068784
+  },
+  {
+    "index": 20,
+    "station": "7838",
+    "reference_minus_observed_m": 0.09764641767833382,
+    "tropo_m": 3.082757516691741,
+    "elevation_deg": 52.006157514610294
+  },
+  {
+    "index": 21,
+    "station": "7838",
+    "reference_minus_observed_m": 0.07924247835762799,
+    "tropo_m": 3.033480124156519,
+    "elevation_deg": 53.21981362074828
+  },
+  {
+    "index": 22,
+    "station": "7838",
+    "reference_minus_observed_m": 0.08319696260150522,
+    "tropo_m": 2.9975643382997426,
+    "elevation_deg": 54.15185952762856
+  },
+  {
+    "index": 23,
+    "station": "7838",
+    "reference_minus_observed_m": 0.05327585351187736,
+    "tropo_m": 3.0247272568167656,
+    "elevation_deg": 53.44304534026554
+  },
+  {
+    "index": 24,
+    "station": "7838",
+    "reference_minus_observed_m": 0.08054271980654448,
+    "tropo_m": 3.0568501535448678,
+    "elevation_deg": 52.63555261582435
+  },
+  {
+    "index": 25,
+    "station": "7838",
+    "reference_minus_observed_m": 0.05538065615110099,
+    "tropo_m": 3.1764648676841523,
+    "elevation_deg": 49.88158902873945
+  },
+  {
+    "index": 26,
+    "station": "7090",
+    "reference_minus_observed_m": 0.026471718680113554,
+    "tropo_m": 11.375734907391795,
+    "elevation_deg": 11.95347211130331
+  },
+  {
+    "index": 27,
+    "station": "7090",
+    "reference_minus_observed_m": 0.019465888384729624,
+    "tropo_m": 11.073580216954845,
+    "elevation_deg": 12.302435369191548
+  },
+  {
+    "index": 28,
+    "station": "7090",
+    "reference_minus_observed_m": 0.03809762513265014,
+    "tropo_m": 9.197114808373101,
+    "elevation_deg": 14.986192188038942
+  },
+  {
+    "index": 29,
+    "station": "7090",
+    "reference_minus_observed_m": 0.03859296394512057,
+    "tropo_m": 8.604422858759497,
+    "elevation_deg": 16.08137731990777
+  },
+  {
+    "index": 30,
+    "station": "7090",
+    "reference_minus_observed_m": 0.042651692405343056,
+    "tropo_m": 8.255846468296287,
+    "elevation_deg": 16.800996679426508
+  },
+  {
+    "index": 31,
+    "station": "7090",
+    "reference_minus_observed_m": 0.008706556167453527,
+    "tropo_m": 5.775547868131333,
+    "elevation_deg": 24.590889156346137
+  },
+  {
+    "index": 32,
+    "station": "7090",
+    "reference_minus_observed_m": 0.011565834050998092,
+    "tropo_m": 6.015415217083081,
+    "elevation_deg": 23.535105330460794
+  },
+  {
+    "index": 33,
+    "station": "7090",
+    "reference_minus_observed_m": 0.012523611541837454,
+    "tropo_m": 6.705855484328234,
+    "elevation_deg": 20.94995442767645
+  },
+  {
+    "index": 34,
+    "station": "7090",
+    "reference_minus_observed_m": 0.02332836645655334,
+    "tropo_m": 8.40965055234732,
+    "elevation_deg": 16.47546141776901
+  },
+  {
+    "index": 35,
+    "station": "7403",
+    "reference_minus_observed_m": -0.00027265341486781836,
+    "tropo_m": 2.277860424473195,
+    "elevation_deg": 54.40309314103041
+  },
+  {
+    "index": 36,
+    "station": "7403",
+    "reference_minus_observed_m": -0.017887032823637128,
+    "tropo_m": 2.2924827634375964,
+    "elevation_deg": 53.893746834539904
+  },
+  {
+    "index": 37,
+    "station": "7403",
+    "reference_minus_observed_m": -0.02098087198100984,
+    "tropo_m": 2.3130445642120914,
+    "elevation_deg": 53.19868857890931
+  },
+  {
+    "index": 38,
+    "station": "7403",
+    "reference_minus_observed_m": -0.024131099577061832,
+    "tropo_m": 2.389869267685886,
+    "elevation_deg": 50.794364309856874
+  },
+  {
+    "index": 39,
+    "station": "7403",
+    "reference_minus_observed_m": -0.03131580597255379,
+    "tropo_m": 2.467769588852953,
+    "elevation_deg": 48.61851391717917
+  },
+  {
+    "index": 40,
+    "station": "7403",
+    "reference_minus_observed_m": -0.04904813528992236,
+    "tropo_m": 2.6959072378543674,
+    "elevation_deg": 43.35792572939848
+  },
+  {
+    "index": 41,
+    "station": "7403",
+    "reference_minus_observed_m": -0.0507094266358763,
+    "tropo_m": 2.8646517461839562,
+    "elevation_deg": 40.23358766020206
+  },
+  {
+    "index": 42,
+    "station": "7403",
+    "reference_minus_observed_m": -0.05859110620804131,
+    "tropo_m": 2.995788947511885,
+    "elevation_deg": 38.13161183515608
+  },
+  {
+    "index": 43,
+    "station": "7403",
+    "reference_minus_observed_m": -0.04737542918883264,
+    "tropo_m": 3.2575633094965792,
+    "elevation_deg": 34.57847012911956
+  },
+  {
+    "index": 44,
+    "station": "7403",
+    "reference_minus_observed_m": -0.055506711825728416,
+    "tropo_m": 3.4947528829543977,
+    "elevation_deg": 31.919517707097526
+  },
+  {
+    "index": 45,
+    "station": "7403",
+    "reference_minus_observed_m": -0.05885122925974429,
+    "tropo_m": 3.8071556407489306,
+    "elevation_deg": 29.01020314247654
+  },
+  {
+    "index": 46,
+    "station": "7403",
+    "reference_minus_observed_m": -0.06463148957118392,
+    "tropo_m": 4.266962769167099,
+    "elevation_deg": 25.604684161778277
+  },
+  {
+    "index": 47,
+    "station": "7403",
+    "reference_minus_observed_m": -0.0669010707642883,
+    "tropo_m": 4.411927067790039,
+    "elevation_deg": 24.6945714817725
+  },
+  {
+    "index": 48,
+    "station": "7403",
+    "reference_minus_observed_m": -0.0557362986728549,
+    "tropo_m": 4.738893798869543,
+    "elevation_deg": 22.868123032927674
+  },
+  {
+    "index": 49,
+    "station": "7105",
+    "reference_minus_observed_m": 0.05756084807217121,
+    "tropo_m": 7.801364418040101,
+    "elevation_deg": 18.10040803328739
+  },
+  {
+    "index": 50,
+    "station": "7105",
+    "reference_minus_observed_m": 0.05501313810236752,
+    "tropo_m": 7.297843145833559,
+    "elevation_deg": 19.428936054759582
+  },
+  {
+    "index": 51,
+    "station": "7105",
+    "reference_minus_observed_m": 0.05335079366341233,
+    "tropo_m": 6.698890874261184,
+    "elevation_deg": 21.2846468748316
+  },
+  {
+    "index": 52,
+    "station": "7105",
+    "reference_minus_observed_m": 0.044107761699706316,
+    "tropo_m": 6.1381934903210436,
+    "elevation_deg": 23.374783716332033
+  },
+  {
+    "index": 53,
+    "station": "7105",
+    "reference_minus_observed_m": 0.03859449736773968,
+    "tropo_m": 5.597769020208419,
+    "elevation_deg": 25.824186859180514
+  },
+  {
+    "index": 54,
+    "station": "7105",
+    "reference_minus_observed_m": 0.039379119174554944,
+    "tropo_m": 5.1521898500915295,
+    "elevation_deg": 28.277846301203418
+  },
+  {
+    "index": 55,
+    "station": "7105",
+    "reference_minus_observed_m": 0.036030354676768184,
+    "tropo_m": 4.732781834489935,
+    "elevation_deg": 31.07550307924923
+  },
+  {
+    "index": 56,
+    "station": "7105",
+    "reference_minus_observed_m": 0.0334108651150018,
+    "tropo_m": 4.347601147106577,
+    "elevation_deg": 34.21496139387147
+  },
+  {
+    "index": 57,
+    "station": "7105",
+    "reference_minus_observed_m": 0.031147358939051628,
+    "tropo_m": 4.008666035467597,
+    "elevation_deg": 37.60328389246658
+  },
+  {
+    "index": 58,
+    "station": "7105",
+    "reference_minus_observed_m": 0.025211078580468893,
+    "tropo_m": 3.7156928193030696,
+    "elevation_deg": 41.19373782041646
+  },
+  {
+    "index": 59,
+    "station": "7105",
+    "reference_minus_observed_m": 0.015973552130162716,
+    "tropo_m": 3.4374244420244744,
+    "elevation_deg": 45.415262011887904
+  },
+  {
+    "index": 60,
+    "station": "7105",
+    "reference_minus_observed_m": 0.010148635134100914,
+    "tropo_m": 3.2120787696669697,
+    "elevation_deg": 49.67735077854196
+  },
+  {
+    "index": 61,
+    "station": "7105",
+    "reference_minus_observed_m": 0.004911698750220239,
+    "tropo_m": 3.035943580007518,
+    "elevation_deg": 53.78706255129188
+  },
+  {
+    "index": 62,
+    "station": "7105",
+    "reference_minus_observed_m": -0.0005264331120997667,
+    "tropo_m": 2.8428874289623827,
+    "elevation_deg": 59.5212802321307
+  },
+  {
+    "index": 63,
+    "station": "7105",
+    "reference_minus_observed_m": -0.0020679496228694916,
+    "tropo_m": 2.7445526943486986,
+    "elevation_deg": 63.22674782989334
+  },
+  {
+    "index": 64,
+    "station": "7105",
+    "reference_minus_observed_m": 0.00016757845878601074,
+    "tropo_m": 2.6709961133720714,
+    "elevation_deg": 66.5561781546088
+  },
+  {
+    "index": 65,
+    "station": "7105",
+    "reference_minus_observed_m": -0.0029275057604536414,
+    "tropo_m": 2.641881630091823,
+    "elevation_deg": 68.0623012644999
+  },
+  {
+    "index": 66,
+    "station": "7105",
+    "reference_minus_observed_m": -0.009185099159367383,
+    "tropo_m": 2.657993599080183,
+    "elevation_deg": 67.2130998953987
+  },
+  {
+    "index": 67,
+    "station": "7105",
+    "reference_minus_observed_m": -0.013129165978170931,
+    "tropo_m": 2.705980550674668,
+    "elevation_deg": 64.89805310702232
+  },
+  {
+    "index": 68,
+    "station": "7105",
+    "reference_minus_observed_m": -0.011975477798841894,
+    "tropo_m": 2.78381940077203,
+    "elevation_deg": 61.661304441762
+  },
+  {
+    "index": 69,
+    "station": "7105",
+    "reference_minus_observed_m": -0.004163040779531002,
+    "tropo_m": 3.026131140346907,
+    "elevation_deg": 54.04190534663631
+  },
+  {
+    "index": 70,
+    "station": "7105",
+    "reference_minus_observed_m": -0.0007188944146037102,
+    "tropo_m": 3.1593190029775484,
+    "elevation_deg": 50.8224423076837
+  },
+  {
+    "index": 71,
+    "station": "7105",
+    "reference_minus_observed_m": -0.0005456870421767235,
+    "tropo_m": 3.3859288078569536,
+    "elevation_deg": 46.310297469149944
+  },
+  {
+    "index": 72,
+    "station": "7105",
+    "reference_minus_observed_m": 0.000931004760786891,
+    "tropo_m": 3.656711671756842,
+    "elevation_deg": 42.01187814191263
+  },
+  {
+    "index": 73,
+    "station": "7105",
+    "reference_minus_observed_m": 0.0011265701614320278,
+    "tropo_m": 3.961520550873677,
+    "elevation_deg": 38.13344439127873
+  },
+  {
+    "index": 74,
+    "station": "7105",
+    "reference_minus_observed_m": 0.002684834646061063,
+    "tropo_m": 4.2784658192890355,
+    "elevation_deg": 34.85115957498382
+  },
+  {
+    "index": 75,
+    "station": "7105",
+    "reference_minus_observed_m": 0.006472322158515453,
+    "tropo_m": 4.578296405321188,
+    "elevation_deg": 32.258037557529846
+  },
+  {
+    "index": 76,
+    "station": "7105",
+    "reference_minus_observed_m": 0.010691975010558963,
+    "tropo_m": 5.060000690797376,
+    "elevation_deg": 28.846508787650258
+  },
+  {
+    "index": 77,
+    "station": "7105",
+    "reference_minus_observed_m": 0.012862527277320623,
+    "tropo_m": 5.530189188733286,
+    "elevation_deg": 26.167440191762786
+  },
+  {
+    "index": 78,
+    "station": "7105",
+    "reference_minus_observed_m": 0.015184180811047554,
+    "tropo_m": 6.046830803663646,
+    "elevation_deg": 23.75487525841121
+  },
+  {
+    "index": 79,
+    "station": "7105",
+    "reference_minus_observed_m": 0.017635498428717256,
+    "tropo_m": 6.548260769571412,
+    "elevation_deg": 21.808060177461623
+  },
+  {
+    "index": 80,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02278995420783758,
+    "tropo_m": 7.1988374596935225,
+    "elevation_deg": 19.71289564436214
+  },
+  {
+    "index": 81,
+    "station": "7105",
+    "reference_minus_observed_m": 0.023430780041962862,
+    "tropo_m": 7.9141121655909,
+    "elevation_deg": 17.82688412569959
+  },
+  {
+    "index": 82,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02546820417046547,
+    "tropo_m": 8.754396261417988,
+    "elevation_deg": 16.01930240282687
+  },
+  {
+    "index": 83,
+    "station": "7105",
+    "reference_minus_observed_m": 0.02824983955360949,
+    "tropo_m": 9.654790993543273,
+    "elevation_deg": 14.440258949031758
+  },
+  {
+    "index": 84,
+    "station": "7105",
+    "reference_minus_observed_m": 0.030291346833109856,
+    "tropo_m": 10.607463820845108,
+    "elevation_deg": 13.065591683334656
+  },
+  {
+    "index": 85,
+    "station": "7105",
+    "reference_minus_observed_m": 0.036791203543543816,
+    "tropo_m": 11.893455622868379,
+    "elevation_deg": 11.560676943499672
+  },
+  {
+    "index": 86,
+    "station": "7110",
+    "reference_minus_observed_m": -0.005008336156606674,
+    "tropo_m": 4.751674770357847,
+    "elevation_deg": 24.505405414475
+  },
+  {
+    "index": 87,
+    "station": "7110",
+    "reference_minus_observed_m": -0.007318784249946475,
+    "tropo_m": 4.6244219576719985,
+    "elevation_deg": 25.236148466451837
+  },
+  {
+    "index": 88,
+    "station": "7110",
+    "reference_minus_observed_m": -0.0016300417482852936,
+    "tropo_m": 4.458568004489424,
+    "elevation_deg": 26.258123944212052
+  },
+  {
+    "index": 89,
+    "station": "7110",
+    "reference_minus_observed_m": 0.006328549003228545,
+    "tropo_m": 4.338795736877765,
+    "elevation_deg": 27.05057671816675
+  },
+  {
+    "index": 90,
+    "station": "7110",
+    "reference_minus_observed_m": 0.007980014896020293,
+    "tropo_m": 4.252633051172923,
+    "elevation_deg": 27.651814942758122
+  },
+  {
+    "index": 91,
+    "station": "7110",
+    "reference_minus_observed_m": 0.00598412100225687,
+    "tropo_m": 4.208441081621963,
+    "elevation_deg": 27.971017686061522
+  },
+  {
+    "index": 92,
+    "station": "7839",
+    "reference_minus_observed_m": 0.038145094178617,
+    "tropo_m": 6.503432221459098,
+    "elevation_deg": 20.851934638547426
+  },
+  {
+    "index": 93,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0498291605617851,
+    "tropo_m": 6.036817362833013,
+    "elevation_deg": 22.58035980712524
+  },
+  {
+    "index": 94,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05245025688782334,
+    "tropo_m": 6.025754066059329,
+    "elevation_deg": 22.62483519528199
+  },
+  {
+    "index": 95,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05514849070459604,
+    "tropo_m": 6.047018378843458,
+    "elevation_deg": 22.53949708073778
+  },
+  {
+    "index": 96,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05826105084270239,
+    "tropo_m": 6.103712976951991,
+    "elevation_deg": 22.315108245163593
+  },
+  {
+    "index": 97,
+    "station": "7810",
+    "reference_minus_observed_m": 0.010581789305433631,
+    "tropo_m": 7.262551836584042,
+    "elevation_deg": 17.552170005953638
+  },
+  {
+    "index": 98,
+    "station": "7810",
+    "reference_minus_observed_m": 0.014801157172769308,
+    "tropo_m": 5.882474269780719,
+    "elevation_deg": 21.963612690555536
+  },
+  {
+    "index": 99,
+    "station": "7810",
+    "reference_minus_observed_m": 0.020916440058499575,
+    "tropo_m": 5.411643052253245,
+    "elevation_deg": 24.022656734671642
+  },
+  {
+    "index": 100,
+    "station": "7810",
+    "reference_minus_observed_m": 0.01893734559416771,
+    "tropo_m": 4.957686149449977,
+    "elevation_deg": 26.416672765332407
+  },
+  {
+    "index": 101,
+    "station": "7810",
+    "reference_minus_observed_m": 0.021489357808604836,
+    "tropo_m": 4.624999941745521,
+    "elevation_deg": 28.50770862265567
+  },
+  {
+    "index": 102,
+    "station": "7839",
+    "reference_minus_observed_m": 0.06958287907764316,
+    "tropo_m": 2.9162392676155466,
+    "elevation_deg": 53.092553832614044
+  },
+  {
+    "index": 103,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07279322762042284,
+    "tropo_m": 2.8858153315587414,
+    "elevation_deg": 53.907622076765136
+  },
+  {
+    "index": 104,
+    "station": "7941",
+    "reference_minus_observed_m": 0.05987985339015722,
+    "tropo_m": 4.717308597784002,
+    "elevation_deg": 29.47339769464341
+  },
+  {
+    "index": 105,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07594398886431009,
+    "tropo_m": 2.859121007894296,
+    "elevation_deg": 54.650663906688344
+  },
+  {
+    "index": 106,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06314258323982358,
+    "tropo_m": 4.53673961295379,
+    "elevation_deg": 30.783904530979992
+  },
+  {
+    "index": 107,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0760109443217516,
+    "tropo_m": 2.8689750966984358,
+    "elevation_deg": 54.372968677052214
+  },
+  {
+    "index": 108,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06367473700083792,
+    "tropo_m": 4.22782634317625,
+    "elevation_deg": 33.331496074626116
+  },
+  {
+    "index": 109,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0724392730044201,
+    "tropo_m": 2.9163126217439843,
+    "elevation_deg": 53.09004640032886
+  },
+  {
+    "index": 110,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06702289520762861,
+    "tropo_m": 4.087864559317859,
+    "elevation_deg": 34.64497604661775
+  },
+  {
+    "index": 111,
+    "station": "7941",
+    "reference_minus_observed_m": 0.0678955230396241,
+    "tropo_m": 3.9697846052685004,
+    "elevation_deg": 35.83957703326844
+  },
+  {
+    "index": 112,
+    "station": "7941",
+    "reference_minus_observed_m": 0.07083297683857381,
+    "tropo_m": 3.860521631386292,
+    "elevation_deg": 37.02733948742235
+  },
+  {
+    "index": 113,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08148281858302653,
+    "tropo_m": 3.211610013210491,
+    "elevation_deg": 46.531812538861
+  },
+  {
+    "index": 114,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08760980283841491,
+    "tropo_m": 3.310009226717096,
+    "elevation_deg": 44.75502273120823
+  },
+  {
+    "index": 115,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09822838054969907,
+    "tropo_m": 3.5619157817667055,
+    "elevation_deg": 40.845541878840535
+  },
+  {
+    "index": 116,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09654045035131276,
+    "tropo_m": 3.77806340066929,
+    "elevation_deg": 38.05223729160703
+  },
+  {
+    "index": 117,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09522442519664764,
+    "tropo_m": 3.760588803391288,
+    "elevation_deg": 38.189566501405665
+  },
+  {
+    "index": 118,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09251071629114449,
+    "tropo_m": 3.771820401117672,
+    "elevation_deg": 38.054600306845416
+  },
+  {
+    "index": 119,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09135085321031511,
+    "tropo_m": 4.091928917365663,
+    "elevation_deg": 34.66507122709972
+  },
+  {
+    "index": 120,
+    "station": "7810",
+    "reference_minus_observed_m": 0.09877134242560714,
+    "tropo_m": 2.9429451841961143,
+    "elevation_deg": 48.803073433669084
+  },
+  {
+    "index": 121,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08811550005339086,
+    "tropo_m": 4.386580181743428,
+    "elevation_deg": 32.023605518617174
+  },
+  {
+    "index": 122,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10016181878745556,
+    "tropo_m": 3.199292819660271,
+    "elevation_deg": 43.779693788965886
+  },
+  {
+    "index": 123,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08976009488105774,
+    "tropo_m": 4.739347500272096,
+    "elevation_deg": 29.369271368673736
+  },
+  {
+    "index": 124,
+    "station": "7810",
+    "reference_minus_observed_m": 0.09917854331433773,
+    "tropo_m": 3.426996136332435,
+    "elevation_deg": 40.21612418559174
+  },
+  {
+    "index": 125,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0939006065018475,
+    "tropo_m": 5.1320307371068665,
+    "elevation_deg": 26.90469488672868
+  },
+  {
+    "index": 126,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10300643322989345,
+    "tropo_m": 3.725134703725862,
+    "elevation_deg": 36.4186636234585
+  },
+  {
+    "index": 127,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09775551850907505,
+    "tropo_m": 4.201674640922267,
+    "elevation_deg": 33.56702776572145
+  },
+  {
+    "index": 128,
+    "station": "7941",
+    "reference_minus_observed_m": 0.10040292399935424,
+    "tropo_m": 4.268321294461314,
+    "elevation_deg": 32.97055612785036
+  },
+  {
+    "index": 129,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0929484071675688,
+    "tropo_m": 5.582859036981609,
+    "elevation_deg": 24.55121062170551
+  },
+  {
+    "index": 130,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10361977689899504,
+    "tropo_m": 4.1029414332894145,
+    "elevation_deg": 32.589522460025506
+  },
+  {
+    "index": 131,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10591178201138973,
+    "tropo_m": 4.281987543731871,
+    "elevation_deg": 31.05777464292035
+  },
+  {
+    "index": 132,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09385949815623462,
+    "tropo_m": 6.05679211440067,
+    "elevation_deg": 22.489221746631344
+  },
+  {
+    "index": 133,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09116208902560174,
+    "tropo_m": 6.669817017460616,
+    "elevation_deg": 20.28754477421701
+  },
+  {
+    "index": 134,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10540870949625969,
+    "tropo_m": 5.0057143321333335,
+    "elevation_deg": 26.140552077635423
+  },
+  {
+    "index": 135,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10111150331795216,
+    "tropo_m": 5.257541521559131,
+    "elevation_deg": 24.78420736644638
+  },
+  {
+    "index": 136,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09245404903776944,
+    "tropo_m": 7.253411892933144,
+    "elevation_deg": 18.556501839089673
+  },
+  {
+    "index": 137,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09907916421070695,
+    "tropo_m": 5.257225759927746,
+    "elevation_deg": 26.160178157006744
+  },
+  {
+    "index": 138,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08810209552757442,
+    "tropo_m": 7.935756655930671,
+    "elevation_deg": 16.868910662053487
+  },
+  {
+    "index": 139,
+    "station": "7810",
+    "reference_minus_observed_m": 0.10164708644151688,
+    "tropo_m": 5.804338550498212,
+    "elevation_deg": 22.2803543613828
+  },
+  {
+    "index": 140,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09615674754604697,
+    "tropo_m": 5.706178141100809,
+    "elevation_deg": 23.937112600724042
+  },
+  {
+    "index": 141,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08650435600429773,
+    "tropo_m": 8.44804959930508,
+    "elevation_deg": 15.78680146080957
+  },
+  {
+    "index": 142,
+    "station": "7810",
+    "reference_minus_observed_m": 0.09299198165535927,
+    "tropo_m": 6.373731923845694,
+    "elevation_deg": 20.161764698307536
+  },
+  {
+    "index": 143,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09546950343064964,
+    "tropo_m": 5.974386895060194,
+    "elevation_deg": 22.782823814330918
+  },
+  {
+    "index": 144,
+    "station": "7810",
+    "reference_minus_observed_m": 0.0887879729270935,
+    "tropo_m": 7.002029324925732,
+    "elevation_deg": 18.24529350870496
+  },
+  {
+    "index": 145,
+    "station": "7941",
+    "reference_minus_observed_m": 0.0910060836467892,
+    "tropo_m": 6.359790228704292,
+    "elevation_deg": 21.307542237745793
+  },
+  {
+    "index": 146,
+    "station": "7941",
+    "reference_minus_observed_m": 0.09331247466616333,
+    "tropo_m": 6.667237535709122,
+    "elevation_deg": 20.26100459010514
+  },
+  {
+    "index": 147,
+    "station": "7810",
+    "reference_minus_observed_m": 0.09585256269201636,
+    "tropo_m": 7.739103364814188,
+    "elevation_deg": 16.409301077959363
+  },
+  {
+    "index": 148,
+    "station": "7090",
+    "reference_minus_observed_m": 0.050391371827572584,
+    "tropo_m": 6.022048126618135,
+    "elevation_deg": 23.554885668731423
+  },
+  {
+    "index": 149,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0532940705306828,
+    "tropo_m": 5.726283931446554,
+    "elevation_deg": 24.870238713674716
+  },
+  {
+    "index": 150,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0576490496750921,
+    "tropo_m": 5.259484358335483,
+    "elevation_deg": 27.28183768360781
+  },
+  {
+    "index": 151,
+    "station": "7090",
+    "reference_minus_observed_m": 0.06136772548779845,
+    "tropo_m": 4.860994392414883,
+    "elevation_deg": 29.758762522246137
+  },
+  {
+    "index": 152,
+    "station": "7090",
+    "reference_minus_observed_m": 0.06551222805865109,
+    "tropo_m": 4.475362698004865,
+    "elevation_deg": 32.65045032102975
+  },
+  {
+    "index": 153,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07192722358740866,
+    "tropo_m": 4.179263650830158,
+    "elevation_deg": 35.31259559954333
+  },
+  {
+    "index": 154,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07820161152631044,
+    "tropo_m": 3.811012617846005,
+    "elevation_deg": 39.36588493901482
+  },
+  {
+    "index": 155,
+    "station": "7090",
+    "reference_minus_observed_m": 0.08308904035948217,
+    "tropo_m": 3.5775304252382534,
+    "elevation_deg": 42.52421134972479
+  },
+  {
+    "index": 156,
+    "station": "7090",
+    "reference_minus_observed_m": 0.08934690267778933,
+    "tropo_m": 3.381330015868757,
+    "elevation_deg": 45.66934667608319
+  },
+  {
+    "index": 157,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0965767060406506,
+    "tropo_m": 3.2000884178850377,
+    "elevation_deg": 49.11416411250928
+  },
+  {
+    "index": 158,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09818722226191312,
+    "tropo_m": 3.040755851289145,
+    "elevation_deg": 52.72999175591126
+  },
+  {
+    "index": 159,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10563364799600095,
+    "tropo_m": 2.904677806859571,
+    "elevation_deg": 56.429779376911824
+  },
+  {
+    "index": 160,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11045676411595196,
+    "tropo_m": 2.83534282500845,
+    "elevation_deg": 58.61124024761264
+  },
+  {
+    "index": 161,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11646890791598707,
+    "tropo_m": 2.8044028954437135,
+    "elevation_deg": 59.6666416953789
+  },
+  {
+    "index": 162,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11697343259584159,
+    "tropo_m": 2.8136675813585215,
+    "elevation_deg": 59.34472977612304
+  },
+  {
+    "index": 163,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11934834299609065,
+    "tropo_m": 2.866305144884024,
+    "elevation_deg": 57.607853712629
+  },
+  {
+    "index": 164,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12009324238169938,
+    "tropo_m": 2.958345750592188,
+    "elevation_deg": 54.88916830804891
+  },
+  {
+    "index": 165,
+    "station": "7090",
+    "reference_minus_observed_m": 0.1231733642052859,
+    "tropo_m": 3.098478303705609,
+    "elevation_deg": 51.343481643215426
+  },
+  {
+    "index": 166,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12399710551835597,
+    "tropo_m": 3.2715071258282924,
+    "elevation_deg": 47.68350626782027
+  },
+  {
+    "index": 167,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12893172912299633,
+    "tropo_m": 3.482893793609171,
+    "elevation_deg": 43.976034889832746
+  },
+  {
+    "index": 168,
+    "station": "7090",
+    "reference_minus_observed_m": 0.13171163178049028,
+    "tropo_m": 3.728904122158267,
+    "elevation_deg": 40.41463890699981
+  },
+  {
+    "index": 169,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12646589544601738,
+    "tropo_m": 4.006619263993125,
+    "elevation_deg": 37.09326204193512
+  },
+  {
+    "index": 170,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11338008823804557,
+    "tropo_m": 4.335576641359487,
+    "elevation_deg": 33.85157467996463
+  },
+  {
+    "index": 171,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10578395985066891,
+    "tropo_m": 4.69766510315609,
+    "elevation_deg": 30.915045371478776
+  },
+  {
+    "index": 172,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09847004525363445,
+    "tropo_m": 5.082112599529698,
+    "elevation_deg": 28.329386021228657
+  },
+  {
+    "index": 173,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09484852640889585,
+    "tropo_m": 5.524068379327852,
+    "elevation_deg": 25.859083527019173
+  },
+  {
+    "index": 174,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09554120432585478,
+    "tropo_m": 5.988507218223839,
+    "elevation_deg": 23.696819688599007
+  },
+  {
+    "index": 175,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10183421475812793,
+    "tropo_m": 6.496279234633819,
+    "elevation_deg": 21.7160532398892
+  },
+  {
+    "index": 176,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10093414573930204,
+    "tropo_m": 7.370483207319412,
+    "elevation_deg": 18.986906730782124
+  },
+  {
+    "index": 177,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09911893005482852,
+    "tropo_m": 8.147086722000303,
+    "elevation_deg": 17.074650103505707
+  },
+  {
+    "index": 178,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09286634926684201,
+    "tropo_m": 8.75816876650056,
+    "elevation_deg": 15.816402313980177
+  },
+  {
+    "index": 179,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0896467783022672,
+    "tropo_m": 9.556887723327801,
+    "elevation_deg": 14.420111346959207
+  },
+  {
+    "index": 180,
+    "station": "7090",
+    "reference_minus_observed_m": 0.08573726378381252,
+    "tropo_m": 11.741734989411992,
+    "elevation_deg": 11.580936348378092
+  },
+  {
+    "index": 181,
+    "station": "7105",
+    "reference_minus_observed_m": 0.07132511585950851,
+    "tropo_m": 4.14160110511913,
+    "elevation_deg": 36.205374744035495
+  },
+  {
+    "index": 182,
+    "station": "7105",
+    "reference_minus_observed_m": 0.07894145278260112,
+    "tropo_m": 3.9817917648155414,
+    "elevation_deg": 37.91956467894781
+  },
+  {
+    "index": 183,
+    "station": "7105",
+    "reference_minus_observed_m": 0.08481968729756773,
+    "tropo_m": 3.6958190672048215,
+    "elevation_deg": 41.48431404234957
+  },
+  {
+    "index": 184,
+    "station": "7105",
+    "reference_minus_observed_m": 0.0849239774979651,
+    "tropo_m": 3.50798628709245,
+    "elevation_deg": 44.27320503896618
+  },
+  {
+    "index": 185,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09554039011709392,
+    "tropo_m": 3.3636992403120565,
+    "elevation_deg": 46.73365757973171
+  },
+  {
+    "index": 186,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09914338903035969,
+    "tropo_m": 3.269602568398967,
+    "elevation_deg": 48.5236710945924
+  },
+  {
+    "index": 187,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09994635556358844,
+    "tropo_m": 3.2152414926504145,
+    "elevation_deg": 49.63666619445284
+  },
+  {
+    "index": 188,
+    "station": "7105",
+    "reference_minus_observed_m": 0.1040461341617629,
+    "tropo_m": 3.196163156908961,
+    "elevation_deg": 50.04246894571137
+  },
+  {
+    "index": 189,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11088816588744521,
+    "tropo_m": 3.4613111730435104,
+    "elevation_deg": 45.0344614228976
+  },
+  {
+    "index": 190,
+    "station": "7105",
+    "reference_minus_observed_m": 0.10639366251416504,
+    "tropo_m": 4.2691282997647155,
+    "elevation_deg": 34.95274591264625
+  },
+  {
+    "index": 191,
+    "station": "7105",
+    "reference_minus_observed_m": 0.10923352558165789,
+    "tropo_m": 4.4784239571962345,
+    "elevation_deg": 33.08744538590596
+  },
+  {
+    "index": 192,
+    "station": "7105",
+    "reference_minus_observed_m": 0.1069718380458653,
+    "tropo_m": 4.830580195884333,
+    "elevation_deg": 30.382796031337232
+  },
+  {
+    "index": 193,
+    "station": "7105",
+    "reference_minus_observed_m": 0.1041068946942687,
+    "tropo_m": 5.191291001307805,
+    "elevation_deg": 28.052307098748287
+  },
+  {
+    "index": 194,
+    "station": "7105",
+    "reference_minus_observed_m": 0.0980669423006475,
+    "tropo_m": 5.581365931032695,
+    "elevation_deg": 25.91438794508364
+  },
+  {
+    "index": 195,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09795262245461345,
+    "tropo_m": 6.0868861533473835,
+    "elevation_deg": 23.593183887564
+  },
+  {
+    "index": 196,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09404470049776137,
+    "tropo_m": 6.653888133017196,
+    "elevation_deg": 21.44346492963244
+  },
+  {
+    "index": 197,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09958893759176135,
+    "tropo_m": 6.988755540786224,
+    "elevation_deg": 20.348795958039446
+  },
+  {
+    "index": 198,
+    "station": "1893",
+    "reference_minus_observed_m": 0.05798198073171079,
+    "tropo_m": 7.239549027483858,
+    "elevation_deg": 19.656974189263686
+  },
+  {
+    "index": 199,
+    "station": "1893",
+    "reference_minus_observed_m": 0.06430722656659782,
+    "tropo_m": 6.971114080336001,
+    "elevation_deg": 20.463688635688
+  },
+  {
+    "index": 200,
+    "station": "1893",
+    "reference_minus_observed_m": 0.05675833369605243,
+    "tropo_m": 6.725166482265542,
+    "elevation_deg": 21.262955656271224
+  },
+  {
+    "index": 201,
+    "station": "1893",
+    "reference_minus_observed_m": 0.049128764774650335,
+    "tropo_m": 6.438191799823647,
+    "elevation_deg": 22.278283700297763
+  },
+  {
+    "index": 202,
+    "station": "1893",
+    "reference_minus_observed_m": 0.048392741940915585,
+    "tropo_m": 5.983154764924118,
+    "elevation_deg": 24.104863244636192
+  },
+  {
+    "index": 203,
+    "station": "1893",
+    "reference_minus_observed_m": 0.04441100684925914,
+    "tropo_m": 5.837388953072933,
+    "elevation_deg": 24.755905589110558
+  },
+  {
+    "index": 204,
+    "station": "1893",
+    "reference_minus_observed_m": 0.04029998113401234,
+    "tropo_m": 5.686208210249816,
+    "elevation_deg": 25.47006607441363
+  },
+  {
+    "index": 205,
+    "station": "1893",
+    "reference_minus_observed_m": 0.013373383320868015,
+    "tropo_m": 5.657585006694191,
+    "elevation_deg": 25.610039847292587
+  },
+  {
+    "index": 206,
+    "station": "1893",
+    "reference_minus_observed_m": 0.02890693466179073,
+    "tropo_m": 5.625128869123563,
+    "elevation_deg": 25.770672915319267
+  },
+  {
+    "index": 207,
+    "station": "1893",
+    "reference_minus_observed_m": 0.03057114128023386,
+    "tropo_m": 5.655058772978478,
+    "elevation_deg": 25.62247350094458
+  },
+  {
+    "index": 208,
+    "station": "1893",
+    "reference_minus_observed_m": 0.023104678140953183,
+    "tropo_m": 5.6910111379512305,
+    "elevation_deg": 25.446738173939487
+  },
+  {
+    "index": 209,
+    "station": "1893",
+    "reference_minus_observed_m": 0.03929334320127964,
+    "tropo_m": 5.803200269285628,
+    "elevation_deg": 24.9138277446679
+  },
+  {
+    "index": 210,
+    "station": "1893",
+    "reference_minus_observed_m": 0.023940990213304758,
+    "tropo_m": 5.921812919728836,
+    "elevation_deg": 24.374567789467932
+  },
+  {
+    "index": 211,
+    "station": "1893",
+    "reference_minus_observed_m": 0.007077205926179886,
+    "tropo_m": 6.1145974297357215,
+    "elevation_deg": 23.546889857943526
+  },
+  {
+    "index": 212,
+    "station": "1893",
+    "reference_minus_observed_m": 0.037348007783293724,
+    "tropo_m": 6.383438796438522,
+    "elevation_deg": 22.483195323757748
+  },
+  {
+    "index": 213,
+    "station": "1893",
+    "reference_minus_observed_m": 0.0016868484672158957,
+    "tropo_m": 6.710958208207089,
+    "elevation_deg": 21.311082166946893
+  },
+  {
+    "index": 214,
+    "station": "1893",
+    "reference_minus_observed_m": 0.009667243342846632,
+    "tropo_m": 7.181071927866331,
+    "elevation_deg": 19.827342652287793
+  },
+  {
+    "index": 215,
+    "station": "7110",
+    "reference_minus_observed_m": 0.08734456379897892,
+    "tropo_m": 4.125420303827964,
+    "elevation_deg": 28.616631469005313
+  },
+  {
+    "index": 216,
+    "station": "7110",
+    "reference_minus_observed_m": 0.08835783624090254,
+    "tropo_m": 3.9017207135908354,
+    "elevation_deg": 30.443232567823912
+  },
+  {
+    "index": 217,
+    "station": "7110",
+    "reference_minus_observed_m": 0.09105402138084173,
+    "tropo_m": 3.6025264803658756,
+    "elevation_deg": 33.30799433015878
+  },
+  {
+    "index": 218,
+    "station": "7110",
+    "reference_minus_observed_m": 0.09622936579398811,
+    "tropo_m": 3.3567138738804316,
+    "elevation_deg": 36.13319514929457
+  },
+  {
+    "index": 219,
+    "station": "7110",
+    "reference_minus_observed_m": 0.10126079735346138,
+    "tropo_m": 3.1521665096926847,
+    "elevation_deg": 38.91618395273336
+  },
+  {
+    "index": 220,
+    "station": "7110",
+    "reference_minus_observed_m": 0.10509782913140953,
+    "tropo_m": 2.963074957689378,
+    "elevation_deg": 41.95214874184757
+  },
+  {
+    "index": 221,
+    "station": "7110",
+    "reference_minus_observed_m": 0.11299489391967654,
+    "tropo_m": 2.8252829125398593,
+    "elevation_deg": 44.53030992549891
+  },
+  {
+    "index": 222,
+    "station": "7110",
+    "reference_minus_observed_m": 0.10841041570529342,
+    "tropo_m": 2.72306575927547,
+    "elevation_deg": 46.69714691017582
+  },
+  {
+    "index": 223,
+    "station": "7110",
+    "reference_minus_observed_m": 0.12684625783003867,
+    "tropo_m": 2.51261745138466,
+    "elevation_deg": 52.08845464089259
+  },
+  {
+    "index": 224,
+    "station": "7110",
+    "reference_minus_observed_m": 0.12250330846291035,
+    "tropo_m": 2.5042788635136826,
+    "elevation_deg": 52.33505761291566
+  },
+  {
+    "index": 225,
+    "station": "7110",
+    "reference_minus_observed_m": 0.12610456463880837,
+    "tropo_m": 2.5144341133906694,
+    "elevation_deg": 52.035125658895666
+  },
+  {
+    "index": 226,
+    "station": "7110",
+    "reference_minus_observed_m": 0.13315430516377091,
+    "tropo_m": 2.5570751405368917,
+    "elevation_deg": 50.822195169648325
+  },
+  {
+    "index": 227,
+    "station": "7110",
+    "reference_minus_observed_m": 0.12953508889768273,
+    "tropo_m": 2.650228477749377,
+    "elevation_deg": 48.40313144728941
+  },
+  {
+    "index": 228,
+    "station": "7110",
+    "reference_minus_observed_m": 0.12201768276281655,
+    "tropo_m": 2.748149788336102,
+    "elevation_deg": 46.14288217176494
+  },
+  {
+    "index": 229,
+    "station": "7110",
+    "reference_minus_observed_m": 0.11971651390194893,
+    "tropo_m": 2.901578033346251,
+    "elevation_deg": 43.0595812055765
+  },
+  {
+    "index": 230,
+    "station": "7110",
+    "reference_minus_observed_m": 0.11939871520735323,
+    "tropo_m": 3.07992505924248,
+    "elevation_deg": 40.01725151279227
+  },
+  {
+    "index": 231,
+    "station": "7110",
+    "reference_minus_observed_m": 0.11674259533174336,
+    "tropo_m": 3.2658532254523878,
+    "elevation_deg": 37.31448822122874
+  },
+  {
+    "index": 232,
+    "station": "7110",
+    "reference_minus_observed_m": 0.10616851481609046,
+    "tropo_m": 3.552910241859963,
+    "elevation_deg": 33.84000465711283
+  },
+  {
+    "index": 233,
+    "station": "7110",
+    "reference_minus_observed_m": 0.10000541806221008,
+    "tropo_m": 3.7831264239783877,
+    "elevation_deg": 31.514557219460166
+  },
+  {
+    "index": 234,
+    "station": "7110",
+    "reference_minus_observed_m": 0.10060486174188554,
+    "tropo_m": 4.133566172568319,
+    "elevation_deg": 28.554221987191426
+  },
+  {
+    "index": 235,
+    "station": "7110",
+    "reference_minus_observed_m": 0.09865479939617217,
+    "tropo_m": 4.4302149888602695,
+    "elevation_deg": 26.463913952287815
+  },
+  {
+    "index": 236,
+    "station": "7110",
+    "reference_minus_observed_m": 0.09379067970439792,
+    "tropo_m": 4.810098685453376,
+    "elevation_deg": 24.20464373784498
+  },
+  {
+    "index": 237,
+    "station": "7110",
+    "reference_minus_observed_m": 0.09133860399015248,
+    "tropo_m": 5.220148264283164,
+    "elevation_deg": 22.16722918290437
+  },
+  {
+    "index": 238,
+    "station": "7110",
+    "reference_minus_observed_m": 0.08687033224850893,
+    "tropo_m": 5.556471424742595,
+    "elevation_deg": 20.73682485819997
+  },
+  {
+    "index": 239,
+    "station": "1893",
+    "reference_minus_observed_m": 0.03534300485625863,
+    "tropo_m": 4.288702424235703,
+    "elevation_deg": 34.83604318867681
+  },
+  {
+    "index": 240,
+    "station": "1893",
+    "reference_minus_observed_m": 0.0596901539247483,
+    "tropo_m": 4.17948724198395,
+    "elevation_deg": 35.89258992149539
+  },
+  {
+    "index": 241,
+    "station": "1893",
+    "reference_minus_observed_m": 0.05957943154498935,
+    "tropo_m": 3.829443631147453,
+    "elevation_deg": 39.808511927799486
+  },
+  {
+    "index": 242,
+    "station": "1893",
+    "reference_minus_observed_m": 0.03010369371622801,
+    "tropo_m": 3.794100785042409,
+    "elevation_deg": 40.25745172080281
+  },
+  {
+    "index": 243,
+    "station": "1893",
+    "reference_minus_observed_m": 0.028164470801129937,
+    "tropo_m": 3.5511661866591577,
+    "elevation_deg": 43.684234616063726
+  },
+  {
+    "index": 244,
+    "station": "1893",
+    "reference_minus_observed_m": 0.028436972992494702,
+    "tropo_m": 3.4957023947562065,
+    "elevation_deg": 44.563420059012174
+  },
+  {
+    "index": 245,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0037417577113956213,
+    "tropo_m": 4.174832960864103,
+    "elevation_deg": 33.76817827733741
+  },
+  {
+    "index": 246,
+    "station": "1893",
+    "reference_minus_observed_m": -0.015360858989879489,
+    "tropo_m": 3.4219821628507257,
+    "elevation_deg": 45.79835638095236
+  },
+  {
+    "index": 247,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0017737618181854486,
+    "tropo_m": 4.015432982044624,
+    "elevation_deg": 35.315037831582984
+  },
+  {
+    "index": 248,
+    "station": "7839",
+    "reference_minus_observed_m": -0.00387223600409925,
+    "tropo_m": 3.7834121855401976,
+    "elevation_deg": 37.86311852357804
+  },
+  {
+    "index": 249,
+    "station": "1893",
+    "reference_minus_observed_m": -0.015691119711846113,
+    "tropo_m": 3.482146296044789,
+    "elevation_deg": 44.78482361269258
+  },
+  {
+    "index": 250,
+    "station": "7839",
+    "reference_minus_observed_m": -0.010654846206307411,
+    "tropo_m": 3.596417838914838,
+    "elevation_deg": 40.23279124818225
+  },
+  {
+    "index": 251,
+    "station": "7839",
+    "reference_minus_observed_m": -0.015462215524166822,
+    "tropo_m": 3.4367631789947124,
+    "elevation_deg": 42.537609405805185
+  },
+  {
+    "index": 252,
+    "station": "1893",
+    "reference_minus_observed_m": -0.008029637159779668,
+    "tropo_m": 3.6150548035592793,
+    "elevation_deg": 42.720109028111516
+  },
+  {
+    "index": 253,
+    "station": "7839",
+    "reference_minus_observed_m": -0.01748456247150898,
+    "tropo_m": 3.3174249378765714,
+    "elevation_deg": 44.469085622432004
+  },
+  {
+    "index": 254,
+    "station": "1893",
+    "reference_minus_observed_m": -0.013702161610126495,
+    "tropo_m": 3.7440642811890648,
+    "elevation_deg": 40.913219664603325
+  },
+  {
+    "index": 255,
+    "station": "1893",
+    "reference_minus_observed_m": 0.009314747294411063,
+    "tropo_m": 3.900830011415049,
+    "elevation_deg": 38.93532413139422
+  },
+  {
+    "index": 256,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0218330689240247,
+    "tropo_m": 3.2356507004365223,
+    "elevation_deg": 45.91572323606252
+  },
+  {
+    "index": 257,
+    "station": "7839",
+    "reference_minus_observed_m": -0.02537558157928288,
+    "tropo_m": 3.190347852795166,
+    "elevation_deg": 46.766346558962866
+  },
+  {
+    "index": 258,
+    "station": "1893",
+    "reference_minus_observed_m": -0.0017825961112976074,
+    "tropo_m": 4.234503159182557,
+    "elevation_deg": 35.3523664862495
+  },
+  {
+    "index": 259,
+    "station": "7839",
+    "reference_minus_observed_m": -0.028976165456697345,
+    "tropo_m": 3.1861184147337815,
+    "elevation_deg": 46.84771794733465
+  },
+  {
+    "index": 260,
+    "station": "1893",
+    "reference_minus_observed_m": -0.008844059659168124,
+    "tropo_m": 4.396311997635563,
+    "elevation_deg": 33.85888967580953
+  },
+  {
+    "index": 261,
+    "station": "7839",
+    "reference_minus_observed_m": -0.03166528348810971,
+    "tropo_m": 3.236121490858459,
+    "elevation_deg": 45.907199937745055
+  },
+  {
+    "index": 262,
+    "station": "1893",
+    "reference_minus_observed_m": 0.010832565138116479,
+    "tropo_m": 4.769273212129235,
+    "elevation_deg": 30.878775636335565
+  },
+  {
+    "index": 263,
+    "station": "1893",
+    "reference_minus_observed_m": 0.01092002377845347,
+    "tropo_m": 4.964601754992109,
+    "elevation_deg": 29.527454587457193
+  },
+  {
+    "index": 264,
+    "station": "7839",
+    "reference_minus_observed_m": -0.032520442036911845,
+    "tropo_m": 3.2966724217597054,
+    "elevation_deg": 44.82619615631816
+  },
+  {
+    "index": 265,
+    "station": "7839",
+    "reference_minus_observed_m": -0.03524862672202289,
+    "tropo_m": 3.401877061819034,
+    "elevation_deg": 43.08224871969104
+  },
+  {
+    "index": 266,
+    "station": "7839",
+    "reference_minus_observed_m": -0.03562415554188192,
+    "tropo_m": 3.5685023866943433,
+    "elevation_deg": 40.61560851821512
+  },
+  {
+    "index": 267,
+    "station": "7839",
+    "reference_minus_observed_m": -0.03348844381980598,
+    "tropo_m": 3.7431401743756494,
+    "elevation_deg": 38.34741073195963
+  },
+  {
+    "index": 268,
+    "station": "7839",
+    "reference_minus_observed_m": -0.031103665474802256,
+    "tropo_m": 3.9675066684502047,
+    "elevation_deg": 35.81083188839051
+  },
+  {
+    "index": 269,
+    "station": "7839",
+    "reference_minus_observed_m": -0.02738150325603783,
+    "tropo_m": 4.289218965749175,
+    "elevation_deg": 32.74467955359922
+  },
+  {
+    "index": 270,
+    "station": "7839",
+    "reference_minus_observed_m": -0.025146544445306063,
+    "tropo_m": 4.53474376833789,
+    "elevation_deg": 30.754283575383894
+  },
+  {
+    "index": 271,
+    "station": "7839",
+    "reference_minus_observed_m": -0.021923145279288292,
+    "tropo_m": 4.877559521427164,
+    "elevation_deg": 28.36367643127704
+  },
+  {
+    "index": 272,
+    "station": "7839",
+    "reference_minus_observed_m": -0.01832004333846271,
+    "tropo_m": 5.248688271934974,
+    "elevation_deg": 26.1738235990549
+  },
+  {
+    "index": 273,
+    "station": "7839",
+    "reference_minus_observed_m": -0.015438667265698314,
+    "tropo_m": 5.6691693403711145,
+    "elevation_deg": 24.076204377041503
+  },
+  {
+    "index": 274,
+    "station": "7839",
+    "reference_minus_observed_m": -0.015083014499396086,
+    "tropo_m": 6.140517124382322,
+    "elevation_deg": 22.095859197733056
+  },
+  {
+    "index": 275,
+    "station": "7839",
+    "reference_minus_observed_m": -0.013974899891763926,
+    "tropo_m": 6.686616124825254,
+    "elevation_deg": 20.174614663283585
+  },
+  {
+    "index": 276,
+    "station": "7839",
+    "reference_minus_observed_m": -0.007129394682124257,
+    "tropo_m": 7.269777260054912,
+    "elevation_deg": 18.45893481425061
+  },
+  {
+    "index": 277,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0032473874744027853,
+    "tropo_m": 7.926273661291952,
+    "elevation_deg": 16.842073377690618
+  },
+  {
+    "index": 278,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0018803842831403017,
+    "tropo_m": 8.738533477792354,
+    "elevation_deg": 15.18779990061461
+  },
+  {
+    "index": 279,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0007671411149203777,
+    "tropo_m": 9.650155204309023,
+    "elevation_deg": 13.669110670605708
+  },
+  {
+    "index": 280,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0028281724080443382,
+    "tropo_m": 10.597404861890404,
+    "elevation_deg": 12.370366325181012
+  },
+  {
+    "index": 281,
+    "station": "7839",
+    "reference_minus_observed_m": 0.004928978160023689,
+    "tropo_m": 11.795690105541478,
+    "elevation_deg": 11.026014728202188
+  },
+  {
+    "index": 282,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05208005663007498,
+    "tropo_m": 11.443467456569064,
+    "elevation_deg": 11.394958881234892
+  },
+  {
+    "index": 283,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05109245190396905,
+    "tropo_m": 10.56136752366869,
+    "elevation_deg": 12.418376652066424
+  },
+  {
+    "index": 284,
+    "station": "7839",
+    "reference_minus_observed_m": 0.03594244550913572,
+    "tropo_m": 7.6142514348998365,
+    "elevation_deg": 17.57792196577707
+  },
+  {
+    "index": 285,
+    "station": "7839",
+    "reference_minus_observed_m": 0.03301671054214239,
+    "tropo_m": 7.345495543373628,
+    "elevation_deg": 18.26068835577908
+  },
+  {
+    "index": 286,
+    "station": "7839",
+    "reference_minus_observed_m": 0.03187540778890252,
+    "tropo_m": 6.934356039152239,
+    "elevation_deg": 19.412427337997403
+  },
+  {
+    "index": 287,
+    "station": "7839",
+    "reference_minus_observed_m": 0.029967252863571048,
+    "tropo_m": 6.564641818434441,
+    "elevation_deg": 20.578195171828874
+  },
+  {
+    "index": 288,
+    "station": "7941",
+    "reference_minus_observed_m": 0.03484063735231757,
+    "tropo_m": 5.4478709554417595,
+    "elevation_deg": 25.180496314742328
+  },
+  {
+    "index": 289,
+    "station": "7839",
+    "reference_minus_observed_m": 0.025769044645130634,
+    "tropo_m": 6.2296056749076545,
+    "elevation_deg": 21.761998506777545
+  },
+  {
+    "index": 290,
+    "station": "7941",
+    "reference_minus_observed_m": 0.03431198955513537,
+    "tropo_m": 5.440106593489531,
+    "elevation_deg": 25.219357316741895
+  },
+  {
+    "index": 291,
+    "station": "7941",
+    "reference_minus_observed_m": 0.03329696017317474,
+    "tropo_m": 5.461216272743849,
+    "elevation_deg": 25.113800298334034
+  },
+  {
+    "index": 292,
+    "station": "7839",
+    "reference_minus_observed_m": 0.023972087306901813,
+    "tropo_m": 5.976758743281115,
+    "elevation_deg": 22.74989659589983
+  },
+  {
+    "index": 293,
+    "station": "7941",
+    "reference_minus_observed_m": 0.03345068031921983,
+    "tropo_m": 5.506568675573131,
+    "elevation_deg": 24.892497238538997
+  },
+  {
+    "index": 294,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0221201463136822,
+    "tropo_m": 5.75262592605117,
+    "elevation_deg": 23.704371892955933
+  },
+  {
+    "index": 295,
+    "station": "7839",
+    "reference_minus_observed_m": 0.02092256722971797,
+    "tropo_m": 5.572075023911875,
+    "elevation_deg": 24.534313671180197
+  },
+  {
+    "index": 296,
+    "station": "7941",
+    "reference_minus_observed_m": 0.026024451246485114,
+    "tropo_m": 5.6621334323589,
+    "elevation_deg": 24.151427806277567
+  },
+  {
+    "index": 297,
+    "station": "7941",
+    "reference_minus_observed_m": 0.0256148474290967,
+    "tropo_m": 5.726558293575483,
+    "elevation_deg": 23.85876392197404
+  },
+  {
+    "index": 298,
+    "station": "7839",
+    "reference_minus_observed_m": 0.018874757457524538,
+    "tropo_m": 5.423721873792048,
+    "elevation_deg": 25.261806608276846
+  },
+  {
+    "index": 299,
+    "station": "7941",
+    "reference_minus_observed_m": 0.023381859296932817,
+    "tropo_m": 5.913521784148561,
+    "elevation_deg": 23.04858121228986
+  },
+  {
+    "index": 300,
+    "station": "7839",
+    "reference_minus_observed_m": 0.018680454464629292,
+    "tropo_m": 5.320739919584762,
+    "elevation_deg": 25.79324821783886
+  },
+  {
+    "index": 301,
+    "station": "7839",
+    "reference_minus_observed_m": 0.017006477108225226,
+    "tropo_m": 5.249904889597748,
+    "elevation_deg": 26.17227646950468
+  },
+  {
+    "index": 302,
+    "station": "7941",
+    "reference_minus_observed_m": 0.02022296003997326,
+    "tropo_m": 6.183521846243977,
+    "elevation_deg": 21.971740392214944
+  },
+  {
+    "index": 303,
+    "station": "7941",
+    "reference_minus_observed_m": 0.020422231638804078,
+    "tropo_m": 6.377047590116659,
+    "elevation_deg": 21.25999804978668
+  },
+  {
+    "index": 304,
+    "station": "7839",
+    "reference_minus_observed_m": 0.014822503319010139,
+    "tropo_m": 5.215056692839396,
+    "elevation_deg": 26.36297614353502
+  },
+  {
+    "index": 305,
+    "station": "7941",
+    "reference_minus_observed_m": 0.019778264686465263,
+    "tropo_m": 6.65458931770096,
+    "elevation_deg": 20.31573653701517
+  },
+  {
+    "index": 306,
+    "station": "7839",
+    "reference_minus_observed_m": 0.012207089690491557,
+    "tropo_m": 5.219497321696176,
+    "elevation_deg": 26.33854413702791
+  },
+  {
+    "index": 307,
+    "station": "7839",
+    "reference_minus_observed_m": 0.007920980453491211,
+    "tropo_m": 5.2841182264638356,
+    "elevation_deg": 25.987880360655897
+  },
+  {
+    "index": 308,
+    "station": "7839",
+    "reference_minus_observed_m": 0.005289365304633975,
+    "tropo_m": 5.344713721620479,
+    "elevation_deg": 25.66761985512263
+  },
+  {
+    "index": 309,
+    "station": "7839",
+    "reference_minus_observed_m": 0.002445586957037449,
+    "tropo_m": 5.4588444146741475,
+    "elevation_deg": 25.08578910406259
+  },
+  {
+    "index": 310,
+    "station": "7839",
+    "reference_minus_observed_m": 0.00016418565064668655,
+    "tropo_m": 5.60654341821003,
+    "elevation_deg": 24.37154231509419
+  },
+  {
+    "index": 311,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0008625567425042391,
+    "tropo_m": 5.807163890615698,
+    "elevation_deg": 23.464976182515773
+  },
+  {
+    "index": 312,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0030633206479251385,
+    "tropo_m": 6.03710965064772,
+    "elevation_deg": 22.506252167204636
+  },
+  {
+    "index": 313,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0030610915273427963,
+    "tropo_m": 6.320613467208987,
+    "elevation_deg": 21.427453926049054
+  },
+  {
+    "index": 314,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0030281536746770144,
+    "tropo_m": 6.648914993231518,
+    "elevation_deg": 20.30069591793623
+  },
+  {
+    "index": 315,
+    "station": "7839",
+    "reference_minus_observed_m": -0.0020573812071233988,
+    "tropo_m": 7.003868131737343,
+    "elevation_deg": 19.2080530951525
+  },
+  {
+    "index": 316,
+    "station": "7090",
+    "reference_minus_observed_m": 0.010170858586207032,
+    "tropo_m": 3.7697463632427057,
+    "elevation_deg": 39.92552017616618
+  },
+  {
+    "index": 317,
+    "station": "7090",
+    "reference_minus_observed_m": 0.008976344484835863,
+    "tropo_m": 3.9278498579450276,
+    "elevation_deg": 38.01049657488571
+  },
+  {
+    "index": 318,
+    "station": "7090",
+    "reference_minus_observed_m": 0.007703209761530161,
+    "tropo_m": 4.1683357028672745,
+    "elevation_deg": 35.45396515946065
+  },
+  {
+    "index": 319,
+    "station": "7090",
+    "reference_minus_observed_m": 0.011737242573872209,
+    "tropo_m": 4.442101778539845,
+    "elevation_deg": 32.9590962212691
+  },
+  {
+    "index": 320,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0055294649209827185,
+    "tropo_m": 4.871806542970099,
+    "elevation_deg": 29.71276102864036
+  },
+  {
+    "index": 321,
+    "station": "7090",
+    "reference_minus_observed_m": 0.007836648495867848,
+    "tropo_m": 5.152607977175418,
+    "elevation_deg": 27.92874850324193
+  },
+  {
+    "index": 322,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0051855642814189196,
+    "tropo_m": 5.560955563524091,
+    "elevation_deg": 25.695936433232482
+  },
+  {
+    "index": 323,
+    "station": "7090",
+    "reference_minus_observed_m": 0.010045475326478481,
+    "tropo_m": 6.011282552922673,
+    "elevation_deg": 23.62127357292687
+  },
+  {
+    "index": 324,
+    "station": "7090",
+    "reference_minus_observed_m": 0.012455592164769769,
+    "tropo_m": 6.489433457881695,
+    "elevation_deg": 21.759777785103317
+  },
+  {
+    "index": 325,
+    "station": "7090",
+    "reference_minus_observed_m": 0.014749623136594892,
+    "tropo_m": 7.038063612603217,
+    "elevation_deg": 19.95628381735875
+  },
+  {
+    "index": 326,
+    "station": "7090",
+    "reference_minus_observed_m": 0.016296389047056437,
+    "tropo_m": 7.794563631920012,
+    "elevation_deg": 17.907143852437784
+  },
+  {
+    "index": 327,
+    "station": "7090",
+    "reference_minus_observed_m": 0.014217379735782743,
+    "tropo_m": 8.43378824338821,
+    "elevation_deg": 16.473406146462317
+  },
+  {
+    "index": 328,
+    "station": "7090",
+    "reference_minus_observed_m": 0.020099473418667912,
+    "tropo_m": 9.27925568858229,
+    "elevation_deg": 14.888863170027552
+  },
+  {
+    "index": 329,
+    "station": "7090",
+    "reference_minus_observed_m": 0.024183509405702353,
+    "tropo_m": 10.246675094121457,
+    "elevation_deg": 13.402148478444708
+  },
+  {
+    "index": 330,
+    "station": "7810",
+    "reference_minus_observed_m": 0.03641105745919049,
+    "tropo_m": 7.103227873150416,
+    "elevation_deg": 18.06507740675827
+  },
+  {
+    "index": 331,
+    "station": "7810",
+    "reference_minus_observed_m": 0.035680560395121574,
+    "tropo_m": 6.691865922843522,
+    "elevation_deg": 19.245795373849575
+  },
+  {
+    "index": 332,
+    "station": "7810",
+    "reference_minus_observed_m": 0.03723217942751944,
+    "tropo_m": 6.188241477992051,
+    "elevation_deg": 20.917212184651092
+  },
+  {
+    "index": 333,
+    "station": "7810",
+    "reference_minus_observed_m": 0.03660802193917334,
+    "tropo_m": 5.658054751444342,
+    "elevation_deg": 23.021613755474085
+  },
+  {
+    "index": 334,
+    "station": "7839",
+    "reference_minus_observed_m": 0.04003213346004486,
+    "tropo_m": 4.631564289054921,
+    "elevation_deg": 30.110994181810597
+  },
+  {
+    "index": 335,
+    "station": "7810",
+    "reference_minus_observed_m": 0.04143081489019096,
+    "tropo_m": 5.219323987722301,
+    "elevation_deg": 25.115919743059457
+  },
+  {
+    "index": 336,
+    "station": "7839",
+    "reference_minus_observed_m": 0.048673239070922136,
+    "tropo_m": 4.168834456217171,
+    "elevation_deg": 33.909572953892805
+  },
+  {
+    "index": 337,
+    "station": "7810",
+    "reference_minus_observed_m": 0.04418892995454371,
+    "tropo_m": 4.955573616053208,
+    "elevation_deg": 26.572980767564722
+  },
+  {
+    "index": 338,
+    "station": "7839",
+    "reference_minus_observed_m": 0.055874891113489866,
+    "tropo_m": 3.912842828725295,
+    "elevation_deg": 36.48878980504438
+  },
+  {
+    "index": 339,
+    "station": "7839",
+    "reference_minus_observed_m": 0.06152891763485968,
+    "tropo_m": 3.5921262529633764,
+    "elevation_deg": 40.39987948790134
+  },
+  {
+    "index": 340,
+    "station": "7839",
+    "reference_minus_observed_m": 0.06878942809998989,
+    "tropo_m": 3.3257445266356784,
+    "elevation_deg": 44.4533248818889
+  },
+  {
+    "index": 341,
+    "station": "7941",
+    "reference_minus_observed_m": 0.05626073130406439,
+    "tropo_m": 5.932422935554949,
+    "elevation_deg": 22.96383173567915
+  },
+  {
+    "index": 342,
+    "station": "7810",
+    "reference_minus_observed_m": 0.05861056922003627,
+    "tropo_m": 4.091656592974015,
+    "elevation_deg": 32.87676694594469
+  },
+  {
+    "index": 343,
+    "station": "7810",
+    "reference_minus_observed_m": 0.06197386491112411,
+    "tropo_m": 3.9106637187803477,
+    "elevation_deg": 34.62200535066966
+  },
+  {
+    "index": 344,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07518614374566823,
+    "tropo_m": 3.0734652531456934,
+    "elevation_deg": 49.296583428517074
+  },
+  {
+    "index": 345,
+    "station": "7941",
+    "reference_minus_observed_m": 0.0637303707189858,
+    "tropo_m": 5.564384996673393,
+    "elevation_deg": 24.607903320301425
+  },
+  {
+    "index": 346,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07825223344843835,
+    "tropo_m": 2.9198988935704424,
+    "elevation_deg": 52.952446112024646
+  },
+  {
+    "index": 347,
+    "station": "7810",
+    "reference_minus_observed_m": 0.07266490906476974,
+    "tropo_m": 3.6178951648428432,
+    "elevation_deg": 37.913421838026416
+  },
+  {
+    "index": 348,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06860038382001221,
+    "tropo_m": 5.049289374117406,
+    "elevation_deg": 27.352648788542893
+  },
+  {
+    "index": 349,
+    "station": "7941",
+    "reference_minus_observed_m": 0.07206526189111173,
+    "tropo_m": 4.6874727967621475,
+    "elevation_deg": 29.69181879377439
+  },
+  {
+    "index": 350,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09095934475772083,
+    "tropo_m": 2.6371239881882866,
+    "elevation_deg": 62.13365236392224
+  },
+  {
+    "index": 351,
+    "station": "7941",
+    "reference_minus_observed_m": 0.07819679845124483,
+    "tropo_m": 4.393400499131153,
+    "elevation_deg": 31.925524962619676
+  },
+  {
+    "index": 352,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09823300631251186,
+    "tropo_m": 2.5435888722530064,
+    "elevation_deg": 66.44146122033013
+  },
+  {
+    "index": 353,
+    "station": "7941",
+    "reference_minus_observed_m": 0.08498199936002493,
+    "tropo_m": 3.9624692808912725,
+    "elevation_deg": 35.92684485376424
+  },
+  {
+    "index": 354,
+    "station": "7941",
+    "reference_minus_observed_m": 0.08859908813610673,
+    "tropo_m": 3.6496960835030583,
+    "elevation_deg": 39.59661614211309
+  },
+  {
+    "index": 355,
+    "station": "7941",
+    "reference_minus_observed_m": 0.0951970845926553,
+    "tropo_m": 3.424148944286781,
+    "elevation_deg": 42.81288990054091
+  },
+  {
+    "index": 356,
+    "station": "7941",
+    "reference_minus_observed_m": 0.11048227630089968,
+    "tropo_m": 3.1295814916890583,
+    "elevation_deg": 48.06423706423378
+  },
+  {
+    "index": 357,
+    "station": "7941",
+    "reference_minus_observed_m": 0.14965053915511817,
+    "tropo_m": 2.550618628093915,
+    "elevation_deg": 65.97778002424229
+  },
+  {
+    "index": 358,
+    "station": "7941",
+    "reference_minus_observed_m": 0.1394037704449147,
+    "tropo_m": 3.2484250980362757,
+    "elevation_deg": 45.76688300153389
+  },
+  {
+    "index": 359,
+    "station": "7941",
+    "reference_minus_observed_m": 0.13779480243101716,
+    "tropo_m": 3.435276231552898,
+    "elevation_deg": 42.6360949161381
+  },
+  {
+    "index": 360,
+    "station": "7941",
+    "reference_minus_observed_m": 0.13136824336834252,
+    "tropo_m": 3.690161620051554,
+    "elevation_deg": 39.07150445345344
+  },
+  {
+    "index": 361,
+    "station": "7941",
+    "reference_minus_observed_m": 0.1203018908854574,
+    "tropo_m": 4.018733134293166,
+    "elevation_deg": 35.339378435311936
+  },
+  {
+    "index": 362,
+    "station": "7941",
+    "reference_minus_observed_m": 0.11639195634052157,
+    "tropo_m": 4.357034042585752,
+    "elevation_deg": 32.219069510132044
+  },
+  {
+    "index": 363,
+    "station": "7941",
+    "reference_minus_observed_m": 0.11852905410341918,
+    "tropo_m": 4.708502787833396,
+    "elevation_deg": 29.537743305416818
+  },
+  {
+    "index": 364,
+    "station": "7941",
+    "reference_minus_observed_m": 0.11665808036923409,
+    "tropo_m": 5.160956094825382,
+    "elevation_deg": 26.699580492863735
+  },
+  {
+    "index": 365,
+    "station": "7941",
+    "reference_minus_observed_m": 0.11265211063437164,
+    "tropo_m": 5.6209085984636395,
+    "elevation_deg": 24.3351186599252
+  },
+  {
+    "index": 366,
+    "station": "7941",
+    "reference_minus_observed_m": 0.11012573353946209,
+    "tropo_m": 6.18414170520122,
+    "elevation_deg": 21.96046322919191
+  },
+  {
+    "index": 367,
+    "station": "7941",
+    "reference_minus_observed_m": 0.10798637219704688,
+    "tropo_m": 6.484145354675283,
+    "elevation_deg": 20.87623478185609
+  },
+  {
+    "index": 368,
+    "station": "7810",
+    "reference_minus_observed_m": 0.07071909448131919,
+    "tropo_m": 5.366770453071962,
+    "elevation_deg": 24.37259190306998
+  },
+  {
+    "index": 369,
+    "station": "7810",
+    "reference_minus_observed_m": 0.0760034997947514,
+    "tropo_m": 5.168445927977681,
+    "elevation_deg": 25.386691067475613
+  },
+  {
+    "index": 370,
+    "station": "7810",
+    "reference_minus_observed_m": 0.0786237136926502,
+    "tropo_m": 5.122974763623976,
+    "elevation_deg": 25.63144944746974
+  },
+  {
+    "index": 371,
+    "station": "7810",
+    "reference_minus_observed_m": 0.08351278747431934,
+    "tropo_m": 5.09683386157258,
+    "elevation_deg": 25.774354272966583
+  },
+  {
+    "index": 372,
+    "station": "7810",
+    "reference_minus_observed_m": 0.08687174855731428,
+    "tropo_m": 5.107654541375376,
+    "elevation_deg": 25.715003575146227
+  },
+  {
+    "index": 373,
+    "station": "7810",
+    "reference_minus_observed_m": 0.08686191844753921,
+    "tropo_m": 5.152444426352185,
+    "elevation_deg": 25.472276434717628
+  },
+  {
+    "index": 374,
+    "station": "7810",
+    "reference_minus_observed_m": 0.08929058793000877,
+    "tropo_m": 5.239165656990983,
+    "elevation_deg": 25.01536172242809
+  },
+  {
+    "index": 375,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09875941928476095,
+    "tropo_m": 5.56735850829377,
+    "elevation_deg": 25.54610850167073
+  },
+  {
+    "index": 376,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09813850978389382,
+    "tropo_m": 5.376304588963276,
+    "elevation_deg": 26.53554776547726
+  },
+  {
+    "index": 377,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09614671370945871,
+    "tropo_m": 5.215845621959675,
+    "elevation_deg": 27.42950565908817
+  },
+  {
+    "index": 378,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09801973029971123,
+    "tropo_m": 5.004991265574686,
+    "elevation_deg": 28.703401352606654
+  },
+  {
+    "index": 379,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11020411760546267,
+    "tropo_m": 4.839627117504605,
+    "elevation_deg": 29.79191161166222
+  },
+  {
+    "index": 380,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12420479115098715,
+    "tropo_m": 4.7272428177963945,
+    "elevation_deg": 30.582293128006512
+  },
+  {
+    "index": 381,
+    "station": "7090",
+    "reference_minus_observed_m": 0.14096028893254697,
+    "tropo_m": 4.6498434468453915,
+    "elevation_deg": 31.15272482754915
+  },
+  {
+    "index": 382,
+    "station": "7090",
+    "reference_minus_observed_m": 0.1384588796645403,
+    "tropo_m": 4.608098756811991,
+    "elevation_deg": 31.469778115960096
+  },
+  {
+    "index": 383,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11833178042434156,
+    "tropo_m": 4.605011420254289,
+    "elevation_deg": 31.493496893214562
+  },
+  {
+    "index": 384,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11532450397498906,
+    "tropo_m": 4.637489686948596,
+    "elevation_deg": 31.24584961655649
+  },
+  {
+    "index": 385,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12887776689603925,
+    "tropo_m": 4.712673626092338,
+    "elevation_deg": 30.687986765564656
+  },
+  {
+    "index": 386,
+    "station": "7090",
+    "reference_minus_observed_m": 0.13455053907819092,
+    "tropo_m": 4.817455017662381,
+    "elevation_deg": 29.944445257353852
+  },
+  {
+    "index": 387,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12460507731884718,
+    "tropo_m": 4.977095377126515,
+    "elevation_deg": 28.881190810968786
+  },
+  {
+    "index": 388,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11810927139595151,
+    "tropo_m": 5.17875569949541,
+    "elevation_deg": 27.645051819611837
+  },
+  {
+    "index": 389,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12490843771956861,
+    "tropo_m": 5.381688166546435,
+    "elevation_deg": 26.506591655668576
+  },
+  {
+    "index": 390,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12961922329850495,
+    "tropo_m": 5.619069914087997,
+    "elevation_deg": 25.291144631287217
+  },
+  {
+    "index": 391,
+    "station": "7090",
+    "reference_minus_observed_m": 0.1308750812895596,
+    "tropo_m": 5.959641289044724,
+    "elevation_deg": 23.733259858729944
+  },
+  {
+    "index": 392,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12550598452799022,
+    "tropo_m": 6.351757980098124,
+    "elevation_deg": 22.16404491515511
+  },
+  {
+    "index": 393,
+    "station": "7090",
+    "reference_minus_observed_m": 0.1255728283431381,
+    "tropo_m": 6.771886322384214,
+    "elevation_deg": 20.698783681372124
+  },
+  {
+    "index": 394,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12389550963416696,
+    "tropo_m": 7.065855157193626,
+    "elevation_deg": 19.78352672158826
+  },
+  {
+    "index": 395,
+    "station": "7403",
+    "reference_minus_observed_m": 0.15667729801498353,
+    "tropo_m": 3.0149315334821694,
+    "elevation_deg": 37.76481083145994
+  },
+  {
+    "index": 396,
+    "station": "7403",
+    "reference_minus_observed_m": 0.16584669379517436,
+    "tropo_m": 2.8820009726559004,
+    "elevation_deg": 39.85485191312459
+  },
+  {
+    "index": 397,
+    "station": "7403",
+    "reference_minus_observed_m": 0.18961268523707986,
+    "tropo_m": 2.7806555196497227,
+    "elevation_deg": 41.631322025125996
+  },
+  {
+    "index": 398,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3233605846762657,
+    "tropo_m": 3.528381392263915,
+    "elevation_deg": 31.508242650721918
+  },
+  {
+    "index": 399,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3276896900497377,
+    "tropo_m": 3.6622959947007807,
+    "elevation_deg": 30.221324394663306
+  },
+  {
+    "index": 400,
+    "station": "7403",
+    "reference_minus_observed_m": 0.31753363623283803,
+    "tropo_m": 4.070772138566713,
+    "elevation_deg": 26.893548826128168
+  },
+  {
+    "index": 401,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3212719284929335,
+    "tropo_m": 4.411602701872504,
+    "elevation_deg": 24.643162840277455
+  },
+  {
+    "index": 402,
+    "station": "7403",
+    "reference_minus_observed_m": 0.26465783594176173,
+    "tropo_m": 4.547116027551414,
+    "elevation_deg": 23.851490593700944
+  },
+  {
+    "index": 403,
+    "station": "7403",
+    "reference_minus_observed_m": 0.29855494829826057,
+    "tropo_m": 4.950183097933048,
+    "elevation_deg": 21.773867726692657
+  },
+  {
+    "index": 404,
+    "station": "7403",
+    "reference_minus_observed_m": 0.2941550496034324,
+    "tropo_m": 5.549519422396482,
+    "elevation_deg": 19.278138377868032
+  },
+  {
+    "index": 405,
+    "station": "7090",
+    "reference_minus_observed_m": 0.058933648047968745,
+    "tropo_m": 8.68332130693023,
+    "elevation_deg": 15.886540339785618
+  },
+  {
+    "index": 406,
+    "station": "7090",
+    "reference_minus_observed_m": 0.06649101292714477,
+    "tropo_m": 8.375910697853236,
+    "elevation_deg": 16.504270007653503
+  },
+  {
+    "index": 407,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0697936702053994,
+    "tropo_m": 7.883605999339164,
+    "elevation_deg": 17.59729336842432
+  },
+  {
+    "index": 408,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0675784305203706,
+    "tropo_m": 7.5180146821302705,
+    "elevation_deg": 18.50537895332827
+  },
+  {
+    "index": 409,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07532946788705885,
+    "tropo_m": 7.161889620641044,
+    "elevation_deg": 19.483412336581857
+  },
+  {
+    "index": 410,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07431834377348423,
+    "tropo_m": 6.863265029992413,
+    "elevation_deg": 20.386145347980246
+  },
+  {
+    "index": 411,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07941907201893628,
+    "tropo_m": 6.494180552822069,
+    "elevation_deg": 21.62407681178673
+  },
+  {
+    "index": 412,
+    "station": "7090",
+    "reference_minus_observed_m": 0.08693849574774504,
+    "tropo_m": 6.3476632097407855,
+    "elevation_deg": 22.15829330211012
+  },
+  {
+    "index": 413,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0905339028686285,
+    "tropo_m": 6.205120046795059,
+    "elevation_deg": 22.704122223963775
+  },
+  {
+    "index": 414,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09707090677693486,
+    "tropo_m": 6.097914762022287,
+    "elevation_deg": 23.132835159723193
+  },
+  {
+    "index": 415,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10208778991363943,
+    "tropo_m": 6.010298117600819,
+    "elevation_deg": 23.49555222102213
+  },
+  {
+    "index": 416,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10597061575390399,
+    "tropo_m": 5.964021825707051,
+    "elevation_deg": 23.691811713779984
+  },
+  {
+    "index": 417,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10659569152630866,
+    "tropo_m": 5.966360932623269,
+    "elevation_deg": 23.681811836246183
+  },
+  {
+    "index": 418,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10858649341389537,
+    "tropo_m": 6.004901962252989,
+    "elevation_deg": 23.518267828336107
+  },
+  {
+    "index": 419,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10922632575966418,
+    "tropo_m": 6.087600655429114,
+    "elevation_deg": 23.17494479483469
+  },
+  {
+    "index": 420,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10495864483527839,
+    "tropo_m": 6.204632153087598,
+    "elevation_deg": 22.706036996353767
+  },
+  {
+    "index": 421,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10189533676020801,
+    "tropo_m": 6.365924905058652,
+    "elevation_deg": 22.090267453597697
+  },
+  {
+    "index": 422,
+    "station": "7090",
+    "reference_minus_observed_m": 0.09998826123774052,
+    "tropo_m": 6.598150515336545,
+    "elevation_deg": 21.260399244668324
+  },
+  {
+    "index": 423,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10395391378551722,
+    "tropo_m": 6.864598462284002,
+    "elevation_deg": 20.381929496343673
+  },
+  {
+    "index": 424,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10901534580625594,
+    "tropo_m": 7.154411875107706,
+    "elevation_deg": 19.505046577151944
+  },
+  {
+    "index": 425,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11239621532149613,
+    "tropo_m": 7.601511089507248,
+    "elevation_deg": 18.289952596964586
+  },
+  {
+    "index": 426,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11039103311486542,
+    "tropo_m": 7.915388798170287,
+    "elevation_deg": 17.522471907484572
+  },
+  {
+    "index": 427,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10800612345337868,
+    "tropo_m": 8.41371609789112,
+    "elevation_deg": 16.42579512383527
+  },
+  {
+    "index": 428,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10813565063290298,
+    "tropo_m": 8.899598658613241,
+    "elevation_deg": 15.478184770547909
+  },
+  {
+    "index": 429,
+    "station": "7090",
+    "reference_minus_observed_m": 0.10804790398105979,
+    "tropo_m": 9.561872215864682,
+    "elevation_deg": 14.34499681084961
+  },
+  {
+    "index": 430,
+    "station": "7105",
+    "reference_minus_observed_m": 0.0822275448590517,
+    "tropo_m": 5.922599597438818,
+    "elevation_deg": 24.282570879522275
+  },
+  {
+    "index": 431,
+    "station": "7105",
+    "reference_minus_observed_m": 0.08265331527218223,
+    "tropo_m": 5.669863328595608,
+    "elevation_deg": 25.456850189875894
+  },
+  {
+    "index": 432,
+    "station": "7105",
+    "reference_minus_observed_m": 0.08597125648520887,
+    "tropo_m": 5.363840411698828,
+    "elevation_deg": 27.044025195961375
+  },
+  {
+    "index": 433,
+    "station": "7105",
+    "reference_minus_observed_m": 0.0888856123201549,
+    "tropo_m": 5.123732376012471,
+    "elevation_deg": 28.439620952156694
+  },
+  {
+    "index": 434,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09298670012503862,
+    "tropo_m": 4.911332293835132,
+    "elevation_deg": 29.804968706897668
+  },
+  {
+    "index": 435,
+    "station": "7105",
+    "reference_minus_observed_m": 0.09856018307618797,
+    "tropo_m": 4.71220041935365,
+    "elevation_deg": 31.215695512751466
+  },
+  {
+    "index": 436,
+    "station": "7105",
+    "reference_minus_observed_m": 0.10281796217896044,
+    "tropo_m": 4.6093993428772615,
+    "elevation_deg": 32.00044701097573
+  },
+  {
+    "index": 437,
+    "station": "7105",
+    "reference_minus_observed_m": 0.10900164465419948,
+    "tropo_m": 4.515982113429722,
+    "elevation_deg": 32.75066296014126
+  },
+  {
+    "index": 438,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11538342293351889,
+    "tropo_m": 4.443998281796257,
+    "elevation_deg": 33.35474249285801
+  },
+  {
+    "index": 439,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11700471444055438,
+    "tropo_m": 4.43719662735756,
+    "elevation_deg": 33.41305047584903
+  },
+  {
+    "index": 440,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11586687876842916,
+    "tropo_m": 4.461450743481295,
+    "elevation_deg": 33.20611586673121
+  },
+  {
+    "index": 441,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11506077297963202,
+    "tropo_m": 4.532327232076968,
+    "elevation_deg": 32.616718071271166
+  },
+  {
+    "index": 442,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11641680914908648,
+    "tropo_m": 4.619301487416852,
+    "elevation_deg": 31.92304879578286
+  },
+  {
+    "index": 443,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11777325393632054,
+    "tropo_m": 4.776718509469788,
+    "elevation_deg": 30.74352054186112
+  },
+  {
+    "index": 444,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11551381042227149,
+    "tropo_m": 4.9678665397842,
+    "elevation_deg": 29.428838804971093
+  },
+  {
+    "index": 445,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11426580906845629,
+    "tropo_m": 5.194107593755627,
+    "elevation_deg": 28.01579808726511
+  },
+  {
+    "index": 446,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11497730668634176,
+    "tropo_m": 5.4526100519621625,
+    "elevation_deg": 26.563479334802885
+  },
+  {
+    "index": 447,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11444607097655535,
+    "tropo_m": 5.7879550077930055,
+    "elevation_deg": 24.89444437143525
+  },
+  {
+    "index": 448,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11349360435269773,
+    "tropo_m": 6.135869589109744,
+    "elevation_deg": 23.37423202219699
+  },
+  {
+    "index": 449,
+    "station": "7105",
+    "reference_minus_observed_m": 0.11029621539637446,
+    "tropo_m": 6.533988171321347,
+    "elevation_deg": 21.849298738363863
+  },
+  {
+    "index": 450,
+    "station": "7105",
+    "reference_minus_observed_m": 0.10835884255357087,
+    "tropo_m": 7.143418194495997,
+    "elevation_deg": 19.866034841119472
+  },
+  {
+    "index": 451,
+    "station": "7105",
+    "reference_minus_observed_m": 0.10681197862140834,
+    "tropo_m": 7.631570392477316,
+    "elevation_deg": 18.518125441155753
+  },
+  {
+    "index": 452,
+    "station": "7941",
+    "reference_minus_observed_m": 0.012633700156584382,
+    "tropo_m": 6.05393527094031,
+    "elevation_deg": 22.451617076267205
+  },
+  {
+    "index": 453,
+    "station": "7941",
+    "reference_minus_observed_m": 0.009659391362220049,
+    "tropo_m": 6.198756966447538,
+    "elevation_deg": 21.890210797738547
+  },
+  {
+    "index": 454,
+    "station": "7941",
+    "reference_minus_observed_m": 0.011302972678095102,
+    "tropo_m": 6.353466110002366,
+    "elevation_deg": 21.320774198425315
+  },
+  {
+    "index": 455,
+    "station": "7941",
+    "reference_minus_observed_m": 0.009838934522122145,
+    "tropo_m": 6.624373827915932,
+    "elevation_deg": 20.39187117146399
+  },
+  {
+    "index": 456,
+    "station": "1884",
+    "reference_minus_observed_m": -0.05432514275889844,
+    "tropo_m": 2.515519603386581,
+    "elevation_deg": 76.69531341709657
+  },
+  {
+    "index": 457,
+    "station": "1884",
+    "reference_minus_observed_m": -0.04524760495405644,
+    "tropo_m": 2.5042961184937966,
+    "elevation_deg": 77.83173773385887
+  },
+  {
+    "index": 458,
+    "station": "1884",
+    "reference_minus_observed_m": -0.07701200968585908,
+    "tropo_m": 2.6663839824369626,
+    "elevation_deg": 66.62830250655297
+  },
+  {
+    "index": 459,
+    "station": "1884",
+    "reference_minus_observed_m": -0.07975749170873314,
+    "tropo_m": 2.7595415265124337,
+    "elevation_deg": 62.48251641499638
+  },
+  {
+    "index": 460,
+    "station": "1884",
+    "reference_minus_observed_m": -0.08053511427715421,
+    "tropo_m": 2.9146288591268767,
+    "elevation_deg": 57.090256383000835
+  },
+  {
+    "index": 461,
+    "station": "1884",
+    "reference_minus_observed_m": -0.0847097261575982,
+    "tropo_m": 3.159497152823067,
+    "elevation_deg": 50.73484063943215
+  },
+  {
+    "index": 462,
+    "station": "1884",
+    "reference_minus_observed_m": -0.09951784438453615,
+    "tropo_m": 3.4234004032314034,
+    "elevation_deg": 45.584755821294955
+  },
+  {
+    "index": 463,
+    "station": "1884",
+    "reference_minus_observed_m": -0.10600062971934676,
+    "tropo_m": 3.6633445759754735,
+    "elevation_deg": 41.85659082004817
+  },
+  {
+    "index": 464,
+    "station": "1884",
+    "reference_minus_observed_m": -0.10551625303924084,
+    "tropo_m": 3.996484142977501,
+    "elevation_deg": 37.6854154754878
+  },
+  {
+    "index": 465,
+    "station": "1884",
+    "reference_minus_observed_m": -0.11331703537143767,
+    "tropo_m": 4.409269872346364,
+    "elevation_deg": 33.62122408952372
+  },
+  {
+    "index": 466,
+    "station": "1884",
+    "reference_minus_observed_m": -0.11810756591148674,
+    "tropo_m": 4.715574983926398,
+    "elevation_deg": 31.160479601001793
+  },
+  {
+    "index": 467,
+    "station": "1884",
+    "reference_minus_observed_m": -0.11912871431559324,
+    "tropo_m": 5.178318572785386,
+    "elevation_deg": 28.08332812438635
+  },
+  {
+    "index": 468,
+    "station": "1884",
+    "reference_minus_observed_m": -0.1255192174576223,
+    "tropo_m": 5.617040275320859,
+    "elevation_deg": 25.69400694695684
+  },
+  {
+    "index": 469,
+    "station": "1884",
+    "reference_minus_observed_m": -0.13397207343950868,
+    "tropo_m": 6.151372501094176,
+    "elevation_deg": 23.290468276149802
+  },
+  {
+    "index": 470,
+    "station": "1884",
+    "reference_minus_observed_m": -0.1412274728063494,
+    "tropo_m": 6.759919513288702,
+    "elevation_deg": 21.052159186210194
+  },
+  {
+    "index": 471,
+    "station": "1884",
+    "reference_minus_observed_m": -0.14055275451391935,
+    "tropo_m": 7.374291513163696,
+    "elevation_deg": 19.19002557384274
+  },
+  {
+    "index": 472,
+    "station": "1884",
+    "reference_minus_observed_m": -0.14127465710043907,
+    "tropo_m": 8.0872622476954,
+    "elevation_deg": 17.400148571908886
+  },
+  {
+    "index": 473,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06001165462657809,
+    "tropo_m": 6.300205769129443,
+    "elevation_deg": 21.515159839660424
+  },
+  {
+    "index": 474,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06147534539923072,
+    "tropo_m": 6.02652781699028,
+    "elevation_deg": 22.562953710964017
+  },
+  {
+    "index": 475,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06383498781360686,
+    "tropo_m": 5.594276924128608,
+    "elevation_deg": 24.445054676894717
+  },
+  {
+    "index": 476,
+    "station": "7941",
+    "reference_minus_observed_m": 0.06335261929780245,
+    "tropo_m": 5.263990856628851,
+    "elevation_deg": 26.11318793918717
+  },
+  {
+    "index": 477,
+    "station": "7941",
+    "reference_minus_observed_m": 0.05941540701314807,
+    "tropo_m": 4.813062918888524,
+    "elevation_deg": 28.808397857089773
+  },
+  {
+    "index": 478,
+    "station": "7941",
+    "reference_minus_observed_m": 0.057161588687449694,
+    "tropo_m": 4.600529973049397,
+    "elevation_deg": 30.289811295803798
+  },
+  {
+    "index": 479,
+    "station": "7941",
+    "reference_minus_observed_m": 0.05619250796735287,
+    "tropo_m": 4.192057071028777,
+    "elevation_deg": 33.64005795033931
+  },
+  {
+    "index": 480,
+    "station": "7941",
+    "reference_minus_observed_m": 0.05346763553097844,
+    "tropo_m": 4.109226541771726,
+    "elevation_deg": 34.418187376234684
+  },
+  {
+    "index": 481,
+    "station": "7810",
+    "reference_minus_observed_m": 0.05057039391249418,
+    "tropo_m": 5.896566925421126,
+    "elevation_deg": 21.973691970158626
+  },
+  {
+    "index": 482,
+    "station": "7810",
+    "reference_minus_observed_m": 0.04454739182256162,
+    "tropo_m": 5.494386637245441,
+    "elevation_deg": 23.704945519345785
+  },
+  {
+    "index": 483,
+    "station": "7810",
+    "reference_minus_observed_m": 0.04232116788625717,
+    "tropo_m": 5.006432475934579,
+    "elevation_deg": 26.21694952277973
+  },
+  {
+    "index": 484,
+    "station": "7941",
+    "reference_minus_observed_m": 0.039944087620824575,
+    "tropo_m": 3.6232446489144263,
+    "elevation_deg": 39.91056000042724
+  },
+  {
+    "index": 485,
+    "station": "7810",
+    "reference_minus_observed_m": 0.038909585447981954,
+    "tropo_m": 4.6616176131894616,
+    "elevation_deg": 28.34897858357128
+  },
+  {
+    "index": 486,
+    "station": "7941",
+    "reference_minus_observed_m": 0.03794635948725045,
+    "tropo_m": 3.5338249398608976,
+    "elevation_deg": 41.141532947850436
+  },
+  {
+    "index": 487,
+    "station": "7941",
+    "reference_minus_observed_m": 0.03101308853365481,
+    "tropo_m": 3.441118672077862,
+    "elevation_deg": 42.512027125647656
+  },
+  {
+    "index": 488,
+    "station": "7810",
+    "reference_minus_observed_m": 0.027453622315078974,
+    "tropo_m": 4.054282313074848,
+    "elevation_deg": 33.14015114977103
+  },
+  {
+    "index": 489,
+    "station": "7941",
+    "reference_minus_observed_m": 0.02573541388846934,
+    "tropo_m": 3.393074562110762,
+    "elevation_deg": 43.26419839990197
+  },
+  {
+    "index": 490,
+    "station": "7810",
+    "reference_minus_observed_m": 0.02166858804412186,
+    "tropo_m": 3.8185796740421214,
+    "elevation_deg": 35.49981769902281
+  },
+  {
+    "index": 491,
+    "station": "7810",
+    "reference_minus_observed_m": 0.02080442407168448,
+    "tropo_m": 3.5396800997061106,
+    "elevation_deg": 38.81250447085354
+  },
+  {
+    "index": 492,
+    "station": "7941",
+    "reference_minus_observed_m": 0.024035837966948748,
+    "tropo_m": 3.3799488825146344,
+    "elevation_deg": 43.47493085735404
+  },
+  {
+    "index": 493,
+    "station": "7941",
+    "reference_minus_observed_m": 0.023147979285568,
+    "tropo_m": 3.40475556045547,
+    "elevation_deg": 43.07843145140832
+  },
+  {
+    "index": 494,
+    "station": "7810",
+    "reference_minus_observed_m": 0.019596320344135165,
+    "tropo_m": 3.23740314649415,
+    "elevation_deg": 43.28628629367613
+  },
+  {
+    "index": 495,
+    "station": "7941",
+    "reference_minus_observed_m": 0.022715640952810645,
+    "tropo_m": 3.4503209656941847,
+    "elevation_deg": 42.37124374354762
+  },
+  {
+    "index": 496,
+    "station": "7810",
+    "reference_minus_observed_m": 0.016569537576287985,
+    "tropo_m": 3.0109966555626206,
+    "elevation_deg": 47.51538712953865
+  },
+  {
+    "index": 497,
+    "station": "7810",
+    "reference_minus_observed_m": 0.010400493047200143,
+    "tropo_m": 2.7960537150410154,
+    "elevation_deg": 52.598246271262724
+  },
+  {
+    "index": 498,
+    "station": "7941",
+    "reference_minus_observed_m": 0.01648635184392333,
+    "tropo_m": 3.5800198190129446,
+    "elevation_deg": 40.4949341845177
+  },
+  {
+    "index": 499,
+    "station": "7810",
+    "reference_minus_observed_m": 0.003040619660168886,
+    "tropo_m": 2.5954180290089344,
+    "elevation_deg": 58.87435834049286
+  },
+  {
+    "index": 500,
+    "station": "7941",
+    "reference_minus_observed_m": 0.01415179600007832,
+    "tropo_m": 3.775118046259804,
+    "elevation_deg": 37.99689333544893
+  },
+  {
+    "index": 501,
+    "station": "7810",
+    "reference_minus_observed_m": -0.0033637250307947397,
+    "tropo_m": 2.4589726861038494,
+    "elevation_deg": 64.64756375523962
+  },
+  {
+    "index": 502,
+    "station": "7941",
+    "reference_minus_observed_m": 0.010494758374989033,
+    "tropo_m": 3.8830537006351378,
+    "elevation_deg": 36.754926891952685
+  },
+  {
+    "index": 503,
+    "station": "7941",
+    "reference_minus_observed_m": 0.007462342968210578,
+    "tropo_m": 4.066534123003614,
+    "elevation_deg": 34.83419932488795
+  },
+  {
+    "index": 504,
+    "station": "7810",
+    "reference_minus_observed_m": -0.009523226995952427,
+    "tropo_m": 2.3458268662712394,
+    "elevation_deg": 71.33512457953543
+  },
+  {
+    "index": 505,
+    "station": "7941",
+    "reference_minus_observed_m": 0.004280336434021592,
+    "tropo_m": 4.302186401678513,
+    "elevation_deg": 32.661339923187
+  },
+  {
+    "index": 506,
+    "station": "7810",
+    "reference_minus_observed_m": -0.015871066018007696,
+    "tropo_m": 2.283404690512651,
+    "elevation_deg": 76.74922333998161
+  },
+  {
+    "index": 507,
+    "station": "7941",
+    "reference_minus_observed_m": 0.004200498573482037,
+    "tropo_m": 4.675918160168397,
+    "elevation_deg": 29.746073096118657
+  },
+  {
+    "index": 508,
+    "station": "7941",
+    "reference_minus_observed_m": 0.0026826371904462576,
+    "tropo_m": 4.993872936197242,
+    "elevation_deg": 27.66106669247594
+  },
+  {
+    "index": 509,
+    "station": "7941",
+    "reference_minus_observed_m": 0.005653629312291741,
+    "tropo_m": 5.200684520894743,
+    "elevation_deg": 26.459433788814152
+  },
+  {
+    "index": 510,
+    "station": "7810",
+    "reference_minus_observed_m": -0.029190423199906945,
+    "tropo_m": 2.3270142811456713,
+    "elevation_deg": 72.76291578514011
+  },
+  {
+    "index": 511,
+    "station": "1884",
+    "reference_minus_observed_m": -0.10939750075340271,
+    "tropo_m": 7.693783395613503,
+    "elevation_deg": 18.35891438919449
+  },
+  {
+    "index": 512,
+    "station": "7810",
+    "reference_minus_observed_m": -0.028305140091106296,
+    "tropo_m": 2.424956131143775,
+    "elevation_deg": 66.40613729054044
+  },
+  {
+    "index": 513,
+    "station": "1884",
+    "reference_minus_observed_m": -0.11041579535230994,
+    "tropo_m": 7.331450461846594,
+    "elevation_deg": 19.323622582428044
+  },
+  {
+    "index": 514,
+    "station": "1884",
+    "reference_minus_observed_m": -0.10144376615062356,
+    "tropo_m": 7.181190533018036,
+    "elevation_deg": 19.753737109009762
+  },
+  {
+    "index": 515,
+    "station": "7810",
+    "reference_minus_observed_m": -0.029620369896292686,
+    "tropo_m": 2.5587643513323632,
+    "elevation_deg": 60.26620189840282
+  },
+  {
+    "index": 516,
+    "station": "7810",
+    "reference_minus_observed_m": -0.030001016217283905,
+    "tropo_m": 2.751085778916832,
+    "elevation_deg": 53.84567388191524
+  },
+  {
+    "index": 517,
+    "station": "7810",
+    "reference_minus_observed_m": -0.03023208468221128,
+    "tropo_m": 2.9685854938232197,
+    "elevation_deg": 48.42102293698902
+  },
+  {
+    "index": 518,
+    "station": "7810",
+    "reference_minus_observed_m": -0.029301173985004425,
+    "tropo_m": 3.198530044299015,
+    "elevation_deg": 43.949186534431234
+  },
+  {
+    "index": 519,
+    "station": "7810",
+    "reference_minus_observed_m": -0.026802315842360258,
+    "tropo_m": 3.461455743353889,
+    "elevation_deg": 39.86830826493347
+  },
+  {
+    "index": 520,
+    "station": "7810",
+    "reference_minus_observed_m": -0.0264901933260262,
+    "tropo_m": 3.7463050798943214,
+    "elevation_deg": 36.29789690750978
+  },
+  {
+    "index": 521,
+    "station": "7810",
+    "reference_minus_observed_m": -0.018813041504472494,
+    "tropo_m": 4.0958734706624185,
+    "elevation_deg": 32.75801517473822
+  },
+  {
+    "index": 522,
+    "station": "7810",
+    "reference_minus_observed_m": -0.020838593365624547,
+    "tropo_m": 4.59477506121558,
+    "elevation_deg": 28.80448788179708
+  },
+  {
+    "index": 523,
+    "station": "7810",
+    "reference_minus_observed_m": -0.016434120014309883,
+    "tropo_m": 4.893560514271236,
+    "elevation_deg": 26.8776028517832
+  },
+  {
+    "index": 524,
+    "station": "7810",
+    "reference_minus_observed_m": -0.019886513706296682,
+    "tropo_m": 5.222748556611741,
+    "elevation_deg": 25.03942503535837
+  },
+  {
+    "index": 525,
+    "station": "7090",
+    "reference_minus_observed_m": 0.022509068716317415,
+    "tropo_m": 5.441040736142719,
+    "elevation_deg": 26.150622121820156
+  },
+  {
+    "index": 526,
+    "station": "7090",
+    "reference_minus_observed_m": 0.016920236637815833,
+    "tropo_m": 5.537947685786248,
+    "elevation_deg": 25.653354386512575
+  },
+  {
+    "index": 527,
+    "station": "7090",
+    "reference_minus_observed_m": 0.017692276509478688,
+    "tropo_m": 5.625363980932222,
+    "elevation_deg": 25.22108458412749
+  },
+  {
+    "index": 528,
+    "station": "7090",
+    "reference_minus_observed_m": 0.013593900250270963,
+    "tropo_m": 5.825682209810016,
+    "elevation_deg": 24.284451465097987
+  },
+  {
+    "index": 529,
+    "station": "7090",
+    "reference_minus_observed_m": 0.009013476315885782,
+    "tropo_m": 6.020155917817981,
+    "elevation_deg": 23.440265775805962
+  },
+  {
+    "index": 530,
+    "station": "7090",
+    "reference_minus_observed_m": 0.009855637326836586,
+    "tropo_m": 6.2335581192197616,
+    "elevation_deg": 22.579666761202436
+  },
+  {
+    "index": 531,
+    "station": "7090",
+    "reference_minus_observed_m": 0.009675797773525119,
+    "tropo_m": 6.567250248262248,
+    "elevation_deg": 21.35677038347348
+  },
+  {
+    "index": 532,
+    "station": "7090",
+    "reference_minus_observed_m": 0.01123483944684267,
+    "tropo_m": 6.920178083808629,
+    "elevation_deg": 20.197812174741525
+  },
+  {
+    "index": 533,
+    "station": "7090",
+    "reference_minus_observed_m": 0.013103145640343428,
+    "tropo_m": 7.276916751125426,
+    "elevation_deg": 19.147033793233916
+  },
+  {
+    "index": 534,
+    "station": "7090",
+    "reference_minus_observed_m": 0.010725914500653744,
+    "tropo_m": 7.784398113607087,
+    "elevation_deg": 17.82598643828604
+  },
+  {
+    "index": 535,
+    "station": "7090",
+    "reference_minus_observed_m": 0.01288279751315713,
+    "tropo_m": 8.234718213698006,
+    "elevation_deg": 16.7953871383109
+  },
+  {
+    "index": 536,
+    "station": "7090",
+    "reference_minus_observed_m": 0.014797205105423927,
+    "tropo_m": 8.832657173113393,
+    "elevation_deg": 15.594302330112082
+  },
+  {
+    "index": 537,
+    "station": "7090",
+    "reference_minus_observed_m": 0.017874266020953655,
+    "tropo_m": 9.54297040396166,
+    "elevation_deg": 14.367478279759268
+  },
+  {
+    "index": 538,
+    "station": "7090",
+    "reference_minus_observed_m": 0.020341162104159594,
+    "tropo_m": 10.347534265981988,
+    "elevation_deg": 13.184191174264681
+  },
+  {
+    "index": 539,
+    "station": "7090",
+    "reference_minus_observed_m": 0.024626371916383505,
+    "tropo_m": 11.22804047396701,
+    "elevation_deg": 12.084768297876128
+  },
+  {
+    "index": 540,
+    "station": "7090",
+    "reference_minus_observed_m": 0.029810522217303514,
+    "tropo_m": 12.060503510645775,
+    "elevation_deg": 11.192754154575896
+  },
+  {
+    "index": 541,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07239870121702552,
+    "tropo_m": 5.869759850766798,
+    "elevation_deg": 24.059664977194696
+  },
+  {
+    "index": 542,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0703905785921961,
+    "tropo_m": 5.695906723309504,
+    "elevation_deg": 24.85399830688402
+  },
+  {
+    "index": 543,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0748996117617935,
+    "tropo_m": 5.500921654891268,
+    "elevation_deg": 25.810977263288578
+  },
+  {
+    "index": 544,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07393044512718916,
+    "tropo_m": 5.347864622907075,
+    "elevation_deg": 26.61671098847502
+  },
+  {
+    "index": 545,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07255217130295932,
+    "tropo_m": 5.231543572252619,
+    "elevation_deg": 27.264493514268633
+  },
+  {
+    "index": 546,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07012800849042833,
+    "tropo_m": 5.151268701862309,
+    "elevation_deg": 27.73082673974887
+  },
+  {
+    "index": 547,
+    "station": "7090",
+    "reference_minus_observed_m": 0.07047547120600939,
+    "tropo_m": 5.117148212183617,
+    "elevation_deg": 27.934067592391173
+  },
+  {
+    "index": 548,
+    "station": "7090",
+    "reference_minus_observed_m": 0.0627025873400271,
+    "tropo_m": 5.1169202810603025,
+    "elevation_deg": 27.935435634416386
+  },
+  {
+    "index": 549,
+    "station": "7090",
+    "reference_minus_observed_m": 0.06297729071229696,
+    "tropo_m": 5.144099288085846,
+    "elevation_deg": 27.77327783959054
+  },
+  {
+    "index": 550,
+    "station": "7090",
+    "reference_minus_observed_m": 0.056093523278832436,
+    "tropo_m": 5.212843609294979,
+    "elevation_deg": 27.371674710211845
+  },
+  {
+    "index": 551,
+    "station": "7090",
+    "reference_minus_observed_m": 0.056721128756180406,
+    "tropo_m": 5.338219940815339,
+    "elevation_deg": 26.669216055567617
+  },
+  {
+    "index": 552,
+    "station": "7090",
+    "reference_minus_observed_m": 0.05348969576880336,
+    "tropo_m": 5.462669634657994,
+    "elevation_deg": 26.007626242046918
+  },
+  {
+    "index": 553,
+    "station": "7090",
+    "reference_minus_observed_m": 0.05292910523712635,
+    "tropo_m": 5.636051546475226,
+    "elevation_deg": 25.139975914230092
+  },
+  {
+    "index": 554,
+    "station": "7090",
+    "reference_minus_observed_m": 0.04915504436939955,
+    "tropo_m": 5.957837755079284,
+    "elevation_deg": 23.676581957459778
+  },
+  {
+    "index": 555,
+    "station": "7090",
+    "reference_minus_observed_m": 0.050258566392585635,
+    "tropo_m": 6.192846107826098,
+    "elevation_deg": 22.712330429513543
+  },
+  {
+    "index": 556,
+    "station": "7090",
+    "reference_minus_observed_m": 0.048169535817578435,
+    "tropo_m": 6.5123004965136575,
+    "elevation_deg": 21.52172508502632
+  },
+  {
+    "index": 557,
+    "station": "7090",
+    "reference_minus_observed_m": 0.05208210553973913,
+    "tropo_m": 6.882703595625073,
+    "elevation_deg": 20.288782628845404
+  },
+  {
+    "index": 558,
+    "station": "7090",
+    "reference_minus_observed_m": 0.05317176738753915,
+    "tropo_m": 7.294621342311483,
+    "elevation_deg": 19.07297079799161
+  },
+  {
+    "index": 559,
+    "station": "7090",
+    "reference_minus_observed_m": 0.05029479321092367,
+    "tropo_m": 7.735597449500796,
+    "elevation_deg": 17.921723694819548
+  },
+  {
+    "index": 560,
+    "station": "7090",
+    "reference_minus_observed_m": 0.05195662775076926,
+    "tropo_m": 8.278878343298004,
+    "elevation_deg": 16.678482719905745
+  },
+  {
+    "index": 561,
+    "station": "7090",
+    "reference_minus_observed_m": 0.050998300313949585,
+    "tropo_m": 9.73901171462954,
+    "elevation_deg": 14.041534524029307
+  },
+  {
+    "index": 562,
+    "station": "7090",
+    "reference_minus_observed_m": 0.053169779013842344,
+    "tropo_m": 10.4477801460669,
+    "elevation_deg": 13.03121446295914
+  },
+  {
+    "index": 563,
+    "station": "7090",
+    "reference_minus_observed_m": 0.052184517960995436,
+    "tropo_m": 11.589044957425841,
+    "elevation_deg": 11.66506438383708
+  },
+  {
+    "index": 564,
+    "station": "7090",
+    "reference_minus_observed_m": 0.052254094276577234,
+    "tropo_m": 12.146628708340607,
+    "elevation_deg": 11.090644619620946
+  },
+  {
+    "index": 565,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3546063902322203,
+    "tropo_m": 4.3556634742020774,
+    "elevation_deg": 24.98214129220726
+  },
+  {
+    "index": 566,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3661794906947762,
+    "tropo_m": 4.1354814356688205,
+    "elevation_deg": 26.430163485004776
+  },
+  {
+    "index": 567,
+    "station": "7403",
+    "reference_minus_observed_m": 0.37463687639683485,
+    "tropo_m": 3.9729290399125863,
+    "elevation_deg": 27.614954808371586
+  },
+  {
+    "index": 568,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3789275265298784,
+    "tropo_m": 3.6306106098559328,
+    "elevation_deg": 30.509686251721856
+  },
+  {
+    "index": 569,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3862916580401361,
+    "tropo_m": 3.499928441572619,
+    "elevation_deg": 31.790053997786472
+  },
+  {
+    "index": 570,
+    "station": "7403",
+    "reference_minus_observed_m": 0.41069734399206936,
+    "tropo_m": 3.1326595071826615,
+    "elevation_deg": 36.09046042104387
+  },
+  {
+    "index": 571,
+    "station": "7403",
+    "reference_minus_observed_m": 0.4204852634575218,
+    "tropo_m": 2.9962382903372555,
+    "elevation_deg": 38.02889155475228
+  },
+  {
+    "index": 572,
+    "station": "7403",
+    "reference_minus_observed_m": 0.426604179199785,
+    "tropo_m": 2.892074941589856,
+    "elevation_deg": 39.67123039571116
+  },
+  {
+    "index": 573,
+    "station": "7403",
+    "reference_minus_observed_m": 0.41921099252067506,
+    "tropo_m": 2.857912476540365,
+    "elevation_deg": 40.24488812625266
+  },
+  {
+    "index": 574,
+    "station": "7403",
+    "reference_minus_observed_m": 0.41153555596247315,
+    "tropo_m": 2.803029362031789,
+    "elevation_deg": 41.20657245091982
+  },
+  {
+    "index": 575,
+    "station": "7403",
+    "reference_minus_observed_m": 0.41581100039184093,
+    "tropo_m": 2.8365629948070206,
+    "elevation_deg": 40.6129316525698
+  },
+  {
+    "index": 576,
+    "station": "7403",
+    "reference_minus_observed_m": 0.3987077255733311,
+    "tropo_m": 2.877071409185064,
+    "elevation_deg": 39.92090608775872
+  },
+  {
+    "index": 577,
+    "station": "7403",
+    "reference_minus_observed_m": 0.34370692051015794,
+    "tropo_m": 3.1270515276474677,
+    "elevation_deg": 36.16590233242452
+  },
+  {
+    "index": 578,
+    "station": "7403",
+    "reference_minus_observed_m": 0.34252968640066683,
+    "tropo_m": 3.24662464841989,
+    "elevation_deg": 34.62777135102567
+  },
+  {
+    "index": 579,
+    "station": "7403",
+    "reference_minus_observed_m": 0.31934386282227933,
+    "tropo_m": 3.4646437441035127,
+    "elevation_deg": 32.15545053730412
+  },
+  {
+    "index": 580,
+    "station": "7403",
+    "reference_minus_observed_m": 0.2992275811266154,
+    "tropo_m": 3.6523981523663,
+    "elevation_deg": 30.306669939850735
+  },
+  {
+    "index": 581,
+    "station": "7403",
+    "reference_minus_observed_m": 0.28110658191144466,
+    "tropo_m": 3.83755418569055,
+    "elevation_deg": 28.688838693958033
+  },
+  {
+    "index": 582,
+    "station": "7403",
+    "reference_minus_observed_m": 0.2703568146098405,
+    "tropo_m": 4.064757581839013,
+    "elevation_deg": 26.932540883589958
+  },
+  {
+    "index": 583,
+    "station": "7403",
+    "reference_minus_observed_m": 0.23571757273748517,
+    "tropo_m": 4.6115493094055555,
+    "elevation_deg": 23.489926363207363
+  },
+  {
+    "index": 584,
+    "station": "7403",
+    "reference_minus_observed_m": 0.21454543946310878,
+    "tropo_m": 4.933646863912742,
+    "elevation_deg": 21.849721064055103
+  },
+  {
+    "index": 585,
+    "station": "7403",
+    "reference_minus_observed_m": 0.20515621779486537,
+    "tropo_m": 5.33765723863298,
+    "elevation_deg": 20.091130149587208
+  },
+  {
+    "index": 586,
+    "station": "7839",
+    "reference_minus_observed_m": 0.046759205404669046,
+    "tropo_m": 7.7081081519405235,
+    "elevation_deg": 17.345812923726704
+  },
+  {
+    "index": 587,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05191384837962687,
+    "tropo_m": 7.408581996478233,
+    "elevation_deg": 18.090329946777835
+  },
+  {
+    "index": 588,
+    "station": "7839",
+    "reference_minus_observed_m": 0.0518553527072072,
+    "tropo_m": 6.980928717018808,
+    "elevation_deg": 19.26911654424871
+  },
+  {
+    "index": 589,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05299321608617902,
+    "tropo_m": 6.692615815922489,
+    "elevation_deg": 20.153358012012475
+  },
+  {
+    "index": 590,
+    "station": "7839",
+    "reference_minus_observed_m": 0.05518323043361306,
+    "tropo_m": 6.437298403902183,
+    "elevation_deg": 21.006557535143408
+  },
+  {
+    "index": 591,
+    "station": "7839",
+    "reference_minus_observed_m": 0.06491728872060776,
+    "tropo_m": 6.1771701115089535,
+    "elevation_deg": 21.953350431409735
+  },
+  {
+    "index": 592,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07063718279823661,
+    "tropo_m": 6.021693551115996,
+    "elevation_deg": 22.5612284829674
+  },
+  {
+    "index": 593,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07466102577745914,
+    "tropo_m": 5.916709382885965,
+    "elevation_deg": 22.991206331805884
+  },
+  {
+    "index": 594,
+    "station": "7839",
+    "reference_minus_observed_m": 0.07758499355986714,
+    "tropo_m": 5.823879442669178,
+    "elevation_deg": 23.385391011161687
+  },
+  {
+    "index": 595,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08031945931725204,
+    "tropo_m": 5.771549801399868,
+    "elevation_deg": 23.61363813254539
+  },
+  {
+    "index": 596,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08316323673352599,
+    "tropo_m": 5.762454473088855,
+    "elevation_deg": 23.653704202286026
+  },
+  {
+    "index": 597,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08578708115965128,
+    "tropo_m": 5.7970686367785955,
+    "elevation_deg": 23.5015564145343
+  },
+  {
+    "index": 598,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08799562137573957,
+    "tropo_m": 5.858134203309109,
+    "elevation_deg": 23.237995628303185
+  },
+  {
+    "index": 599,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08957443735562265,
+    "tropo_m": 5.932194140729159,
+    "elevation_deg": 22.926274800344693
+  },
+  {
+    "index": 600,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09038017317652702,
+    "tropo_m": 6.159840963383807,
+    "elevation_deg": 22.01877392256203
+  },
+  {
+    "index": 601,
+    "station": "7839",
+    "reference_minus_observed_m": 0.08950221887789667,
+    "tropo_m": 6.347040928289246,
+    "elevation_deg": 21.324857691659815
+  },
+  {
+    "index": 602,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09038252243772149,
+    "tropo_m": 6.572236785970605,
+    "elevation_deg": 20.545941946486415
+  },
+  {
+    "index": 603,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09109214204363525,
+    "tropo_m": 6.852110373173806,
+    "elevation_deg": 19.653482485307897
+  },
+  {
+    "index": 604,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09375452902168036,
+    "tropo_m": 7.155305166751388,
+    "elevation_deg": 18.769557653862012
+  },
+  {
+    "index": 605,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09785197605378926,
+    "tropo_m": 7.63142292643224,
+    "elevation_deg": 17.529471516055803
+  },
+  {
+    "index": 606,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09662294900044799,
+    "tropo_m": 8.044234990115525,
+    "elevation_deg": 16.577428051582448
+  },
+  {
+    "index": 607,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09483097004704177,
+    "tropo_m": 8.574268851078383,
+    "elevation_deg": 15.493327590130448
+  },
+  {
+    "index": 608,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09383953060023487,
+    "tropo_m": 9.153546855352058,
+    "elevation_deg": 14.455193762933316
+  },
+  {
+    "index": 609,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09509278926998377,
+    "tropo_m": 9.868447617575193,
+    "elevation_deg": 13.344389319948803
+  },
+  {
+    "index": 610,
+    "station": "7839",
+    "reference_minus_observed_m": 0.09555155131965876,
+    "tropo_m": 10.433118563290645,
+    "elevation_deg": 12.575407948083175
+  },
+  {
+    "index": 611,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11719605652615428,
+    "tropo_m": 8.265038241690247,
+    "elevation_deg": 16.659887103080678
+  },
+  {
+    "index": 612,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11903796903789043,
+    "tropo_m": 8.215314756392846,
+    "elevation_deg": 16.76664326491759
+  },
+  {
+    "index": 613,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12118464359082282,
+    "tropo_m": 8.167883627491673,
+    "elevation_deg": 16.86972912592566
+  },
+  {
+    "index": 614,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12269100872799754,
+    "tropo_m": 8.165947876714778,
+    "elevation_deg": 16.87396253351804
+  },
+  {
+    "index": 615,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12073925719596446,
+    "tropo_m": 8.20832769938364,
+    "elevation_deg": 16.781751491668928
+  },
+  {
+    "index": 616,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12723229732364416,
+    "tropo_m": 8.25531187139418,
+    "elevation_deg": 16.68066513511547
+  },
+  {
+    "index": 617,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12074959767051041,
+    "tropo_m": 8.464076353924291,
+    "elevation_deg": 16.245499172083782
+  },
+  {
+    "index": 618,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11890819598920643,
+    "tropo_m": 8.55055493885752,
+    "elevation_deg": 16.071642564582653
+  },
+  {
+    "index": 619,
+    "station": "7090",
+    "reference_minus_observed_m": 0.13117734109982848,
+    "tropo_m": 8.737492108051148,
+    "elevation_deg": 15.70790026555067
+  },
+  {
+    "index": 620,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12612697668373585,
+    "tropo_m": 9.19640707764709,
+    "elevation_deg": 14.879100687557273
+  },
+  {
+    "index": 621,
+    "station": "7090",
+    "reference_minus_observed_m": 0.12610215577296913,
+    "tropo_m": 9.334517271729915,
+    "elevation_deg": 14.64594702606314
+  },
+  {
+    "index": 622,
+    "station": "7090",
+    "reference_minus_observed_m": 0.11887234495952725,
+    "tropo_m": 10.015020415667571,
+    "elevation_deg": 13.592422229056496
+  },
+  {
+    "index": 623,
+    "station": "7403",
+    "reference_minus_observed_m": 0.19968107505701482,
+    "tropo_m": 2.2492176354944897,
+    "elevation_deg": 55.38959086464554
+  },
+  {
+    "index": 624,
+    "station": "7403",
+    "reference_minus_observed_m": 0.22573365177959204,
+    "tropo_m": 2.3995665964034973,
+    "elevation_deg": 50.46865419215987
+  },
+  {
+    "index": 625,
+    "station": "7403",
+    "reference_minus_observed_m": 0.22858476708643138,
+    "tropo_m": 2.646617819419752,
+    "elevation_deg": 44.344977523349755
+  },
+  {
+    "index": 626,
+    "station": "7403",
+    "reference_minus_observed_m": 0.2385891096200794,
+    "tropo_m": 2.7692585801798466,
+    "elevation_deg": 41.90265048004579
+  },
+  {
+    "index": 627,
+    "station": "1893",
+    "reference_minus_observed_m": 0.06389929377473891,
+    "tropo_m": 5.458023062739607,
+    "elevation_deg": 26.370753317986157
+  },
+  {
+    "index": 628,
+    "station": "1893",
+    "reference_minus_observed_m": 0.11171308509074152,
+    "tropo_m": 5.213664674752529,
+    "elevation_deg": 27.72634300196641
+  },
+  {
+    "index": 629,
+    "station": "1893",
+    "reference_minus_observed_m": 0.09004753362387419,
+    "tropo_m": 4.744668139211243,
+    "elevation_deg": 30.779536291324646
+  },
+  {
+    "index": 630,
+    "station": "1893",
+    "reference_minus_observed_m": 0.06978187244385481,
+    "tropo_m": 4.36955449951367,
+    "elevation_deg": 33.78401690784716
+  },
+  {
+    "index": 631,
+    "station": "1893",
+    "reference_minus_observed_m": 0.05920439353212714,
+    "tropo_m": 4.065468422278381,
+    "elevation_deg": 36.72508173846457
+  },
+  {
+    "index": 632,
+    "station": "1893",
+    "reference_minus_observed_m": 0.06032452965155244,
+    "tropo_m": 3.625463115340516,
+    "elevation_deg": 42.1461496468535
+  },
+  {
+    "index": 633,
+    "station": "1893",
+    "reference_minus_observed_m": -0.02432641154155135,
+    "tropo_m": 3.5686710468740817,
+    "elevation_deg": 42.981408759836924
+  },
+  {
+    "index": 634,
+    "station": "1893",
+    "reference_minus_observed_m": -0.2652242628391832,
+    "tropo_m": 2.9048321053030195,
+    "elevation_deg": 56.96291476292471
+  },
+  {
+    "index": 635,
+    "station": "7941",
+    "reference_minus_observed_m": 0.050889245700091124,
+    "tropo_m": 3.1484747740308787,
+    "elevation_deg": 47.483287419882444
+  },
+  {
+    "index": 636,
+    "station": "7941",
+    "reference_minus_observed_m": 0.041557818884029984,
+    "tropo_m": 2.9456671942948485,
+    "elevation_deg": 52.004162103018245
+  },
+  {
+    "index": 637,
+    "station": "7810",
+    "reference_minus_observed_m": 0.04101543594151735,
+    "tropo_m": 5.885275453259064,
+    "elevation_deg": 21.96644186991862
+  },
+  {
+    "index": 638,
+    "station": "7941",
+    "reference_minus_observed_m": 0.039024915313348174,
+    "tropo_m": 2.840998121977069,
+    "elevation_deg": 54.805508639221685
+  },
+  {
+    "index": 639,
+    "station": "7810",
+    "reference_minus_observed_m": 0.03783526155166328,
+    "tropo_m": 5.589997648087348,
+    "elevation_deg": 23.213322674127177
+  },
+  {
+    "index": 640,
+    "station": "7810",
+    "reference_minus_observed_m": 0.03219693130813539,
+    "tropo_m": 5.187894102531877,
+    "elevation_deg": 25.161123188252795
+  },
+  {
+    "index": 641,
+    "station": "7810",
+    "reference_minus_observed_m": 0.0208774886559695,
+    "tropo_m": 3.551808556322258,
+    "elevation_deg": 38.55239833497807
+  },
+  {
+    "index": 642,
+    "station": "7810",
+    "reference_minus_observed_m": 0.015462989453226328,
+    "tropo_m": 3.3588372701237295,
+    "elevation_deg": 41.24310885671696
+  },
+  {
+    "index": 643,
+    "station": "7810",
+    "reference_minus_observed_m": 0.013155435211956501,
+    "tropo_m": 3.1350116902721465,
+    "elevation_deg": 44.95732622459266
+  },
+  {
+    "index": 644,
+    "station": "7810",
+    "reference_minus_observed_m": 0.011210278258658946,
+    "tropo_m": 2.934208534546986,
+    "elevation_deg": 49.03980331967069
+  },
+  {
+    "index": 645,
+    "station": "7810",
+    "reference_minus_observed_m": 0.010760542005300522,
+    "tropo_m": 2.7688645301175177,
+    "elevation_deg": 53.173029331148896
+  },
+  {
+    "index": 646,
+    "station": "7810",
+    "reference_minus_observed_m": 0.004583333968184888,
+    "tropo_m": 2.6329339674011205,
+    "elevation_deg": 57.34441244322964
+  },
+  {
+    "index": 647,
+    "station": "7810",
+    "reference_minus_observed_m": -0.004086314584128559,
+    "tropo_m": 2.539075407211822,
+    "elevation_deg": 60.82777404153089
+  },
+  {
+    "index": 648,
+    "station": "7810",
+    "reference_minus_observed_m": -0.007731311488896608,
+    "tropo_m": 2.496062008200881,
+    "elevation_deg": 62.654647742962325
+  },
+  {
+    "index": 649,
+    "station": "7810",
+    "reference_minus_observed_m": -0.00851146609056741,
+    "tropo_m": 2.4824964715180413,
+    "elevation_deg": 63.26843524449937
+  },
+  {
+    "index": 650,
+    "station": "7810",
+    "reference_minus_observed_m": -0.016265736194327474,
+    "tropo_m": 2.5326411402442943,
+    "elevation_deg": 61.09075504236765
+  },
+  {
+    "index": 651,
+    "station": "7810",
+    "reference_minus_observed_m": -0.020950854173861444,
+    "tropo_m": 2.5776744728949366,
+    "elevation_deg": 59.32153521747039
+  },
+  {
+    "index": 652,
+    "station": "7810",
+    "reference_minus_observed_m": -0.020769708906300366,
+    "tropo_m": 2.6960509837426048,
+    "elevation_deg": 55.30105076354968
+  },
+  {
+    "index": 653,
+    "station": "7810",
+    "reference_minus_observed_m": -0.022008415311574936,
+    "tropo_m": 2.8092228640003594,
+    "elevation_deg": 52.08387487511442
+  },
+  {
+    "index": 654,
+    "station": "7810",
+    "reference_minus_observed_m": -0.022380172973498702,
+    "tropo_m": 3.024205497201099,
+    "elevation_deg": 47.10490157430602
+  },
+  {
+    "index": 655,
+    "station": "7810",
+    "reference_minus_observed_m": -0.023892279947176576,
+    "tropo_m": 3.3013185162615715,
+    "elevation_deg": 42.12992019929595
+  },
+  {
+    "index": 656,
+    "station": "7810",
+    "reference_minus_observed_m": -0.013046717271208763,
+    "tropo_m": 4.0764237767128435,
+    "elevation_deg": 32.853272892196614
+  },
+  {
+    "index": 657,
+    "station": "7810",
+    "reference_minus_observed_m": -0.01870827144011855,
+    "tropo_m": 4.560359600732267,
+    "elevation_deg": 28.974291089007767
+  },
+  {
+    "index": 658,
+    "station": "7810",
+    "reference_minus_observed_m": 0.011354748625308275,
+    "tropo_m": 8.929743020634657,
+    "elevation_deg": 14.1087494658385
+  }
+]

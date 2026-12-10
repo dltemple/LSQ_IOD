@@ -1,0 +1,134 @@
+{
+  "s3a/2019-01-01": {
+    "original_positions": 259035,
+    "retained_positions": 8634,
+    "max_distance_from_whole_second_microseconds": 0.10072245440000001,
+    "raw_sessions_in_window": 20,
+    "distinct_session_keys": 20,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 20,
+    "retained_normal_points": 265,
+    "max_coordinate_round_trip_m": 2.047324545865506e-07
+  },
+  "s3a/2019-02-01": {
+    "original_positions": 258883,
+    "retained_positions": 8630,
+    "max_distance_from_whole_second_microseconds": 0.1008647584,
+    "raw_sessions_in_window": 18,
+    "distinct_session_keys": 18,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 18,
+    "retained_normal_points": 260,
+    "max_coordinate_round_trip_m": 2.0539160211706835e-07
+  },
+  "s3a/2019-03-01": {
+    "original_positions": 259153,
+    "retained_positions": 8638,
+    "max_distance_from_whole_second_microseconds": 0.1006783008,
+    "raw_sessions_in_window": 16,
+    "distinct_session_keys": 16,
+    "quality_flagged_latest_sessions": 1,
+    "retained_sessions": 15,
+    "retained_normal_points": 227,
+    "max_coordinate_round_trip_m": 2.034829267935299e-07
+  },
+  "s3a/2019-04-01": {
+    "original_positions": 259180,
+    "retained_positions": 8639,
+    "max_distance_from_whole_second_microseconds": 0.8068809311999999,
+    "raw_sessions_in_window": 36,
+    "distinct_session_keys": 36,
+    "quality_flagged_latest_sessions": 2,
+    "retained_sessions": 34,
+    "retained_normal_points": 373,
+    "max_coordinate_round_trip_m": 2.041722058505463e-07
+  },
+  "s3a/2019-05-01": {
+    "original_positions": 259101,
+    "retained_positions": 8636,
+    "max_distance_from_whole_second_microseconds": 0.1016028256,
+    "raw_sessions_in_window": 31,
+    "distinct_session_keys": 31,
+    "quality_flagged_latest_sessions": 1,
+    "retained_sessions": 30,
+    "retained_normal_points": 494,
+    "max_coordinate_round_trip_m": 2.043998542660726e-07
+  },
+  "s3a/2019-06-01": {
+    "original_positions": 259151,
+    "retained_positions": 8639,
+    "max_distance_from_whole_second_microseconds": 0.10168378559999999,
+    "raw_sessions_in_window": 45,
+    "distinct_session_keys": 45,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 45,
+    "retained_normal_points": 582,
+    "max_coordinate_round_trip_m": 2.0582245566205925e-07
+  },
+  "s3a/2019-07-01": {
+    "original_positions": 259153,
+    "retained_positions": 8640,
+    "max_distance_from_whole_second_microseconds": 0.10100072,
+    "raw_sessions_in_window": 49,
+    "distinct_session_keys": 49,
+    "quality_flagged_latest_sessions": 2,
+    "retained_sessions": 47,
+    "retained_normal_points": 691,
+    "max_coordinate_round_trip_m": 2.0485158577353777e-07
+  },
+  "s3a/2019-08-01": {
+    "original_positions": 258980,
+    "retained_positions": 8632,
+    "max_distance_from_whole_second_microseconds": 0.449647344,
+    "raw_sessions_in_window": 29,
+    "distinct_session_keys": 29,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 29,
+    "retained_normal_points": 439,
+    "max_coordinate_round_trip_m": 2.041999079386745e-07
+  },
+  "s3a/2019-09-01": {
+    "original_positions": 258792,
+    "retained_positions": 8627,
+    "max_distance_from_whole_second_microseconds": 0.4993330176,
+    "raw_sessions_in_window": 21,
+    "distinct_session_keys": 21,
+    "quality_flagged_latest_sessions": 1,
+    "retained_sessions": 20,
+    "retained_normal_points": 281,
+    "max_coordinate_round_trip_m": 2.0442066437352642e-07
+  },
+  "s3a/2019-11-01": {
+    "original_positions": 259141,
+    "retained_positions": 8638,
+    "max_distance_from_whole_second_microseconds": 0.1014232128,
+    "raw_sessions_in_window": 24,
+    "distinct_session_keys": 24,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 24,
+    "retained_normal_points": 288,
+    "max_coordinate_round_trip_m": 2.0470941698449876e-07
+  },
+  "s3b/2019-09-01": {
+    "original_positions": 258821,
+    "retained_positions": 8627,
+    "max_distance_from_whole_second_microseconds": 0.158327136,
+    "raw_sessions_in_window": 23,
+    "distinct_session_keys": 23,
+    "quality_flagged_latest_sessions": 4,
+    "retained_sessions": 19,
+    "retained_normal_points": 231,
+    "max_coordinate_round_trip_m": 2.0379805523301934e-07
+  },
+  "s3b/2019-11-01": {
+    "original_positions": 259154,
+    "retained_positions": 8638,
+    "max_distance_from_whole_second_microseconds": 0.1025032288,
+    "raw_sessions_in_window": 18,
+    "distinct_session_keys": 18,
+    "quality_flagged_latest_sessions": 0,
+    "retained_sessions": 18,
+    "retained_normal_points": 283,
+    "max_coordinate_round_trip_m": 2.0476605471666736e-07
+  }
+}

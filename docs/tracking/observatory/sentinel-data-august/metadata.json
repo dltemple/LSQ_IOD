@@ -1,0 +1,96 @@
+{
+  "start_mjd_utc": 57966,
+  "source_product": "TU Graz operational kinematicOrbit, native CRF, GROOPS instrument 20200123",
+  "source_manifest_sha256": "961cc2abcf1e43504c6e6b503574f9990238053787715bd0a6ca06ef15c26197",
+  "fixture_sha256": "977c9093aeb6f9caac3fd730f689d7858fa69a12105cc81d0a8026dfa58f4ed3",
+  "fixture_bytes": 248265,
+  "gps_daily_file_rows": 259195,
+  "retained_gps_epochs": 8639,
+  "normal_points": 659,
+  "station_count": 10,
+  "session_count": 43,
+  "per_day": {
+    "2017-08-01": {
+      "original_gps_daily_file_rows": 86400,
+      "retained_gps_epochs": 2880,
+      "laser_points": 316,
+      "laser_sessions": 19,
+      "laser_stations": 9
+    },
+    "2017-08-02": {
+      "original_gps_daily_file_rows": 86400,
+      "retained_gps_epochs": 2880,
+      "laser_points": 209,
+      "laser_sessions": 15,
+      "laser_stations": 7
+    },
+    "2017-08-03": {
+      "original_gps_daily_file_rows": 86395,
+      "retained_gps_epochs": 2879,
+      "laser_points": 134,
+      "laser_sessions": 9,
+      "laser_stations": 6
+    }
+  },
+  "gps_grid_start_and_end_seconds": [
+    0,
+    259170
+  ],
+  "gps_grid_gap_counts_seconds": {
+    "30": 8637,
+    "60": 1
+  },
+  "eop_days": [
+    57965,
+    57966,
+    57967,
+    57968,
+    57969,
+    57970
+  ],
+  "satellite_com_body_metres": [
+    [
+      1.493,
+      0.218,
+      0.009
+    ]
+  ],
+  "com_to_lrr_body_metres": [
+    [
+      -0.35897,
+      0.429905,
+      0.79218
+    ]
+  ],
+  "crd_flag_value_counts": {
+    "slr_epoch_event": {
+      "2": 659
+    },
+    "slr_range_type": {
+      "2": 659
+    },
+    "slr_utc_realization": {
+      "3": 334,
+      "4": 325
+    },
+    "slr_trop_corrected": {
+      "False": 659
+    },
+    "slr_com_corrected": {
+      "False": 659
+    },
+    "slr_receive_amplitude_corrected": {
+      "False": 584,
+      "True": 75
+    },
+    "slr_station_delay_corrected": {
+      "True": 659
+    },
+    "slr_spacecraft_delay_corrected": {
+      "False": 659
+    },
+    "slr_quality_alert": {
+      "0": 659
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# What information does the frozen model use?
+
+This descriptive check was added after July selected a model and the weights were sealed. It uses only those same July development observations, never test observations, to illustrate how the predictions depend on their inputs. Do not use it to select features, adjust the earlier locks, or change the adoption criteria.
+
+Keep the measured reference position, original physical forecast and label of each July origin fixed. Substitute a different July origin's entire hour of (a) navigation innovations and counts (channels 0–9), (b) orbital and solar geometry (channels 10–21), or (c) both. Use every nonzero cyclic shift of the chronologically sorted July rows, giving each other donor exactly once per origin. Report unmodified 3D RMSE and the median and range of the 69 shifted RMSEs for each method. These combinations need not be physically possible: a larger error describes dependence, not unique causal attribution. A zero correction must be invariant.
+
+Separately report independent laser RMS by block, all contributing stations and numbers of normal points. As a sensitivity check, omit each station in turn within a test spacecraft and compare the validation-selected correction with physical gravity, without changing any forecast. Repeat by omitting each test target date for position error. These are diagnostics of concentration in a station or date, not confidence statements about independent missions.

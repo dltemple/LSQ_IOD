@@ -1,0 +1,22 @@
+{
+  "product": "TU Graz TVGOGO Sentinel3A v3",
+  "catalogue_url": "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/",
+  "catalogue_dates": 464,
+  "catalogue_first": "2016-02-23",
+  "catalogue_last": "2017-05-31",
+  "catalogue_sha256": "18ea84074406fe846cd0f904fc5815c2817b7282cc9777c7fae7304623cf5a68",
+  "requested_daily_gps_status": {
+    "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/sentinel3a-kinematicOrbit-2017-08-01.txt.gz": 404,
+    "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/sentinel3a-kinematicOrbit-2017-08-02.txt.gz": 404,
+    "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/sentinel3a-kinematicOrbit-2017-08-03.txt.gz": 404
+  },
+  "normal_points": {
+    "url": "https://edc.dgfi.tum.de/pub/slr/data/npt_crd/sentinel3a/2017/sentinel3a_201708.npt",
+    "bytes": 1362523,
+    "sha256": "4017c967d57a436206111064230507c241fbfcffb9b7555df7d808aab2b80e96",
+    "points_in_window": 659,
+    "sessions_in_window": 43,
+    "stations_in_window": 10
+  },
+  "status": "unavailable_under_frozen_product_rule"
+}

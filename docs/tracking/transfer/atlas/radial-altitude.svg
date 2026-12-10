@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1600 900" width="1600" height="900">
+<title id="title">Radial-only orbit corrections on fresh 2020 dates</title>
+<desc id="description">Radial position RMSE in centimetres across six 2020 spacecraft/time blocks. Across 416 forecasts, Linear ridge gave 12.1 cm on Sentinel-3A and 13.3 cm on Sentinel-3B. A separate table shows full position and independent laser errors in metres; 2530 normal points were scored.</desc>
+<rect width="1600" height="900" fill="#faf9f5"/><g font-family="DejaVu Sans, Arial, sans-serif" fill="#132d38">
+<text x="80" y="50" font-size="21" fill="#007568" font-weight="bold">ORBIT TRACKING LAB     /     RADIAL CONFIRMATION</text>
+<text x="1520" y="50" font-size="19" fill="#485f68" text-anchor="end">FIELD FIGURE 13  ·  2020</text>
+<line x1="80" y1="72" x2="1520" y2="72" stroke="#cfdbd8" stroke-width="1"/>
+<text x="80" y="150" font-size="55" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">Radial error fell to 12–13 cm after one orbit</text>
+<text x="80" y="198" font-size="22" fill="#485f68" >Only the radial correction was applied. Along-track and cross-track positions still came from the gravity model.</text>
+<rect x="88.00" y="242" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<text x="114" y="254" font-size="21" fill="#132d38" >Physics only</text>
+<circle cx="312.00" cy="247" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="333" y="254" font-size="21" fill="#132d38" >Linear ridge</text>
+<path d="M540.00 240.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="562" y="254" font-size="21" fill="#132d38" >Recurrent GRU</text>
+<text x="1520" y="254" font-size="19" fill="#485f68" text-anchor="end">One-revolution position  /  1–2 hour laser range</text>
+<line x1="80" y1="279" x2="1520" y2="279" stroke="#cfdbd8" stroke-width="1"/>
+<text x="80" y="324" font-size="32" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">Radial RMSE by test window</text>
+<text x="80" y="356" font-size="19" fill="#485f68" >Centimetres · first three UTC days of each month</text>
+<text x="80" y="398" font-size="15" fill="#485f68" font-weight="bold">SPACECRAFT</text>
+<text x="232" y="398" font-size="15" fill="#485f68" font-weight="bold">MONTH</text>
+<text x="857" y="398" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">ORIGINS</text>
+<line x1="365.0" y1="411" x2="365.0" y2="692" stroke="#cfdbd8" stroke-width="1"/>
+<text x="365.0" y="398" font-size="17" fill="#485f68" text-anchor="middle">0</text>
+<line x1="464.5" y1="411" x2="464.5" y2="692" stroke="#cfdbd8" stroke-width="1"/>
+<text x="464.5" y="398" font-size="17" fill="#485f68" text-anchor="middle">10</text>
+<line x1="564.0" y1="411" x2="564.0" y2="692" stroke="#cfdbd8" stroke-width="1"/>
+<text x="564.0" y="398" font-size="17" fill="#485f68" text-anchor="middle">20</text>
+<line x1="663.5" y1="411" x2="663.5" y2="692" stroke="#cfdbd8" stroke-width="1"/>
+<text x="663.5" y="398" font-size="17" fill="#485f68" text-anchor="middle">30</text>
+<line x1="763.0" y1="411" x2="763.0" y2="692" stroke="#cfdbd8" stroke-width="1"/>
+<text x="763.0" y="398" font-size="17" fill="#485f68" text-anchor="middle">40</text>
+<text x="80" y="439" font-size="22" fill="#132d38" font-weight="bold">Sentinel-3A</text>
+<text x="232" y="439" font-size="21" fill="#485f68" >Feb</text>
+<line x1="490.8993144324399" y1="433" x2="693.3370662124686" y2="433" stroke="#95a7a1" stroke-width="2"/>
+<rect x="688.34" y="428" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="490.90" cy="429" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<path d="M541.23 431.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="857" y="439" font-size="20" fill="#485f68" text-anchor="end">69</text>
+<text x="80" y="482" font-size="22" fill="#132d38" font-weight="bold">Sentinel-3A</text>
+<text x="232" y="482" font-size="21" fill="#485f68" >Jun</text>
+<line x1="488.77496284526865" y1="476" x2="712.1180829074985" y2="476" stroke="#95a7a1" stroke-width="2"/>
+<rect x="707.12" y="471" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="488.77" cy="472" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<path d="M480.90 474.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="857" y="482" font-size="20" fill="#485f68" text-anchor="end">70</text>
+<text x="80" y="525" font-size="22" fill="#132d38" font-weight="bold">Sentinel-3A</text>
+<text x="232" y="525" font-size="21" fill="#485f68" >Oct</text>
+<line x1="474.7956198744332" y1="519" x2="684.5660106971245" y2="519" stroke="#95a7a1" stroke-width="2"/>
+<rect x="679.57" y="514" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="474.80" cy="515" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<path d="M481.31 517.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="857" y="525" font-size="20" fill="#485f68" text-anchor="end">70</text>
+<text x="80" y="588" font-size="22" fill="#132d38" font-weight="bold">Sentinel-3B</text>
+<text x="232" y="588" font-size="21" fill="#485f68" >Feb</text>
+<line x1="499.9118231610853" y1="582" x2="736.7346915041395" y2="582" stroke="#95a7a1" stroke-width="2"/>
+<rect x="731.73" y="577" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="499.91" cy="578" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<path d="M539.31 580.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="857" y="588" font-size="20" fill="#485f68" text-anchor="end">67</text>
+<text x="80" y="631" font-size="22" fill="#132d38" font-weight="bold">Sentinel-3B</text>
+<text x="232" y="631" font-size="21" fill="#485f68" >Jun</text>
+<line x1="506.66039588406534" y1="625" x2="679.8585460670322" y2="625" stroke="#95a7a1" stroke-width="2"/>
+<rect x="674.86" y="620" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="506.66" cy="621" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<path d="M510.64 623.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="857" y="631" font-size="20" fill="#485f68" text-anchor="end">70</text>
+<text x="80" y="674" font-size="22" fill="#132d38" font-weight="bold">Sentinel-3B</text>
+<text x="232" y="674" font-size="21" fill="#485f68" >Oct</text>
+<line x1="483.51023087844436" y1="668" x2="740.2025187225715" y2="668" stroke="#95a7a1" stroke-width="2"/>
+<rect x="735.20" y="663" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="483.51" cy="664" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<path d="M474.81 666.5 l6.5 12 h-13 Z" fill="#faf9f5" stroke="#42649a" stroke-width="2.3"/>
+<text x="857" y="674" font-size="20" fill="#485f68" text-anchor="end">70</text>
+<line x1="80" y1="548" x2="857" y2="548" stroke="#cfdbd8" stroke-width="1"/>
+<line x1="896" y1="304" x2="896" y2="693" stroke="#cfdbd8" stroke-width="1"/>
+<text x="938" y="324" font-size="32" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">Full position and laser range</text>
+<text x="938" y="356" font-size="19" fill="#485f68" >Metres · pooled within each spacecraft</text>
+<text x="938" y="410" font-size="23" fill="#132d38" font-weight="bold">Sentinel-3A</text>
+<text x="1520" y="410" font-size="17" fill="#485f68" text-anchor="end">209 forecasts  /  1,390 laser points</text>
+<line x1="938" y1="422" x2="1520" y2="422" stroke="#cfdbd8" stroke-width="1"/>
+<text x="1270" y="448" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">PHYSICS</text>
+<text x="1391" y="448" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">RIDGE</text>
+<text x="1518" y="448" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">GRU</text>
+<text x="938" y="480" font-size="19" fill="#132d38" >3D position RMSE</text>
+<text x="1270" y="480" font-size="20" fill="#132d38" text-anchor="end">1.126</text>
+<text x="1391" y="480" font-size="20" fill="#007568" text-anchor="end">1.083</text>
+<text x="1518" y="480" font-size="20" fill="#42649a" text-anchor="end">1.085</text>
+<text x="938" y="511" font-size="19" fill="#132d38" >Laser range RMS</text>
+<text x="1270" y="511" font-size="20" fill="#132d38" text-anchor="end">0.776</text>
+<text x="1391" y="511" font-size="20" fill="#007568" text-anchor="end">0.783</text>
+<text x="1518" y="511" font-size="20" fill="#42649a" text-anchor="end">0.783</text>
+<text x="938" y="558" font-size="23" fill="#132d38" font-weight="bold">Sentinel-3B</text>
+<text x="1520" y="558" font-size="17" fill="#485f68" text-anchor="end">207 forecasts  /  1,140 laser points</text>
+<line x1="938" y1="570" x2="1520" y2="570" stroke="#cfdbd8" stroke-width="1"/>
+<text x="1270" y="596" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">PHYSICS</text>
+<text x="1391" y="596" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">RIDGE</text>
+<text x="1518" y="596" font-size="15" fill="#485f68" text-anchor="end" font-weight="bold">GRU</text>
+<text x="938" y="628" font-size="19" fill="#132d38" >3D position RMSE</text>
+<text x="1270" y="628" font-size="20" fill="#132d38" text-anchor="end">1.207</text>
+<text x="1391" y="628" font-size="20" fill="#007568" text-anchor="end">1.161</text>
+<text x="1518" y="628" font-size="20" fill="#42649a" text-anchor="end">1.163</text>
+<text x="938" y="659" font-size="19" fill="#132d38" >Laser range RMS</text>
+<text x="1270" y="659" font-size="20" fill="#132d38" text-anchor="end">0.825</text>
+<text x="1391" y="659" font-size="20" fill="#007568" text-anchor="end">0.818</text>
+<text x="1518" y="659" font-size="20" fill="#42649a" text-anchor="end">0.821</text>
+<line x1="80" y1="726" x2="1520" y2="726" stroke="#cfdbd8" stroke-width="1"/>
+<text x="80" y="775" font-size="28" fill="#132d38" font-weight="bold">Linear ridge vs physics  /  3A: 33.4 → 12.1 cm    ·    3B: 35.7 → 13.3 cm</text>
+<text x="80" y="817" font-size="20" fill="#485f68" >416 matched forecasts and 2,530 held-out laser returns. The dates were reserved after the 2019 full-vector test.</text>
+<text x="80" y="857" font-size="18" fill="#485f68" >Source: TU Graz kinematic positions, ILRS laser normal points and the frozen 2020 radial replay. No sea-surface heights were scored.</text>
+</g></svg>

@@ -1,0 +1,865 @@
+{
+  "episodes": 768,
+  "independent_orbits": 256,
+  "methods": {
+    "robust": {
+      "policies": {
+        "no-look": {
+          "position_rmse_m": 44983.36357988333,
+          "median_error_m": 26474.54502050716,
+          "p90_error_m": 74961.04575469707,
+          "coverage90": 0.6171875,
+          "calibrated_coverage90": 0.8984375,
+          "calibrated_median_radius90_m": 4470.126058104477,
+          "median_radius90_m": 826.0480800834417,
+          "by_mode_rmse_m": {
+            "nominal": 22545.57519289736,
+            "fault": 55818.96211867688,
+            "burn": 49461.596255024444
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9296875,
+              "fault": 0.671875,
+              "burn": 0.25
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.6953125
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 9386.973812938988
+        },
+        "immediate-optical": {
+          "position_rmse_m": 34354.61307415512,
+          "median_error_m": 19034.73868678919,
+          "p90_error_m": 57165.159802046175,
+          "coverage90": 0.6471354166666666,
+          "calibrated_coverage90": 0.8997395833333334,
+          "calibrated_median_radius90_m": 4400.88635103125,
+          "median_radius90_m": 772.8213886034246,
+          "by_mode_rmse_m": {
+            "nominal": 20119.397651317817,
+            "fault": 37822.68435290665,
+            "burn": 41296.15847646445
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.94140625,
+              "fault": 0.765625,
+              "burn": 0.234375
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69921875
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 9143.381654630528
+        },
+        "second-optical": {
+          "position_rmse_m": 37864.323012088826,
+          "median_error_m": 20317.22454978626,
+          "p90_error_m": 62562.608341094296,
+          "coverage90": 0.6028645833333334,
+          "calibrated_coverage90": 0.8971354166666666,
+          "calibrated_median_radius90_m": 4264.473324800045,
+          "median_radius90_m": 766.2836092182539,
+          "by_mode_rmse_m": {
+            "nominal": 18936.385367128947,
+            "fault": 44725.143593566034,
+            "burn": 44070.349570361715
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9296875,
+              "fault": 0.640625,
+              "burn": 0.23828125
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69140625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.8984375
+            }
+          },
+          "worst_mode_median_radius90_m": 8951.99832876162
+        },
+        "range": {
+          "position_rmse_m": 36154.32223161677,
+          "median_error_m": 20509.638715324218,
+          "p90_error_m": 61851.52694046117,
+          "coverage90": 0.6145833333333334,
+          "calibrated_coverage90": 0.8971354166666666,
+          "calibrated_median_radius90_m": 4184.588990971472,
+          "median_radius90_m": 753.2851186913612,
+          "by_mode_rmse_m": {
+            "nominal": 18864.278365272126,
+            "fault": 45381.63631370789,
+            "burn": 38807.874656190725
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.921875,
+              "fault": 0.6796875,
+              "burn": 0.2421875
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69140625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 8769.687059494678
+        },
+        "adaptive": {
+          "position_rmse_m": 32164.93870704784,
+          "median_error_m": 17468.63726327609,
+          "p90_error_m": 53424.592488692935,
+          "coverage90": 0.6276041666666666,
+          "calibrated_coverage90": 0.8984375,
+          "calibrated_median_radius90_m": 4216.566497290839,
+          "median_radius90_m": 738.4666630433894,
+          "by_mode_rmse_m": {
+            "nominal": 18420.240041467438,
+            "fault": 39208.799194743995,
+            "burn": 35030.196525360734
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9296875,
+              "fault": 0.70703125,
+              "burn": 0.24609375
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.6953125
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 8772.101071214358,
+          "choices": {
+            "immediate-optical": 174,
+            "second-optical": 120,
+            "range": 474
+          }
+        }
+      },
+      "validation_fixed": "immediate-optical",
+      "adaptive_minus_fixed": {
+        "difference_m": -2189.6743671072836,
+        "interval95_m": [
+          -3733.090668887046,
+          -578.400037031803
+        ]
+      }
+    },
+    "bank": {
+      "policies": {
+        "no-look": {
+          "position_rmse_m": 41513.349673236204,
+          "median_error_m": 18199.358879531843,
+          "p90_error_m": 69884.32519209456,
+          "coverage90": 0.6940104166666666,
+          "calibrated_coverage90": 0.8984375,
+          "calibrated_median_radius90_m": 4308.4463977925025,
+          "median_radius90_m": 832.6745350065971,
+          "by_mode_rmse_m": {
+            "nominal": 12702.742984615597,
+            "fault": 36380.54120151449,
+            "burn": 60705.610497126596
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.93359375,
+              "fault": 0.90625,
+              "burn": 0.2421875
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.6953125
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 8931.265299166627,
+          "fault_vs_burn_auc": 0.5,
+          "brier": 0.5649174718861261,
+          "false_burn_rate": 0.0,
+          "burn_recall": 0.0
+        },
+        "immediate-optical": {
+          "position_rmse_m": 27222.587726993836,
+          "median_error_m": 10248.192675623892,
+          "p90_error_m": 44413.73310112097,
+          "coverage90": 0.6731770833333334,
+          "calibrated_coverage90": 0.9010416666666666,
+          "calibrated_median_radius90_m": 3652.589148834947,
+          "median_radius90_m": 651.5948807056786,
+          "by_mode_rmse_m": {
+            "nominal": 12943.843703224684,
+            "fault": 15476.156471293807,
+            "burn": 42616.35060307426
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.92578125,
+              "fault": 0.8671875,
+              "burn": 0.2265625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.703125
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.8984375
+            }
+          },
+          "worst_mode_median_radius90_m": 7483.422970932291,
+          "fault_vs_burn_auc": 0.939117431640625,
+          "brier": 0.37002693272285114,
+          "false_burn_rate": 0.041015625,
+          "burn_recall": 0.64453125
+        },
+        "second-optical": {
+          "position_rmse_m": 27519.889605333745,
+          "median_error_m": 9416.667017940059,
+          "p90_error_m": 42695.30085023909,
+          "coverage90": 0.6809895833333334,
+          "calibrated_coverage90": 0.89453125,
+          "calibrated_median_radius90_m": 3305.069382696645,
+          "median_radius90_m": 614.7764718279655,
+          "by_mode_rmse_m": {
+            "nominal": 8498.511949916274,
+            "fault": 12307.035128846286,
+            "burn": 45258.64726926494
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.921875,
+              "fault": 0.8984375,
+              "burn": 0.22265625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.68359375
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.88671875
+            }
+          },
+          "worst_mode_median_radius90_m": 7121.20613735534,
+          "fault_vs_burn_auc": 0.9735565185546875,
+          "brier": 0.28951135719911686,
+          "false_burn_rate": 0.017578125,
+          "burn_recall": 0.8125
+        },
+        "range": {
+          "position_rmse_m": 27920.01324197141,
+          "median_error_m": 10773.360972182152,
+          "p90_error_m": 43198.423051974634,
+          "coverage90": 0.6783854166666666,
+          "calibrated_coverage90": 0.8971354166666666,
+          "calibrated_median_radius90_m": 3868.0951584775457,
+          "median_radius90_m": 664.9500149787723,
+          "by_mode_rmse_m": {
+            "nominal": 9155.999927327552,
+            "fault": 20369.312573731757,
+            "burn": 42893.358330864794
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9140625,
+              "fault": 0.8984375,
+              "burn": 0.22265625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69140625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 7629.11532243528,
+          "fault_vs_burn_auc": 0.874420166015625,
+          "brier": 0.3954099446601658,
+          "false_burn_rate": 0.04296875,
+          "burn_recall": 0.68359375
+        },
+        "adaptive": {
+          "position_rmse_m": 21949.356472380554,
+          "median_error_m": 8944.908298979499,
+          "p90_error_m": 38775.912812440765,
+          "coverage90": 0.6692708333333334,
+          "calibrated_coverage90": 0.8984375,
+          "calibrated_median_radius90_m": 3368.3286041228866,
+          "median_radius90_m": 600.8781745213327,
+          "by_mode_rmse_m": {
+            "nominal": 9363.133180279425,
+            "fault": 12381.436352522745,
+            "burn": 34703.81131160785
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9140625,
+              "fault": 0.8671875,
+              "burn": 0.2265625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.6953125
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.890625
+            }
+          },
+          "worst_mode_median_radius90_m": 6812.655090954512,
+          "fault_vs_burn_auc": 0.9384307861328125,
+          "brier": 0.34118226388406075,
+          "false_burn_rate": 0.033203125,
+          "burn_recall": 0.73828125,
+          "choices": {
+            "immediate-optical": 213,
+            "second-optical": 169,
+            "range": 386
+          }
+        }
+      },
+      "validation_fixed": "second-optical",
+      "adaptive_minus_fixed": {
+        "difference_m": -5570.533132953198,
+        "interval95_m": [
+          -7921.523885208751,
+          -3197.2072056511306
+        ]
+      }
+    },
+    "gru": {
+      "policies": {
+        "no-look": {
+          "position_rmse_m": 42030.01745661064,
+          "median_error_m": 17090.484088478555,
+          "p90_error_m": 71479.68392394055,
+          "coverage90": 0.6940104166666666,
+          "calibrated_coverage90": 0.8984375,
+          "calibrated_median_radius90_m": 4245.673275181007,
+          "median_radius90_m": 818.6148811064177,
+          "by_mode_rmse_m": {
+            "nominal": 12301.771452003626,
+            "fault": 33669.20417510109,
+            "burn": 63361.01491901003
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9375,
+              "fault": 0.91015625,
+              "burn": 0.234375
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.6953125
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 8832.347130743685,
+          "fault_vs_burn_auc": 0.5,
+          "brier": 0.5921731566298934,
+          "false_burn_rate": 0.044921875,
+          "burn_recall": 0.08203125
+        },
+        "immediate-optical": {
+          "position_rmse_m": 29095.31178999463,
+          "median_error_m": 11301.031434588796,
+          "p90_error_m": 50557.72433534316,
+          "coverage90": 0.6875,
+          "calibrated_coverage90": 0.8971354166666666,
+          "calibrated_median_radius90_m": 3736.6389415363756,
+          "median_radius90_m": 700.4546573170713,
+          "by_mode_rmse_m": {
+            "nominal": 13110.461634830835,
+            "fault": 17255.198069072674,
+            "burn": 45497.09265205527
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9296875,
+              "fault": 0.91015625,
+              "burn": 0.22265625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69140625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 7977.905707742734,
+          "fault_vs_burn_auc": 0.9039459228515625,
+          "brier": 0.4276975000312153,
+          "false_burn_rate": 0.087890625,
+          "burn_recall": 0.6796875
+        },
+        "second-optical": {
+          "position_rmse_m": 29004.09734382206,
+          "median_error_m": 9959.55892582682,
+          "p90_error_m": 47675.23019831318,
+          "coverage90": 0.7018229166666666,
+          "calibrated_coverage90": 0.8841145833333334,
+          "calibrated_median_radius90_m": 2985.6059640712915,
+          "median_radius90_m": 681.0217720005817,
+          "by_mode_rmse_m": {
+            "nominal": 9277.906071295034,
+            "fault": 14559.14400587604,
+            "burn": 47176.95171307816
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9375,
+              "fault": 0.92578125,
+              "burn": 0.2421875
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.65234375
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 7536.134217066118,
+          "fault_vs_burn_auc": 0.9609222412109375,
+          "brier": 0.35088205667190014,
+          "false_burn_rate": 0.025390625,
+          "burn_recall": 0.78125
+        },
+        "range": {
+          "position_rmse_m": 29006.519428528423,
+          "median_error_m": 11078.060687268937,
+          "p90_error_m": 47283.520293017435,
+          "coverage90": 0.6953125,
+          "calibrated_coverage90": 0.8880208333333334,
+          "calibrated_median_radius90_m": 2869.126623458434,
+          "median_radius90_m": 688.5824507447317,
+          "by_mode_rmse_m": {
+            "nominal": 10606.929765677123,
+            "fault": 24589.554226874687,
+            "burn": 42508.60350496559
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.91796875,
+              "fault": 0.9140625,
+              "burn": 0.25390625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.6640625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.8984375
+            }
+          },
+          "worst_mode_median_radius90_m": 6892.387517367332,
+          "fault_vs_burn_auc": 0.86700439453125,
+          "brier": 0.4368638375618062,
+          "false_burn_rate": 0.091796875,
+          "burn_recall": 0.7265625
+        },
+        "adaptive": {
+          "position_rmse_m": 23762.19923648811,
+          "median_error_m": 9347.194183979673,
+          "p90_error_m": 38691.28848196535,
+          "coverage90": 0.6901041666666666,
+          "calibrated_coverage90": 0.88671875,
+          "calibrated_median_radius90_m": 2749.4367937362963,
+          "median_radius90_m": 655.7750304093271,
+          "by_mode_rmse_m": {
+            "nominal": 10172.204730549607,
+            "fault": 13443.485861553989,
+            "burn": 37546.30842671022
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.91796875,
+              "fault": 0.91796875,
+              "burn": 0.234375
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.66015625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 7035.184009404446,
+          "fault_vs_burn_auc": 0.9138336181640625,
+          "brier": 0.3973028061364003,
+          "false_burn_rate": 0.064453125,
+          "burn_recall": 0.7421875,
+          "choices": {
+            "immediate-optical": 206,
+            "second-optical": 179,
+            "range": 383
+          }
+        }
+      },
+      "validation_fixed": "second-optical",
+      "adaptive_minus_fixed": {
+        "difference_m": -5241.8981073339455,
+        "interval95_m": [
+          -7091.163705512092,
+          -3330.1749385924404
+        ]
+      }
+    },
+    "transformer": {
+      "policies": {
+        "no-look": {
+          "position_rmse_m": 41679.886902165854,
+          "median_error_m": 17657.305015468613,
+          "p90_error_m": 71711.91859909036,
+          "coverage90": 0.6861979166666666,
+          "calibrated_coverage90": 0.8997395833333334,
+          "calibrated_median_radius90_m": 4295.86033580149,
+          "median_radius90_m": 830.4758346270708,
+          "by_mode_rmse_m": {
+            "nominal": 12605.41724698411,
+            "fault": 35670.2917215964,
+            "burn": 61484.73518734269
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.93359375,
+              "fault": 0.890625,
+              "burn": 0.234375
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69921875
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 8917.68170499321,
+          "fault_vs_burn_auc": 0.5,
+          "brier": 0.5877453428020668,
+          "false_burn_rate": 0.080078125,
+          "burn_recall": 0.15625
+        },
+        "immediate-optical": {
+          "position_rmse_m": 28993.579626257808,
+          "median_error_m": 10836.265730361352,
+          "p90_error_m": 47208.62604877494,
+          "coverage90": 0.6875,
+          "calibrated_coverage90": 0.8971354166666666,
+          "calibrated_median_radius90_m": 3647.4111564315544,
+          "median_radius90_m": 686.8842717498039,
+          "by_mode_rmse_m": {
+            "nominal": 13314.924352182094,
+            "fault": 15887.05011908169,
+            "burn": 45740.54445065024
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.92578125,
+              "fault": 0.90234375,
+              "burn": 0.234375
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.69140625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 7806.483258275762,
+          "fault_vs_burn_auc": 0.92095947265625,
+          "brier": 0.44518694074255,
+          "false_burn_rate": 0.06640625,
+          "burn_recall": 0.6640625
+        },
+        "second-optical": {
+          "position_rmse_m": 28027.77471061008,
+          "median_error_m": 9344.18767414461,
+          "p90_error_m": 45228.65254480141,
+          "coverage90": 0.703125,
+          "calibrated_coverage90": 0.8893229166666666,
+          "calibrated_median_radius90_m": 3112.4688624203045,
+          "median_radius90_m": 659.7214091598069,
+          "by_mode_rmse_m": {
+            "nominal": 8950.392427279416,
+            "fault": 13421.476007249345,
+            "burn": 45786.71120391452
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.93359375,
+              "fault": 0.921875,
+              "burn": 0.25390625
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.66796875
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 7261.654570860985,
+          "fault_vs_burn_auc": 0.96270751953125,
+          "brier": 0.33971670177579366,
+          "false_burn_rate": 0.033203125,
+          "burn_recall": 0.80859375
+        },
+        "range": {
+          "position_rmse_m": 28756.72169923711,
+          "median_error_m": 9946.867358002552,
+          "p90_error_m": 46571.602019685,
+          "coverage90": 0.6848958333333334,
+          "calibrated_coverage90": 0.8802083333333334,
+          "calibrated_median_radius90_m": 2663.748657060551,
+          "median_radius90_m": 656.1657858813983,
+          "by_mode_rmse_m": {
+            "nominal": 10025.640474430202,
+            "fault": 21350.99419943886,
+            "burn": 43868.76688983996
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.9140625,
+              "fault": 0.890625,
+              "burn": 0.25
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.640625
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 6798.880122070167,
+          "fault_vs_burn_auc": 0.8597869873046875,
+          "brier": 0.47196072657909255,
+          "false_burn_rate": 0.09375,
+          "burn_recall": 0.703125
+        },
+        "adaptive": {
+          "position_rmse_m": 22726.78747877722,
+          "median_error_m": 9024.564753546281,
+          "p90_error_m": 39942.860832338556,
+          "coverage90": 0.6901041666666666,
+          "calibrated_coverage90": 0.8893229166666666,
+          "calibrated_median_radius90_m": 2805.074489380073,
+          "median_radius90_m": 646.2910052296029,
+          "by_mode_rmse_m": {
+            "nominal": 10618.173707907998,
+            "fault": 12625.792733152273,
+            "burn": 35740.234362475654
+          },
+          "coverage_by_mode": {
+            "raw": {
+              "nominal": 0.92578125,
+              "fault": 0.90234375,
+              "burn": 0.2421875
+            },
+            "pooled": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.66796875
+            },
+            "worst_mode": {
+              "nominal": 1.0,
+              "fault": 1.0,
+              "burn": 0.89453125
+            }
+          },
+          "worst_mode_median_radius90_m": 6967.652983157268,
+          "fault_vs_burn_auc": 0.9193267822265625,
+          "brier": 0.4116178543689082,
+          "false_burn_rate": 0.078125,
+          "burn_recall": 0.7578125,
+          "choices": {
+            "immediate-optical": 214,
+            "second-optical": 166,
+            "range": 388
+          }
+        }
+      },
+      "validation_fixed": "second-optical",
+      "adaptive_minus_fixed": {
+        "difference_m": -5300.98723183286,
+        "interval95_m": [
+          -7184.298968368692,
+          -3271.5689703231055
+        ]
+      }
+    }
+  },
+  "test_seed": 71,
+  "setup": {
+    "seed": 71,
+    "val_orbits": 128,
+    "train_orbits": 512,
+    "validation_criterion": "minimum one-revolution position RMSE for fixed offers",
+    "gates": {
+      "gru": {
+        "best_epoch": 9,
+        "validation_nll": 1.027767539024353,
+        "parameters": 6787
+      },
+      "transformer": {
+        "best_epoch": 7,
+        "validation_nll": 1.014913558959961,
+        "parameters": 5815
+      }
+    },
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "epochs": 24,
+    "fixed": {
+      "robust": "immediate-optical",
+      "bank": "second-optical",
+      "gru": "second-optical",
+      "transformer": "second-optical"
+    },
+    "calibration_seed": 72,
+    "calibration_orbits": 128,
+    "radius_scale": {
+      "robust": {
+        "no-look": 5.411459896684144,
+        "immediate-optical": 5.694571107800404,
+        "second-optical": 5.56513707653302,
+        "range": 5.555119684617051,
+        "adaptive": 5.709894174387517
+      },
+      "bank": {
+        "no-look": 5.174226203228813,
+        "immediate-optical": 5.605613636619099,
+        "second-optical": 5.376050538937202,
+        "range": 5.817121695381915,
+        "adaptive": 5.605676403217909
+      },
+      "gru": {
+        "no-look": 5.1864110623577595,
+        "immediate-optical": 5.334590758306472,
+        "second-optical": 4.384009567419148,
+        "range": 4.16671470548712,
+        "adaptive": 4.192652458908248
+      },
+      "transformer": {
+        "no-look": 5.172769822653018,
+        "immediate-optical": 5.3100810521399096,
+        "second-optical": 4.717853353257419,
+        "range": 4.059566521717459,
+        "adaptive": 4.340265401625906
+      }
+    },
+    "worst_mode_scale": {
+      "robust": {
+        "no-look": 11.36371361336592,
+        "immediate-optical": 11.831170551779953,
+        "second-optical": 11.682356533626312,
+        "range": 11.641922615874519,
+        "adaptive": 11.878804433855592
+      },
+      "bank": {
+        "no-look": 10.725997882348913,
+        "immediate-optical": 11.484778644712076,
+        "second-optical": 11.583407081571082,
+        "range": 11.473216257734546,
+        "adaptive": 11.337830827990318
+      },
+      "gru": {
+        "no-look": 10.78938012805988,
+        "immediate-optical": 11.389610482854446,
+        "second-optical": 11.065922598814772,
+        "range": 10.009531189638826,
+        "adaptive": 10.728044959279964
+      },
+      "transformer": {
+        "no-look": 10.738038764243802,
+        "immediate-optical": 11.365063343769874,
+        "second-optical": 11.007153125603608,
+        "range": 10.361527937543306,
+        "adaptive": 10.780983994480819
+      }
+    }
+  }
+}

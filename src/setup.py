@@ -1,6 +1,6 @@
-from distutils.core import setup
-from Cython.Build import cythonize
+"""Build the optional original Cython helpers with: python setup.py build_ext --inplace."""
 
-setup(author='Dwight Temple',
-        ext_modules = cythonize("SOFA_cy.pyx")
-)
+from Cython.Build import cythonize
+from setuptools import setup
+
+setup(ext_modules=cythonize("SOFA_cy.pyx", language_level=3))

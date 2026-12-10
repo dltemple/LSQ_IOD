@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lsq-iod"
+version = "0.1.0"
+description = "Initial orbit determination from ground-based angles and range"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.15", "pyerfa>=2.0"]
+
+[project.optional-dependencies]
+dev = ["build", "mypy", "pytest>=7", "ruff"]
+tracking = ["torch>=2.4"]
+
+[project.scripts]
+lsq-iod = "lsq_iod.__main__:main"
+orbit-tracker = "lsq_iod.tracking.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["lsq_iod", "lsq_iod.tracking"]
+py-modules = ["Accelerations", "Constants", "CoordinateChanges", "DEInteg", "IERS", "SOFA", "Utilities", "anglesdr", "aux_params"]
+
+[tool.setuptools.package-data]
+lsq_iod = ["data/*.csv", "data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.mypy]
+ignore_missing_imports = true

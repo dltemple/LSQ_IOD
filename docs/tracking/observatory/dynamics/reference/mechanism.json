@@ -1,0 +1,42 @@
+{
+  "development_seed": 860241,
+  "orbits": 96,
+  "diagnostics": {
+    "own_profile": {
+      "rmse_m": 45.21067789757595,
+      "by_regime_rmse_m": {
+        "steady": 17.320565399307544,
+        "periodic": 21.779388772521546,
+        "smooth-disturbance": 76.98768191742586,
+        "stochastic": 38.40019082971308
+      }
+    },
+    "own_mean": {
+      "rmse_m": 50.00604458457912,
+      "by_regime_rmse_m": {
+        "steady": 15.620327830234098,
+        "periodic": 31.265898226488783,
+        "smooth-disturbance": 85.40315900407167,
+        "stochastic": 38.563809182597254
+      }
+    },
+    "other_orbit": {
+      "rmse_m": 130.11526409107896,
+      "by_regime_rmse_m": {
+        "steady": 128.4046757052069,
+        "periodic": 97.82939901043747,
+        "smooth-disturbance": 166.96315715885348,
+        "stochastic": 117.40902816994159
+      }
+    },
+    "true_bin_means": {
+      "rmse_m": 8.79814198789411,
+      "by_regime_rmse_m": {
+        "steady": 9.81838658439087,
+        "periodic": 8.954293459765964,
+        "smooth-disturbance": 9.115619441206164,
+        "stochastic": 7.067857205372189
+      }
+    }
+  }
+}

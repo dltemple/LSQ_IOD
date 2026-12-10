@@ -1,0 +1,8 @@
+# Two follow-ups to the unavailable August TVGOGO arc
+
+The [original August test](replication-protocol.md) remains unscored: the [published TVGOGO v3 catalogue](../sentinel-data-august/availability.json) ends on 31 May 2017. This addendum was written after checking catalogue entries and the availability of August laser data, before preparing these navigation fixtures or inspecting their errors.
+
+1. **Same product, different month:** use 1–3 May 2017 UTC, the start of the last complete calendar month in TVGOGO v3. This tests whether the frozen February model and uncertainty radius transfer within the same processing series.
+2. **Same August dates, different product:** use only the TU Graz operational Sentinel-3A **kinematic, GNSS-only** solution for 1–3 August 2017 UTC. Record the exact series, version, coordinate and time conventions, source hashes, and evidence that the laser observations were not assimilated. Verify those conventions and independence before interpreting a range score. If they cannot be verified or a required product is missing, record the missing evidence and leave this comparison unscored. Do not search other providers or pick another arc based on outcomes.
+
+Use the original February 36×36 model and 1.799976 m radius without tuning, and all of the original positional and laser eligibility rules. All three days of each follow-up are evaluation; count every eligible origin and laser point, including large errors. Report each follow-up separately, with the range-geometry diagnostic distinguished from the actual forecast. Archived final navigation, weather, and Earth-orientation products make this a retrospective replay.

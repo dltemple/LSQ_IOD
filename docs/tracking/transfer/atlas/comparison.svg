@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description" viewBox="0 0 1600 900" width="1600" height="900">
+<title id="title">One orbit later: paired errors by spacecraft and time block</title>
+<desc id="description">Compare physics with Recurrent GRU at one revolution using the same origins. Lower errors are better. Laser RMS uses independent returns at one to two hours. All units are metres.</desc>
+<rect width="1600" height="900" fill="#faf9f5"/><g font-family="DejaVu Sans, Arial, sans-serif" fill="#132d38">
+<text x="80" y="50" font-size="21" fill="#007568" font-weight="bold">ORBIT TRACKING LAB     /     ARCHIVAL TRANSFER STUDY</text>
+<text x="1520" y="50" font-size="19" fill="#485f68" text-anchor="end">FIELD FIGURE 12  ·  2019</text>
+<line x1="80" y1="72" x2="1520" y2="72" stroke="#cfdbd8" stroke-width="1"/>
+<text x="80" y="150" font-size="55" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">Lower radial error, higher 3D error</text>
+<text x="80" y="198" font-size="22" fill="#485f68" >Recurrent GRU reduced radial position error but increased total position and laser range error in all four 2019 test blocks.</text>
+<rect x="88.00" y="242" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<text x="113" y="254" font-size="21" fill="#132d38" >Physics only</text>
+<circle cx="325.00" cy="247" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="343" y="254" font-size="21" fill="#132d38" >Recurrent GRU</text>
+<text x="1520" y="254" font-size="20" fill="#485f68" text-anchor="end">Lower is better on all three axes</text>
+<line x1="80" y1="279" x2="1520" y2="279" stroke="#cfdbd8" stroke-width="1"/>
+<text x="410" y="335" font-size="31" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">3D position</text>
+<text x="410" y="369" font-size="20" fill="#485f68" >One-revolution RMSE (m)</text>
+<line x1="410" y1="394" x2="410" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="410" y="685" font-size="20" fill="#485f68" text-anchor="start">0</text>
+<line x1="576.5" y1="394" x2="576.5" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="576.5" y="685" font-size="20" fill="#485f68" text-anchor="middle">1</text>
+<line x1="743" y1="394" x2="743" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="743" y="685" font-size="20" fill="#485f68" text-anchor="end">2</text>
+<text x="82" y="432" font-size="23" fill="#132d38" font-weight="bold">Sentinel-3A</text>
+<text x="242" y="432" font-size="20" fill="#485f68" >Sep 01–03</text>
+<line x1="605.4213317763681" y1="423" x2="675.9019790017912" y2="431" stroke="#485f68" stroke-width="2.5"/>
+<rect x="600.42" y="418" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="675.90" cy="431" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="82" y="496" font-size="23" fill="#132d38" font-weight="bold">Sentinel-3A</text>
+<text x="242" y="496" font-size="20" fill="#485f68" >Nov 01–03</text>
+<line x1="599.9882800562465" y1="487" x2="661.4030141312701" y2="495" stroke="#485f68" stroke-width="2.5"/>
+<rect x="594.99" y="482" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="661.40" cy="495" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="82" y="560" font-size="23" fill="#132d38" font-weight="bold">Sentinel-3B</text>
+<text x="242" y="560" font-size="20" fill="#485f68" >Sep 01–03</text>
+<line x1="580.7924006779637" y1="551" x2="706.4172402225197" y2="559" stroke="#485f68" stroke-width="2.5"/>
+<rect x="575.79" y="546" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="706.42" cy="559" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="82" y="624" font-size="23" fill="#132d38" font-weight="bold">Sentinel-3B</text>
+<text x="242" y="624" font-size="20" fill="#485f68" >Nov 01–03</text>
+<line x1="590.6989994622462" y1="615" x2="672.4054742137416" y2="623" stroke="#485f68" stroke-width="2.5"/>
+<rect x="585.70" y="610" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="672.41" cy="623" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="788" y="335" font-size="31" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">Radial position</text>
+<text x="788" y="369" font-size="20" fill="#485f68" >One-revolution RMSE (m)</text>
+<line x1="788" y1="394" x2="788" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="788" y="685" font-size="20" fill="#485f68" text-anchor="start">0</text>
+<line x1="954.5" y1="394" x2="954.5" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="954.5" y="685" font-size="20" fill="#485f68" text-anchor="middle">0.2</text>
+<line x1="1121" y1="394" x2="1121" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="1121" y="685" font-size="20" fill="#485f68" text-anchor="end">0.4</text>
+<line x1="1063.5069033420987" y1="423" x2="904.0601408821899" y2="431" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1058.51" y="418" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="904.06" cy="431" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="1101.296168774681" y1="487" x2="903.4284549982851" y2="495" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1096.30" y="482" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="903.43" cy="495" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="1071.5148834418878" y1="551" x2="894.295155535734" y2="559" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1066.51" y="546" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="894.30" cy="559" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="1068.7794799776332" y1="615" x2="898.8130203756937" y2="623" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1063.78" y="610" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="898.81" cy="623" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<text x="1166" y="335" font-size="31" fill="#132d38" font-family="DejaVu Serif, Georgia, serif">Laser range</text>
+<text x="1166" y="369" font-size="20" fill="#485f68" >1–2 hour RMS (m)</text>
+<line x1="1166" y1="394" x2="1166" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="1166" y="685" font-size="20" fill="#485f68" text-anchor="start">0</text>
+<line x1="1332.5" y1="394" x2="1332.5" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="1332.5" y="685" font-size="20" fill="#485f68" text-anchor="middle">0.5</text>
+<line x1="1499" y1="394" x2="1499" y2="649" stroke="#cfdbd8" stroke-width="1"/>
+<text x="1499" y="685" font-size="20" fill="#485f68" text-anchor="end">1</text>
+<line x1="1334.3854835533848" y1="423" x2="1374.7694827336911" y2="431" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1329.39" y="418" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="1374.77" cy="431" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="1430.2488543976403" y1="487" x2="1444.4702058449982" y2="495" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1425.25" y="482" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="1444.47" cy="495" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="1403.5831030580819" y1="551" x2="1467.2936883140753" y2="559" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1398.58" y="546" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="1467.29" cy="559" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="1364.325982352956" y1="615" x2="1464.2831758303623" y2="623" stroke="#485f68" stroke-width="2.5"/>
+<rect x="1359.33" y="610" width="10" height="10" fill="#faf9f5" stroke="#132d38" stroke-width="2.4"/>
+<circle cx="1464.28" cy="623" r="7" fill="#007568" stroke="#faf9f5" stroke-width="2"/>
+<line x1="80" y1="726" x2="1520" y2="726" stroke="#cfdbd8" stroke-width="1"/>
+<text x="80" y="777" font-size="28" fill="#132d38" font-weight="bold">280 orbit forecasts  /  1,054 held-out laser normal points</text>
+<text x="80" y="821" font-size="20" fill="#485f68" >Each block begins on the first of the month and lasts three UTC days. Sentinel-3B was unseen in development.</text>
+<text x="80" y="859" font-size="18" fill="#485f68" >Source: TU Graz operational kinematic positions, ILRS laser observations and the locked 2019 transfer replay.</text>
+</g></svg>

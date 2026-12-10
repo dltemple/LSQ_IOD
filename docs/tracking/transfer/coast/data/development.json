@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "name": "9414290-20190101-20190630-hourly_height.json.gz",
+      "station": "9414290",
+      "year": 2019,
+      "product": "hourly_height",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20190101+00%3A00&end_date=20190630+23%3A00&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research",
+      "uncompressed_bytes": 268630,
+      "sha256": "26e5dd34675690501010e05c84372cd935dbebe48f2c61645f8f1e2049a589f1"
+    },
+    {
+      "name": "9414290-20190101-20190630-predictions.json.gz",
+      "station": "9414290",
+      "year": 2019,
+      "product": "predictions",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20190101+00%3A00&end_date=20190630+23%3A00&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research&interval=h",
+      "uncompressed_bytes": 164858,
+      "sha256": "e5f18d31542a37b8ec9d4242ca1124dc0c33042fbf08cf327cd8cbd13e1fb471"
+    },
+    {
+      "name": "9414290-20190701-20191231-hourly_height.json.gz",
+      "station": "9414290",
+      "year": 2019,
+      "product": "hourly_height",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20190701+00%3A00&end_date=20191231+23%3A00&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research",
+      "uncompressed_bytes": 273088,
+      "sha256": "35db4c1ff328feb39e9784e7bb68551f6e4a7fd1e2d66ef1cb4b66869ddd16bb"
+    },
+    {
+      "name": "9414290-20190701-20191231-predictions.json.gz",
+      "station": "9414290",
+      "year": 2019,
+      "product": "predictions",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20190701+00%3A00&end_date=20191231+23%3A00&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research&interval=h",
+      "uncompressed_bytes": 167573,
+      "sha256": "2162d9aa1d71f79466848aa042ed82aa37efcddba5cb6c5ba64c75c79182b73b"
+    }
+  ]
+}

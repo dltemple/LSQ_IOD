@@ -1,0 +1,76 @@
+{
+  "files": [
+    {
+      "name": "9414290-20200101-20200630-hourly_height.json.gz",
+      "station": "9414290",
+      "year": 2020,
+      "product": "hourly_height",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20200101+00%3A00&end_date=20200630+23%3A00&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research",
+      "uncompressed_bytes": 270242,
+      "sha256": "b85d23afbcbcb753af3ab37dfc73224bb22abe4d97a6b9285e702da2f4b4afa4"
+    },
+    {
+      "name": "9414290-20200101-20200630-predictions.json.gz",
+      "station": "9414290",
+      "year": 2020,
+      "product": "predictions",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20200101+00%3A00&end_date=20200630+23%3A00&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research&interval=h",
+      "uncompressed_bytes": 165809,
+      "sha256": "d125f96db6d0cab16746790f2e5cc81efc50101a8da13b3d0ea0676599bc433c"
+    },
+    {
+      "name": "9414290-20200701-20201231-hourly_height.json.gz",
+      "station": "9414290",
+      "year": 2020,
+      "product": "hourly_height",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20200701+00%3A00&end_date=20201231+23%3A00&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research",
+      "uncompressed_bytes": 273162,
+      "sha256": "bc121fdadc5cfa6f205f692bf0893a4fe6cec08ff895c4ca7c65578c21d23a63"
+    },
+    {
+      "name": "9414290-20200701-20201231-predictions.json.gz",
+      "station": "9414290",
+      "year": 2020,
+      "product": "predictions",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9414290&begin_date=20200701+00%3A00&end_date=20201231+23%3A00&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research&interval=h",
+      "uncompressed_bytes": 167570,
+      "sha256": "8270f85cabe99d14a05b0771547482b60e306af244fc47a69115d04114ea98bf"
+    },
+    {
+      "name": "9413450-20200101-20200630-hourly_height.json.gz",
+      "station": "9413450",
+      "year": 2020,
+      "product": "hourly_height",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9413450&begin_date=20200101+00%3A00&end_date=20200630+23%3A00&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research",
+      "uncompressed_bytes": 270174,
+      "sha256": "4fec352edca6cef4486ed9020a747d2602db311997746cfdd9d2831e55b92131"
+    },
+    {
+      "name": "9413450-20200101-20200630-predictions.json.gz",
+      "station": "9413450",
+      "year": 2020,
+      "product": "predictions",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9413450&begin_date=20200101+00%3A00&end_date=20200630+23%3A00&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research&interval=h",
+      "uncompressed_bytes": 165800,
+      "sha256": "8308795eac5269d5472c86ca143a5edf697b14a4cd27dc5d14338beb21236841"
+    },
+    {
+      "name": "9413450-20200701-20201231-hourly_height.json.gz",
+      "station": "9413450",
+      "year": 2020,
+      "product": "hourly_height",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9413450&begin_date=20200701+00%3A00&end_date=20201231+23%3A00&product=hourly_height&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research",
+      "uncompressed_bytes": 273075,
+      "sha256": "e6b93fccf297b6df54f118de133222ee9cc10d7ab89871d1610d293a945eb39c"
+    },
+    {
+      "name": "9413450-20200701-20201231-predictions.json.gz",
+      "station": "9413450",
+      "year": 2020,
+      "product": "predictions",
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?station=9413450&begin_date=20200701+00%3A00&end_date=20201231+23%3A00&product=predictions&datum=MLLW&units=metric&time_zone=gmt&format=json&application=lsq_iod_research&interval=h",
+      "uncompressed_bytes": 167499,
+      "sha256": "f76486ab2a90a142c208c4a5bbdd3005c671f2c03482c1575ad343f48d5c4617"
+    }
+  ]
+}

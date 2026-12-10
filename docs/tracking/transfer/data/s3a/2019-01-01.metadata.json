@@ -1,0 +1,60 @@
+{
+  "dates_utc": [
+    "2019-01-01",
+    "2019-01-02",
+    "2019-01-03"
+  ],
+  "original_orbit_positions": 259035,
+  "retained_orbit_positions": 8634,
+  "observed_normal_points": 265,
+  "sessions": 20,
+  "stations": [
+    "1890",
+    "7090",
+    "7810",
+    "7811",
+    "7839",
+    "7840",
+    "7841"
+  ],
+  "sha256": "52dd529a0476f0ba377993eb18a045c0314d599a874101ac8540ef6750fcd8e2",
+  "satellite": "s3a",
+  "product": "TU Graz operational kinematicOrbit",
+  "manifest_sha256": "346434852c5d516685b5f218dc0deeb6bb6f98ea4d826b44263c37e192171b3e",
+  "by_date": [
+    {
+      "day": "2019-01-01",
+      "fixes": 2879,
+      "laser_points": 27
+    },
+    {
+      "day": "2019-01-02",
+      "fixes": 2879,
+      "laser_points": 121
+    },
+    {
+      "day": "2019-01-03",
+      "fixes": 2876,
+      "laser_points": 117
+    }
+  ],
+  "orbit_gap_max_s": 60,
+  "earliest_fix_utc_seconds": 0.0,
+  "latest_fix_utc_seconds": 259170.0,
+  "laser_outside_utc_block": 0,
+  "body_com_m": [
+    [
+      1.496,
+      0.219,
+      0.009
+    ]
+  ],
+  "com_to_lrr_body_m": [
+    [
+      -0.36197,
+      0.428905,
+      0.79218
+    ]
+  ],
+  "missing_station_delay_corrections": 0
+}

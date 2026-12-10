@@ -1,0 +1,42 @@
+{
+  "kin-2017-05-01.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/sentinel3a-kinematicOrbit-2017-05-01.txt.gz",
+    "bytes": 5195094,
+    "sha256": "184a056acdb427006e3622aa4f6afcb1e7d934a3507d4acd936b75aac0746379"
+  },
+  "kin-2017-05-02.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/sentinel3a-kinematicOrbit-2017-05-02.txt.gz",
+    "bytes": 5203502,
+    "sha256": "be1c5842d9132254e59fee676027793d285cc39cfbaf66fb3048a0f861595bf0"
+  },
+  "kin-2017-05-03.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/tvgogo/orbits/Sentinel3A/v3/sentinel3a-kinematicOrbit-2017-05-03.txt.gz",
+    "bytes": 5186699,
+    "sha256": "e8a177838608b678df63062c36e8f8d109dc0d00e0646e54f90f2ca6ee36116d"
+  },
+  "sentinel3a_201705.npt": {
+    "url": "https://edc.dgfi.tum.de/pub/slr/data/npt_crd/sentinel3a/2017/sentinel3a_201705.npt",
+    "bytes": 1557804,
+    "sha256": "8c0b40daaa75f5e4441b6d88288670e32fb1f2842bd8f7c7e5712b17fbbe57d8"
+  },
+  "finals2000A.all": {
+    "url": "https://datacenter.iers.org/data/9/finals2000A.all",
+    "bytes": 3776544,
+    "sha256": "4c2308a3a782f561a84f549ab0e074e745aa950facd9dff56e2e60a7eac8f042"
+  },
+  "slrf2014b.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2020/SLRF2014_POS+VEL_2030.0_200428.snx",
+    "bytes": 169728,
+    "sha256": "ed4c0826e247c0430689c2bc5f521128ac38e60276d1d90730f5daaeffb9a599"
+  },
+  "ecc_xyz.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2026/slrecc.260527.ILRS.xyz.snx",
+    "bytes": 113240,
+    "sha256": "b51b9496d4cc23129450b9e2593854fb8b7c2f56d59980b6cf144415f98686a7"
+  },
+  "s3a.mhf": {
+    "url": "https://sentiwiki.copernicus.eu/__attachments/a_c7934b7e6f24052c2be7c6ff81e992c8750d1ba9f46b22595331c8d5259be7a0/s3a.mhf?cb=6acbe7e1b5d9e6e1308663c1be145e2a",
+    "bytes": 9150,
+    "sha256": "39a7d4b283469c979581c341fc853890aceaf32da1b7962e84f2b33bb85ffa07"
+  }
+}

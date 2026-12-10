@@ -1,0 +1,317 @@
+{
+  "selected": "gru",
+  "july": {
+    "origins": 70,
+    "shifts": 69,
+    "unchanged_rmse_m": {
+      "physics": 1.204007580967915,
+      "mean": 1.0752545867723533,
+      "ridge": 0.5852540666432926,
+      "gru": 0.5686426276684936
+    },
+    "swapped_rmse_m": {
+      "innovation_and_count": {
+        "physics": {
+          "minimum": 1.204007580967915,
+          "median": 1.204007580967915,
+          "maximum": 1.204007580967915
+        },
+        "mean": {
+          "minimum": 1.0752545867723533,
+          "median": 1.0752545867723533,
+          "maximum": 1.0752545867723533
+        },
+        "ridge": {
+          "minimum": 0.8413708142147401,
+          "median": 0.998994299811435,
+          "maximum": 1.178757583139838
+        },
+        "gru": {
+          "minimum": 0.8182104110866801,
+          "median": 0.9717177793152799,
+          "maximum": 1.1664022938797083
+        }
+      },
+      "orbital_geometry": {
+        "physics": {
+          "minimum": 1.204007580967915,
+          "median": 1.204007580967915,
+          "maximum": 1.204007580967915
+        },
+        "mean": {
+          "minimum": 1.0752545867723533,
+          "median": 1.0752545867723533,
+          "maximum": 1.0752545867723533
+        },
+        "ridge": {
+          "minimum": 0.700588863686603,
+          "median": 1.084763595886755,
+          "maximum": 1.4008841174575326
+        },
+        "gru": {
+          "minimum": 0.7985053064271737,
+          "median": 1.1838334938238309,
+          "maximum": 1.5453923838172987
+        }
+      },
+      "all": {
+        "physics": {
+          "minimum": 1.204007580967915,
+          "median": 1.204007580967915,
+          "maximum": 1.204007580967915
+        },
+        "mean": {
+          "minimum": 1.0752545867723533,
+          "median": 1.0752545867723533,
+          "maximum": 1.0752545867723533
+        },
+        "ridge": {
+          "minimum": 0.9507441175839437,
+          "median": 1.4181413348357863,
+          "maximum": 1.8379363192665097
+        },
+        "gru": {
+          "minimum": 0.9820999688357372,
+          "median": 1.4256202448028406,
+          "maximum": 1.8287671877027034
+        }
+      }
+    }
+  },
+  "test": {
+    "s3a": {
+      "position_by_target_day": {
+        "2019-09-01": {
+          "n": 22,
+          "physics_rms_m": 1.360590389823454,
+          "selected_rms_m": 1.3250742934602342,
+          "gain_pct_omitting_group": -42.811161066550476
+        },
+        "2019-09-02": {
+          "n": 24,
+          "physics_rms_m": 1.0579235791326038,
+          "selected_rms_m": 1.6526777362723222,
+          "gain_pct_omitting_group": -30.23101783399089
+        },
+        "2019-09-03": {
+          "n": 24,
+          "physics_rms_m": 1.096260777325726,
+          "selected_rms_m": 1.7600933428542642,
+          "gain_pct_omitting_group": -28.909354226777097
+        },
+        "2019-11-01": {
+          "n": 22,
+          "physics_rms_m": 1.0450075107729249,
+          "selected_rms_m": 1.6065279022130567,
+          "gain_pct_omitting_group": -31.157790258163143
+        },
+        "2019-11-02": {
+          "n": 24,
+          "physics_rms_m": 1.2269064329562571,
+          "selected_rms_m": 1.4053775123606351,
+          "gain_pct_omitting_group": -38.550686786507704
+        },
+        "2019-11-03": {
+          "n": 24,
+          "physics_rms_m": 1.136348158525097,
+          "selected_rms_m": 1.5194464123739384,
+          "gain_pct_omitting_group": -34.36977417150102
+        }
+      },
+      "range_by_station": {
+        "1884": {
+          "n": 13,
+          "physics_rms_m": 0.4966597311540255,
+          "selected_rms_m": 0.41460616384771565,
+          "gain_pct_omitting_group": -11.105692342344643
+        },
+        "1890": {
+          "n": 8,
+          "physics_rms_m": 1.0213546301502539,
+          "selected_rms_m": 0.5747522746958074,
+          "gain_pct_omitting_group": -12.230709210676016
+        },
+        "7090": {
+          "n": 287,
+          "physics_rms_m": 0.6993954465827973,
+          "selected_rms_m": 0.7668296875151266,
+          "gain_pct_omitting_group": -12.314133051740495
+        },
+        "7105": {
+          "n": 36,
+          "physics_rms_m": 0.11731052476170087,
+          "selected_rms_m": 0.7551699886894153,
+          "gain_pct_omitting_group": -7.040915637714917
+        },
+        "7110": {
+          "n": 32,
+          "physics_rms_m": 0.32811231346228026,
+          "selected_rms_m": 0.8662939475872924,
+          "gain_pct_omitting_group": -7.020545986858107
+        },
+        "7119": {
+          "n": 6,
+          "physics_rms_m": 0.5876049594731753,
+          "selected_rms_m": 0.4842477164964232,
+          "gain_pct_omitting_group": -10.999221565832595
+        },
+        "7249": {
+          "n": 13,
+          "physics_rms_m": 0.8163800990188609,
+          "selected_rms_m": 0.4986120754364964,
+          "gain_pct_omitting_group": -12.19527153851132
+        },
+        "7403": {
+          "n": 43,
+          "physics_rms_m": 0.9477861651024433,
+          "selected_rms_m": 0.8307589015033652,
+          "gain_pct_omitting_group": -14.608412974531815
+        },
+        "7501": {
+          "n": 64,
+          "physics_rms_m": 0.6274707643227306,
+          "selected_rms_m": 0.6964416684955946,
+          "gain_pct_omitting_group": -10.764599325896128
+        },
+        "7839": {
+          "n": 12,
+          "physics_rms_m": 0.6765668337750206,
+          "selected_rms_m": 0.8441309792232468,
+          "gain_pct_omitting_group": -10.446078188629283
+        },
+        "7841": {
+          "n": 15,
+          "physics_rms_m": 0.6114619921407252,
+          "selected_rms_m": 0.39954736056218726,
+          "gain_pct_omitting_group": -11.63263931638805
+        },
+        "7941": {
+          "n": 15,
+          "physics_rms_m": 0.4492411812137826,
+          "selected_rms_m": 0.6161258751853099,
+          "gain_pct_omitting_group": -10.417743213739715
+        }
+      }
+    },
+    "s3b": {
+      "position_by_target_day": {
+        "2019-09-01": {
+          "n": 22,
+          "physics_rms_m": 1.2193707953193327,
+          "selected_rms_m": 1.5839918074293422,
+          "gain_pct_omitting_group": -66.1231929801894
+        },
+        "2019-09-02": {
+          "n": 24,
+          "physics_rms_m": 0.946511350532821,
+          "selected_rms_m": 1.8181931812005552,
+          "gain_pct_omitting_group": -53.31375893945454
+        },
+        "2019-09-03": {
+          "n": 24,
+          "physics_rms_m": 0.9000811622033734,
+          "selected_rms_m": 1.9074439075192737,
+          "gain_pct_omitting_group": -50.22394645079209
+        },
+        "2019-11-01": {
+          "n": 22,
+          "physics_rms_m": 0.9028904289535247,
+          "selected_rms_m": 1.5809061404730613,
+          "gain_pct_omitting_group": -57.03865085228015
+        },
+        "2019-11-02": {
+          "n": 24,
+          "physics_rms_m": 1.1755795739301043,
+          "selected_rms_m": 1.6086976838243972,
+          "gain_pct_omitting_group": -64.73389201340805
+        },
+        "2019-11-03": {
+          "n": 24,
+          "physics_rms_m": 1.1428370522678633,
+          "selected_rms_m": 1.538027184982669,
+          "gain_pct_omitting_group": -64.8295023427371
+        }
+      },
+      "range_by_station": {
+        "1873": {
+          "n": 21,
+          "physics_rms_m": 1.182669969807965,
+          "selected_rms_m": 0.4373170047466252,
+          "gain_pct_omitting_group": -48.04406110570074
+        },
+        "1884": {
+          "n": 17,
+          "physics_rms_m": 0.10374603258962495,
+          "selected_rms_m": 0.20712654214586868,
+          "gain_pct_omitting_group": -38.217613735472945
+        },
+        "1890": {
+          "n": 14,
+          "physics_rms_m": 0.1867437524167239,
+          "selected_rms_m": 0.4932055423764074,
+          "gain_pct_omitting_group": -37.86572533543789
+        },
+        "7090": {
+          "n": 235,
+          "physics_rms_m": 0.6765048398821356,
+          "selected_rms_m": 1.016628511257229,
+          "gain_pct_omitting_group": -25.2474128244649
+        },
+        "7105": {
+          "n": 28,
+          "physics_rms_m": 0.383204435041164,
+          "selected_rms_m": 0.9374564768370212,
+          "gain_pct_omitting_group": -35.392664798934504
+        },
+        "7110": {
+          "n": 17,
+          "physics_rms_m": 0.8334725470035251,
+          "selected_rms_m": 1.328928371235996,
+          "gain_pct_omitting_group": -36.9567646054342
+        },
+        "7119": {
+          "n": 25,
+          "physics_rms_m": 0.12659418468391995,
+          "selected_rms_m": 0.8831386397197265,
+          "gain_pct_omitting_group": -35.10209881832047
+        },
+        "7249": {
+          "n": 4,
+          "physics_rms_m": 1.0221039988198397,
+          "selected_rms_m": 0.3447252774394099,
+          "gain_pct_omitting_group": -39.55859051199293
+        },
+        "7403": {
+          "n": 46,
+          "physics_rms_m": 0.39385686843388207,
+          "selected_rms_m": 0.8097093534770915,
+          "gain_pct_omitting_group": -35.39115702793634
+        },
+        "7501": {
+          "n": 42,
+          "physics_rms_m": 0.4644007732388305,
+          "selected_rms_m": 0.8850931687396256,
+          "gain_pct_omitting_group": -35.530408572287506
+        },
+        "7839": {
+          "n": 20,
+          "physics_rms_m": 1.009879439198317,
+          "selected_rms_m": 0.42244233273184784,
+          "gain_pct_omitting_group": -44.685296303906384
+        },
+        "7841": {
+          "n": 24,
+          "physics_rms_m": 0.6227300442884389,
+          "selected_rms_m": 0.8830639015061894,
+          "gain_pct_omitting_group": -38.12037155092427
+        },
+        "7941": {
+          "n": 17,
+          "physics_rms_m": 0.8380486372982481,
+          "selected_rms_m": 0.33586681067382984,
+          "gain_pct_omitting_group": -41.93965900955781
+        }
+      }
+    }
+  }
+}

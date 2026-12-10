@@ -1,0 +1,258 @@
+{
+  "2019": {
+    "optical_repeat": {
+      "origins": 24,
+      "normal_points": 402,
+      "largest_delta_m": 5.7336874306201935e-05,
+      "earlier_refits": []
+    },
+    "maximum_torch_vs_numpy_correction_m": 2.2502238197766445e-07,
+    "decision_by_label_construction": {
+      "explicit_xyz": {
+        "ships": {
+          "s3a": {
+            "gru": {
+              "passes": false,
+              "total_gain_pct": -34.26150077738892,
+              "radial_gain_pct": 60.76546203550848,
+              "laser_gain_pct": -10.788038868429917,
+              "n": 140,
+              "laser_n": 544
+            }
+          },
+          "s3b": {
+            "gru": {
+              "passes": false,
+              "total_gain_pct": -59.21714089199417,
+              "radial_gain_pct": 61.51784608735176,
+              "laser_gain_pct": -38.28122093599311,
+              "n": 140,
+              "laser_n": 510
+            }
+          }
+        },
+        "qualifies": {
+          "gru": false
+        },
+        "selected": "physics"
+      },
+      "alternate_30s": {
+        "ships": {
+          "s3a": {
+            "gru": {
+              "passes": false,
+              "total_gain_pct": -34.25946560141391,
+              "radial_gain_pct": 60.763314065410356,
+              "laser_gain_pct": -10.788038868429917,
+              "n": 140,
+              "laser_n": 544
+            }
+          },
+          "s3b": {
+            "gru": {
+              "passes": false,
+              "total_gain_pct": -59.213943280464164,
+              "radial_gain_pct": 61.51741344161648,
+              "laser_gain_pct": -38.28122093599311,
+              "n": 140,
+              "laser_n": 510
+            }
+          }
+        },
+        "qualifies": {
+          "gru": false
+        },
+        "selected": "physics"
+      },
+      "native_1s": {
+        "ships": {
+          "s3a": {
+            "gru": {
+              "passes": false,
+              "total_gain_pct": -34.26842269465516,
+              "radial_gain_pct": 61.060561062238286,
+              "laser_gain_pct": -10.788038868429917,
+              "n": 140,
+              "laser_n": 544
+            }
+          },
+          "s3b": {
+            "gru": {
+              "passes": false,
+              "total_gain_pct": -59.23157975951641,
+              "radial_gain_pct": 61.483458740138786,
+              "laser_gain_pct": -38.28122093599311,
+              "n": 140,
+              "laser_n": 510
+            }
+          }
+        },
+        "qualifies": {
+          "gru": false
+        },
+        "selected": "physics"
+      }
+    }
+  },
+  "2020": {
+    "optical_repeat": {
+      "origins": 36,
+      "normal_points": 591,
+      "largest_delta_m": 6.236135959625244e-05,
+      "earlier_refits": [
+        {
+          "origin_s": 3600,
+          "n_past": 121,
+          "max_input_offset_s": 0.0,
+          "cutoff_pos_delta_m": 0.00012504446907683105,
+          "cutoff_velocity_delta_m_s": 1.6290068719857222e-07
+        },
+        {
+          "origin_s": 28800,
+          "n_past": 121,
+          "max_input_offset_s": 0.0,
+          "cutoff_pos_delta_m": 8.651586226111691e-05,
+          "cutoff_velocity_delta_m_s": 6.325855796143152e-08
+        }
+      ]
+    },
+    "maximum_torch_vs_numpy_correction_m": 6.15403574211193e-08,
+    "decision_by_label_construction": {
+      "explicit_xyz": {
+        "ships": {
+          "s3a": {
+            "ridge": {
+              "passes": true,
+              "total_gain_pct": 3.8863199502443546,
+              "radial_gain_pct": 63.84119879924253,
+              "laser_gain_pct": -0.922176193729296,
+              "n": 209,
+              "laser_n": 1390
+            },
+            "gru": {
+              "passes": true,
+              "total_gain_pct": 3.684401032786877,
+              "radial_gain_pct": 58.159749356450874,
+              "laser_gain_pct": -0.9081620491407039,
+              "n": 209,
+              "laser_n": 1390
+            }
+          },
+          "s3b": {
+            "ridge": {
+              "passes": true,
+              "total_gain_pct": 3.8297263599675335,
+              "radial_gain_pct": 62.78912488933459,
+              "laser_gain_pct": 0.8461702073910837,
+              "n": 207,
+              "laser_n": 1140
+            },
+            "gru": {
+              "passes": true,
+              "total_gain_pct": 3.6980551983483045,
+              "radial_gain_pct": 59.06990432360162,
+              "laser_gain_pct": 0.464697295117078,
+              "n": 207,
+              "laser_n": 1140
+            }
+          }
+        },
+        "qualifies": {
+          "ridge": true,
+          "gru": true
+        },
+        "selected": "ridge"
+      },
+      "alternate_30s": {
+        "ships": {
+          "s3a": {
+            "ridge": {
+              "passes": true,
+              "total_gain_pct": 3.886291813337517,
+              "radial_gain_pct": 63.84118011472976,
+              "laser_gain_pct": -0.922176193729296,
+              "n": 209,
+              "laser_n": 1390
+            },
+            "gru": {
+              "passes": true,
+              "total_gain_pct": 3.684212511889118,
+              "radial_gain_pct": 58.15548429472569,
+              "laser_gain_pct": -0.9081620491407039,
+              "n": 209,
+              "laser_n": 1390
+            }
+          },
+          "s3b": {
+            "ridge": {
+              "passes": true,
+              "total_gain_pct": 3.829641707902176,
+              "radial_gain_pct": 62.78909530168393,
+              "laser_gain_pct": 0.8461702073910837,
+              "n": 207,
+              "laser_n": 1140
+            },
+            "gru": {
+              "passes": true,
+              "total_gain_pct": 3.6980189329011814,
+              "radial_gain_pct": 59.07110384947627,
+              "laser_gain_pct": 0.464697295117078,
+              "n": 207,
+              "laser_n": 1140
+            }
+          }
+        },
+        "qualifies": {
+          "ridge": true,
+          "gru": true
+        },
+        "selected": "ridge"
+      },
+      "native_1s": {
+        "ships": {
+          "s3a": {
+            "ridge": {
+              "passes": true,
+              "total_gain_pct": 3.8969930794559793,
+              "radial_gain_pct": 63.752952402793525,
+              "laser_gain_pct": -0.922176193729296,
+              "n": 209,
+              "laser_n": 1390
+            },
+            "gru": {
+              "passes": true,
+              "total_gain_pct": 3.69947409018907,
+              "radial_gain_pct": 58.21722390184605,
+              "laser_gain_pct": -0.9081620491407039,
+              "n": 209,
+              "laser_n": 1390
+            }
+          },
+          "s3b": {
+            "ridge": {
+              "passes": true,
+              "total_gain_pct": 3.858124726844714,
+              "radial_gain_pct": 62.77122077396176,
+              "laser_gain_pct": 0.8461702073910837,
+              "n": 207,
+              "laser_n": 1140
+            },
+            "gru": {
+              "passes": true,
+              "total_gain_pct": 3.733140443074434,
+              "radial_gain_pct": 59.260305568000184,
+              "laser_gain_pct": 0.464697295117078,
+              "n": 207,
+              "laser_n": 1140
+            }
+          }
+        },
+        "qualifies": {
+          "ridge": true,
+          "gru": true
+        },
+        "selected": "ridge"
+      }
+    }
+  }
+}

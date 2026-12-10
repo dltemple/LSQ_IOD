@@ -1,0 +1,30 @@
+{
+  "threshold": 0.9724877308825551,
+  "slot_s": 90,
+  "tests": {
+    "941153": {
+      "trace": "fleet-941153.jsonl.gz",
+      "jsonl_sha256": "449c77f4517ef52380d031a443dc0e41344073046e1a69f3208aa2497af33479",
+      "scenes": 512,
+      "selected_after_prior_alarm": {
+        "round-robin": 35,
+        "posterior": 145,
+        "information": 4,
+        "alarm-opportunity": 0,
+        "gru": 40
+      }
+    },
+    "941167": {
+      "trace": "fleet-941167.jsonl.gz",
+      "jsonl_sha256": "6c9553bd110ee33f24fe42d4ab9a5e6bf7242949e1a4fd8d36f87de4833c751a",
+      "scenes": 512,
+      "selected_after_prior_alarm": {
+        "round-robin": 36,
+        "posterior": 124,
+        "information": 7,
+        "alarm-opportunity": 0,
+        "gru": 28
+      }
+    }
+  }
+}

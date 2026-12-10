@@ -1,0 +1,111 @@
+{
+  "train_seed": 48217,
+  "train_orbits": 512,
+  "validation_orbits": 128,
+  "epochs": 24,
+  "numpy": "2.5.4",
+  "torch": "2.15.0",
+  "selected": "gru",
+  "validation_scores": {
+    "bank": {
+      "rmse_m": 6682.825667103556,
+      "brier": 0.2824130297422792,
+      "false_alarms": 6,
+      "nonburn_n": 384,
+      "burn_detected": 119,
+      "burn_n": 128,
+      "by_cause": {
+        "coast": {
+          "rmse_m": 5511.739840455389,
+          "burn_alarms": 2,
+          "n": 128
+        },
+        "one-off": {
+          "rmse_m": 5507.157583903559,
+          "burn_alarms": 2,
+          "n": 128
+        },
+        "burn": {
+          "rmse_m": 8789.380276800974,
+          "burn_alarms": 119,
+          "n": 128
+        },
+        "persistent": {
+          "rmse_m": 6378.038038030562,
+          "burn_alarms": 2,
+          "n": 128
+        }
+      }
+    },
+    "gru": {
+      "rmse_m": 6772.072737598146,
+      "brier": 0.3492542575023726,
+      "false_alarms": 10,
+      "nonburn_n": 384,
+      "burn_detected": 118,
+      "burn_n": 128,
+      "by_cause": {
+        "coast": {
+          "rmse_m": 5565.170443603112,
+          "burn_alarms": 5,
+          "n": 128
+        },
+        "one-off": {
+          "rmse_m": 5500.363233494505,
+          "burn_alarms": 1,
+          "n": 128
+        },
+        "burn": {
+          "rmse_m": 8895.639384318196,
+          "burn_alarms": 118,
+          "n": 128
+        },
+        "persistent": {
+          "rmse_m": 6564.02002059069,
+          "burn_alarms": 4,
+          "n": 128
+        }
+      }
+    },
+    "transformer": {
+      "rmse_m": 7342.560210689024,
+      "brier": 0.41409266434383185,
+      "false_alarms": 6,
+      "nonburn_n": 384,
+      "burn_detected": 107,
+      "burn_n": 128,
+      "by_cause": {
+        "coast": {
+          "rmse_m": 5437.429262625627,
+          "burn_alarms": 2,
+          "n": 128
+        },
+        "one-off": {
+          "rmse_m": 5408.405615509123,
+          "burn_alarms": 0,
+          "n": 128
+        },
+        "burn": {
+          "rmse_m": 10201.066301110764,
+          "burn_alarms": 107,
+          "n": 128
+        },
+        "persistent": {
+          "rmse_m": 7264.60734126689,
+          "burn_alarms": 4,
+          "n": 128
+        }
+      }
+    }
+  },
+  "gates": {
+    "gru": {
+      "best_epoch": 7,
+      "validation_prefix_nll": 1.1211214065551758
+    },
+    "transformer": {
+      "best_epoch": 10,
+      "validation_prefix_nll": 1.1282154321670532
+    }
+  }
+}

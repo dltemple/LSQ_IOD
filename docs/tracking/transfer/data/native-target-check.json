@@ -1,0 +1,112 @@
+{
+  "2019": {
+    "source": "native GPS epochs, local eight-sample quintic interpolation, original eligible origins",
+    "largest_target_difference_from_30s_m": 0.09879025459729641,
+    "spacecraft": {
+      "s3a": {
+        "physics": {
+          "n": 140,
+          "rmse_m": 1.1574811812500347,
+          "radial_rmse_m": 0.3533667022792868,
+          "sphere_hits": 133
+        },
+        "mean": {
+          "n": 140,
+          "rmse_m": 1.268006894462644,
+          "radial_rmse_m": 0.35289366177704773,
+          "sphere_hits": 117
+        },
+        "ridge": {
+          "n": 140,
+          "rmse_m": 1.504283536759807,
+          "radial_rmse_m": 0.1427081799646912,
+          "sphere_hits": 102
+        },
+        "gru": {
+          "n": 140,
+          "rmse_m": 1.5541317246200133,
+          "radial_rmse_m": 0.13759901291875778,
+          "sphere_hits": 107
+        }
+      },
+      "s3b": {
+        "physics": {
+          "n": 140,
+          "rmse_m": 1.0559028291629924,
+          "radial_rmse_m": 0.3388586078333293,
+          "sphere_hits": 137
+        },
+        "mean": {
+          "n": 140,
+          "rmse_m": 1.2113050237135548,
+          "radial_rmse_m": 0.3382607748352879,
+          "sphere_hits": 118
+        },
+        "ridge": {
+          "n": 140,
+          "rmse_m": 1.6237948897077137,
+          "radial_rmse_m": 0.11894896917038153,
+          "sphere_hits": 90
+        },
+        "gru": {
+          "n": 140,
+          "rmse_m": 1.681330756921707,
+          "radial_rmse_m": 0.13051661602757011,
+          "sphere_hits": 105
+        }
+      }
+    }
+  },
+  "2020": {
+    "source": "native GPS epochs, local eight-sample quintic interpolation, original eligible origins",
+    "largest_target_difference_from_30s_m": 0.06241608209411328,
+    "spacecraft": {
+      "s3a": {
+        "physics": {
+          "n": 209,
+          "rmse_m": 1.126364723539096,
+          "radial_rmse_m": 0.33409677475001476,
+          "sphere_hits": 197,
+          "radial_hits": 169
+        },
+        "ridge": {
+          "n": 209,
+          "rmse_m": 1.0824703682261383,
+          "radial_rmse_m": 0.1211002169803579,
+          "sphere_hits": 196,
+          "radial_hits": 201
+        },
+        "gru": {
+          "n": 209,
+          "rmse_m": 1.084695152881871,
+          "radial_rmse_m": 0.1395949109046735,
+          "sphere_hits": 196,
+          "radial_hits": 193
+        }
+      },
+      "s3b": {
+        "physics": {
+          "n": 207,
+          "rmse_m": 1.2077128311953775,
+          "radial_rmse_m": 0.3579596595563478,
+          "sphere_hits": 192,
+          "radial_hits": 156
+        },
+        "ridge": {
+          "n": 207,
+          "rmse_m": 1.1611177638358592,
+          "radial_rmse_m": 0.13326401138689928,
+          "sphere_hits": 191,
+          "radial_hits": 195
+        },
+        "gru": {
+          "n": 207,
+          "rmse_m": 1.16262721513389,
+          "radial_rmse_m": 0.14583167216255374,
+          "sphere_hits": 190,
+          "radial_hits": 186
+        }
+      }
+    }
+  }
+}

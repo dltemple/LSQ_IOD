@@ -1,0 +1,97 @@
+{
+  "start_mjd_utc": 57874,
+  "source_product": "TU Graz TVGOGO v3, ECEF IGS14",
+  "source_manifest_sha256": "efbbee83e2b67048a05de205c31d2848f77d99d5f8393ec8d40d757ae4c5c2ea",
+  "fixture_sha256": "1e61e3e2e3f7feb713f2e2b11be8a5815793ea5c9abd2f728d6ad6bcb487863e",
+  "fixture_bytes": 218824,
+  "gps_daily_file_rows": 258978,
+  "retained_gps_epochs": 8633,
+  "normal_points": 802,
+  "station_count": 14,
+  "session_count": 55,
+  "per_day": {
+    "2017-05-01": {
+      "original_gps_daily_file_rows": 86380,
+      "retained_gps_epochs": 2879,
+      "laser_points": 225,
+      "laser_sessions": 14,
+      "laser_stations": 8
+    },
+    "2017-05-02": {
+      "original_gps_daily_file_rows": 86400,
+      "retained_gps_epochs": 2880,
+      "laser_points": 324,
+      "laser_sessions": 21,
+      "laser_stations": 11
+    },
+    "2017-05-03": {
+      "original_gps_daily_file_rows": 86198,
+      "retained_gps_epochs": 2874,
+      "laser_points": 253,
+      "laser_sessions": 20,
+      "laser_stations": 9
+    }
+  },
+  "gps_grid_start_and_end_seconds": [
+    30,
+    259170
+  ],
+  "gps_grid_gap_counts_seconds": {
+    "30": 8628,
+    "60": 2,
+    "90": 2
+  },
+  "eop_days": [
+    57873,
+    57874,
+    57875,
+    57876,
+    57877,
+    57878
+  ],
+  "satellite_com_body_metres": [
+    [
+      1.493,
+      0.218,
+      0.009
+    ]
+  ],
+  "com_to_lrr_body_metres": [
+    [
+      -0.35897,
+      0.429905,
+      0.79218
+    ]
+  ],
+  "crd_flag_value_counts": {
+    "slr_epoch_event": {
+      "2": 802
+    },
+    "slr_range_type": {
+      "2": 802
+    },
+    "slr_utc_realization": {
+      "3": 420,
+      "4": 382
+    },
+    "slr_trop_corrected": {
+      "False": 802
+    },
+    "slr_com_corrected": {
+      "False": 802
+    },
+    "slr_receive_amplitude_corrected": {
+      "False": 762,
+      "True": 40
+    },
+    "slr_station_delay_corrected": {
+      "True": 802
+    },
+    "slr_spacecraft_delay_corrected": {
+      "False": 802
+    },
+    "slr_quality_alert": {
+      "0": 802
+    }
+  }
+}

@@ -1,0 +1,858 @@
+{
+  "selected_classical": "ridge-1",
+  "lock_sha256": "3b8153da48835ac72746e569ff8a6d723b80a01de4e75a4786710b689f31af13",
+  "tests": {
+    "860173": {
+      "scores": {
+        "gravity": {
+          "n": 384,
+          "rmse_m": 112.43077412592075,
+          "covered": 360,
+          "coverage90": 0.9375,
+          "radius90_m": 18.02297068823383,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 74.45418540292432,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 18.02297068823383
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 89.39021582760836,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 18.02297068823383
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 168.6263183922615,
+              "covered": 75,
+              "coverage90": 0.78125,
+              "radius90_m": 18.02297068823383
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 92.70298926122851,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 18.02297068823383
+            }
+          }
+        },
+        "constant-1": {
+          "n": 384,
+          "rmse_m": 44.5397443673645,
+          "covered": 355,
+          "coverage90": 0.9244791666666666,
+          "radius90_m": 12.079692779540906,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 9.662447630647097,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.079692779540906
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 24.16777833621344,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.079692779540906
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 76.87727120664286,
+              "covered": 69,
+              "coverage90": 0.71875,
+              "radius90_m": 12.079692779540906
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 36.70961837363129,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.079692779540906
+            }
+          }
+        },
+        "constant-2": {
+          "n": 384,
+          "rmse_m": 49.46568028388585,
+          "covered": 359,
+          "coverage90": 0.9348958333333334,
+          "radius90_m": 13.682171246381959,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 8.311504583856594,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 13.682171246381959
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 21.33421304644426,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 13.682171246381959
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 89.78914617766596,
+              "covered": 73,
+              "coverage90": 0.7604166666666666,
+              "radius90_m": 13.682171246381959
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 34.65679699160965,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 13.682171246381959
+            }
+          }
+        },
+        "periodic-1": {
+          "n": 384,
+          "rmse_m": 46.16460220997614,
+          "covered": 366,
+          "coverage90": 0.953125,
+          "radius90_m": 12.417817186876537,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 11.588905581496237,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.417817186876537
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 11.307842609554937,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.417817186876537
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 83.31225088916705,
+              "covered": 80,
+              "coverage90": 0.8333333333333334,
+              "radius90_m": 12.417817186876537
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 36.353552832460785,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.417817186876537
+            }
+          }
+        },
+        "periodic-2": {
+          "n": 384,
+          "rmse_m": 50.79969316199771,
+          "covered": 361,
+          "coverage90": 0.9401041666666666,
+          "radius90_m": 12.649726971493958,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 8.274795563045549,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.649726971493958
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 8.789690654361914,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.649726971493958
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 95.01837489687813,
+              "covered": 75,
+              "coverage90": 0.78125,
+              "radius90_m": 12.649726971493958
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 33.88528928545855,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.649726971493958
+            }
+          }
+        },
+        "trend-1": {
+          "n": 384,
+          "rmse_m": 98.836844580091,
+          "covered": 353,
+          "coverage90": 0.9192708333333334,
+          "radius90_m": 13.794415737248519,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 90.91832302878497,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 13.794415737248519
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 92.40348192557381,
+              "covered": 91,
+              "coverage90": 0.9479166666666666,
+              "radius90_m": 13.794415737248519
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 118.34438624125201,
+              "covered": 76,
+              "coverage90": 0.7916666666666666,
+              "radius90_m": 13.794415737248519
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 90.91176324899482,
+              "covered": 91,
+              "coverage90": 0.9479166666666666,
+              "radius90_m": 13.794415737248519
+            }
+          }
+        },
+        "trend-2": {
+          "n": 384,
+          "rmse_m": 51.08075395781127,
+          "covered": 349,
+          "coverage90": 0.9088541666666666,
+          "radius90_m": 10.938387711179287,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 11.997859741957269,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 10.938387711179287
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 11.27651240557155,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 10.938387711179287
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 84.69804610729413,
+              "covered": 69,
+              "coverage90": 0.71875,
+              "radius90_m": 10.938387711179287
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 54.70014912941093,
+              "covered": 89,
+              "coverage90": 0.9270833333333334,
+              "radius90_m": 10.938387711179287
+            }
+          }
+        },
+        "ridge-0.003": {
+          "n": 384,
+          "rmse_m": 38.15173249068976,
+          "covered": 355,
+          "coverage90": 0.9244791666666666,
+          "radius90_m": 9.380135420672845,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 22.13585579707829,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 9.380135420672845
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 25.11911310389393,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 9.380135420672845
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 57.56031816073539,
+              "covered": 74,
+              "coverage90": 0.7708333333333334,
+              "radius90_m": 9.380135420672845
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 37.256711964480516,
+              "covered": 91,
+              "coverage90": 0.9479166666666666,
+              "radius90_m": 9.380135420672845
+            }
+          }
+        },
+        "ridge-0.1": {
+          "n": 384,
+          "rmse_m": 37.14052874411424,
+          "covered": 359,
+          "coverage90": 0.9348958333333334,
+          "radius90_m": 9.311590529792571,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 20.002271368864154,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 9.311590529792571
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 23.493374282515383,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 9.311590529792571
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 57.63464737290828,
+              "covered": 76,
+              "coverage90": 0.7916666666666666,
+              "radius90_m": 9.311590529792571
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 35.26887336842477,
+              "covered": 92,
+              "coverage90": 0.9583333333333334,
+              "radius90_m": 9.311590529792571
+            }
+          }
+        },
+        "ridge-1": {
+          "n": 384,
+          "rmse_m": 38.06627336413086,
+          "covered": 359,
+          "coverage90": 0.9348958333333334,
+          "radius90_m": 9.819386742937235,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 16.210083318461503,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 9.819386742937235
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 19.63934996272844,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 9.819386742937235
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 64.11544931062883,
+              "covered": 74,
+              "coverage90": 0.7708333333333334,
+              "radius90_m": 9.819386742937235
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 32.200977669585605,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 9.819386742937235
+            }
+          }
+        },
+        "gru": {
+          "n": 384,
+          "rmse_m": 37.443494563665816,
+          "covered": 351,
+          "coverage90": 0.9140625,
+          "radius90_m": 8.835239253912148,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 12.943393529887555,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 8.835239253912148
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 22.19932238401445,
+              "covered": 92,
+              "coverage90": 0.9583333333333334,
+              "radius90_m": 8.835239253912148
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 62.63457872339096,
+              "covered": 72,
+              "coverage90": 0.75,
+              "radius90_m": 8.835239253912148
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 32.00983190086271,
+              "covered": 91,
+              "coverage90": 0.9479166666666666,
+              "radius90_m": 8.835239253912148
+            }
+          }
+        }
+      },
+      "comparison": {
+        "gain_pct": 1.6360382706962606,
+        "paired95_pct": [
+          -5.9201237409385685,
+          8.180096791069069
+        ],
+        "criteria": {
+          "ten_percent_rmse": false,
+          "positive_paired_interval": false,
+          "coverage_at_least_85pct": true,
+          "radius_within_10pct": true
+        },
+        "passed": false
+      }
+    },
+    "860189": {
+      "scores": {
+        "gravity": {
+          "n": 384,
+          "rmse_m": 107.64360855807406,
+          "covered": 367,
+          "coverage90": 0.9557291666666666,
+          "radius90_m": 18.02297068823383,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 72.0992311547772,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 18.02297068823383
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 90.83618324048594,
+              "covered": 93,
+              "coverage90": 0.96875,
+              "radius90_m": 18.02297068823383
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 160.80314140557022,
+              "covered": 83,
+              "coverage90": 0.8645833333333334,
+              "radius90_m": 18.02297068823383
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 83.9131947247068,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 18.02297068823383
+            }
+          }
+        },
+        "constant-1": {
+          "n": 384,
+          "rmse_m": 42.872917736824704,
+          "covered": 356,
+          "coverage90": 0.9270833333333334,
+          "radius90_m": 12.079692779540906,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 8.996099564483238,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.079692779540906
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 24.19855300839366,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.079692779540906
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 76.56965731657581,
+              "covered": 70,
+              "coverage90": 0.7291666666666666,
+              "radius90_m": 12.079692779540906
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 28.686862924031416,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.079692779540906
+            }
+          }
+        },
+        "constant-2": {
+          "n": 384,
+          "rmse_m": 47.958124626672934,
+          "covered": 358,
+          "coverage90": 0.9322916666666666,
+          "radius90_m": 13.682171246381959,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 8.052620413283938,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 13.682171246381959
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 22.194721035903598,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 13.682171246381959
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 87.5855753201982,
+              "covered": 71,
+              "coverage90": 0.7395833333333334,
+              "radius90_m": 13.682171246381959
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 31.164780270007334,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 13.682171246381959
+            }
+          }
+        },
+        "periodic-1": {
+          "n": 384,
+          "rmse_m": 42.51967136739018,
+          "covered": 363,
+          "coverage90": 0.9453125,
+          "radius90_m": 12.417817186876537,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 10.90076194877657,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.417817186876537
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 11.93975680880107,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.417817186876537
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 77.78425057550375,
+              "covered": 75,
+              "coverage90": 0.78125,
+              "radius90_m": 12.417817186876537
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 30.330113277953338,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.417817186876537
+            }
+          }
+        },
+        "periodic-2": {
+          "n": 384,
+          "rmse_m": 47.47344349177587,
+          "covered": 361,
+          "coverage90": 0.9401041666666666,
+          "radius90_m": 12.649726971493958,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 8.008341883938312,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.649726971493958
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 8.765884554912555,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 12.649726971493958
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 88.7280251992196,
+              "covered": 74,
+              "coverage90": 0.7708333333333334,
+              "radius90_m": 12.649726971493958
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 31.64292370110422,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 12.649726971493958
+            }
+          }
+        },
+        "trend-1": {
+          "n": 384,
+          "rmse_m": 93.56706905812919,
+          "covered": 347,
+          "coverage90": 0.9036458333333334,
+          "radius90_m": 13.794415737248519,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 76.30108962337056,
+              "covered": 93,
+              "coverage90": 0.96875,
+              "radius90_m": 13.794415737248519
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 90.1194199703912,
+              "covered": 91,
+              "coverage90": 0.9479166666666666,
+              "radius90_m": 13.794415737248519
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 108.69722668328855,
+              "covered": 76,
+              "coverage90": 0.7916666666666666,
+              "radius90_m": 13.794415737248519
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 96.23269936130484,
+              "covered": 87,
+              "coverage90": 0.90625,
+              "radius90_m": 13.794415737248519
+            }
+          }
+        },
+        "trend-2": {
+          "n": 384,
+          "rmse_m": 50.33254737481922,
+          "covered": 352,
+          "coverage90": 0.9166666666666666,
+          "radius90_m": 10.938387711179287,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 10.275563764758916,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 10.938387711179287
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 11.417957132954017,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 10.938387711179287
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 91.96936493946492,
+              "covered": 69,
+              "coverage90": 0.71875,
+              "radius90_m": 10.938387711179287
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 37.9360021326919,
+              "covered": 92,
+              "coverage90": 0.9583333333333334,
+              "radius90_m": 10.938387711179287
+            }
+          }
+        },
+        "ridge-0.003": {
+          "n": 384,
+          "rmse_m": 38.766434319895936,
+          "covered": 355,
+          "coverage90": 0.9244791666666666,
+          "radius90_m": 9.380135420672845,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 22.06965257639747,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 9.380135420672845
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 22.41461937906903,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 9.380135420672845
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 63.30133649638605,
+              "covered": 72,
+              "coverage90": 0.75,
+              "radius90_m": 9.380135420672845
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 31.855953769038212,
+              "covered": 92,
+              "coverage90": 0.9583333333333334,
+              "radius90_m": 9.380135420672845
+            }
+          }
+        },
+        "ridge-0.1": {
+          "n": 384,
+          "rmse_m": 37.50791861505946,
+          "covered": 350,
+          "coverage90": 0.9114583333333334,
+          "radius90_m": 9.311590529792571,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 20.262635186015682,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 9.311590529792571
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 21.06293334424245,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 9.311590529792571
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 62.17311865646891,
+              "covered": 69,
+              "coverage90": 0.71875,
+              "radius90_m": 9.311590529792571
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 30.127356440928782,
+              "covered": 92,
+              "coverage90": 0.9583333333333334,
+              "radius90_m": 9.311590529792571
+            }
+          }
+        },
+        "ridge-1": {
+          "n": 384,
+          "rmse_m": 37.46005751560807,
+          "covered": 358,
+          "coverage90": 0.9322916666666666,
+          "radius90_m": 9.819386742937235,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 16.675571327180883,
+              "covered": 96,
+              "coverage90": 1.0,
+              "radius90_m": 9.819386742937235
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 18.61696118338324,
+              "covered": 95,
+              "coverage90": 0.9895833333333334,
+              "radius90_m": 9.819386742937235
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 64.85801122374309,
+              "covered": 73,
+              "coverage90": 0.7604166666666666,
+              "radius90_m": 9.819386742937235
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 27.96061683153606,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 9.819386742937235
+            }
+          }
+        },
+        "gru": {
+          "n": 384,
+          "rmse_m": 36.83671445305606,
+          "covered": 352,
+          "coverage90": 0.9166666666666666,
+          "radius90_m": 8.835239253912148,
+          "by_regime": {
+            "steady": {
+              "n": 96,
+              "rmse_m": 13.446983108860838,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 8.835239253912148
+            },
+            "periodic": {
+              "n": 96,
+              "rmse_m": 21.154212606145908,
+              "covered": 94,
+              "coverage90": 0.9791666666666666,
+              "radius90_m": 8.835239253912148
+            },
+            "smooth-disturbance": {
+              "n": 96,
+              "rmse_m": 63.16456170280803,
+              "covered": 72,
+              "coverage90": 0.75,
+              "radius90_m": 8.835239253912148
+            },
+            "stochastic": {
+              "n": 96,
+              "rmse_m": 28.45505589451728,
+              "covered": 92,
+              "coverage90": 0.9583333333333334,
+              "radius90_m": 8.835239253912148
+            }
+          }
+        }
+      },
+      "comparison": {
+        "gain_pct": 1.664020569889113,
+        "paired95_pct": [
+          -4.828153027365259,
+          7.170435874581499
+        ],
+        "criteria": {
+          "ten_percent_rmse": false,
+          "positive_paired_interval": false,
+          "coverage_at_least_85pct": true,
+          "radius_within_10pct": true
+        },
+        "passed": false
+      }
+    }
+  },
+  "promoted": false,
+  "default_model": "ridge-1"
+}

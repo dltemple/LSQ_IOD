@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "models": [
+    "physics",
+    "mean",
+    "ridge",
+    "gru"
+  ],
+  "selected": "gru",
+  "features": [
+    "mean_R_m",
+    "mean_T_m",
+    "mean_N_m",
+    "slope_R_m_per_bin",
+    "slope_T_m_per_bin",
+    "slope_N_m_per_bin",
+    "sd_R_m",
+    "sd_T_m",
+    "sd_N_m",
+    "fix_count_over_ten",
+    "radial_ecef_x",
+    "radial_ecef_y",
+    "radial_ecef_z",
+    "track_ecef_x",
+    "track_ecef_y",
+    "track_ecef_z",
+    "sun_R",
+    "sun_T",
+    "sun_N",
+    "in_earth_shadow",
+    "radius_km",
+    "radial_velocity_m_s"
+  ],
+  "training": [
+    "s3a/2019-01-01",
+    "s3a/2019-02-01",
+    "s3a/2019-03-01",
+    "s3a/2019-04-01",
+    "s3a/2019-05-01",
+    "s3a/2019-06-01"
+  ],
+  "training_origins": 420,
+  "validation": "s3a/2019-07-01",
+  "validation_origins": 70,
+  "validation_rmse_m": {
+    "physics": 1.204007580967915,
+    "mean": 1.0752545867723533,
+    "ridge": 0.5852540666432926,
+    "gru": 0.5686426276684936
+  },
+  "calibration": "s3a/2019-08-01",
+  "calibration_origins": 70,
+  "calibration_rank": 64,
+  "radius_m": {
+    "physics": 1.994382795092519,
+    "mean": 1.6705030660464333,
+    "ridge": 1.7502246994119282,
+    "gru": 1.9471237292896018
+  },
+  "file_sha256": {
+    "transfer-weights.npz": "00b6a4b214cc1cf3048f607906ef94cee1f9567011b6ae8988ac41d33cc84f52",
+    "learners.json": "c1cfb5051a71c3cb9a3fd71cf8eaeff99a9d426a61562d146ca1312f8ffe3e85"
+  },
+  "fixture_sha256": {
+    "s3a/2019-01-01": "52dd529a0476f0ba377993eb18a045c0314d599a874101ac8540ef6750fcd8e2",
+    "s3a/2019-02-01": "f98e650f33cd6e87978719a7d26997996097d44c5bd5eb5808d3c4e3eea57102",
+    "s3a/2019-03-01": "49026e530c4f90b1eb82369280e8d90e2791e70acd83ff796c3f1ed720cc8d4c",
+    "s3a/2019-04-01": "dedc91fc431eb3b69ebb5b7e2b5d01b1b3260f1f95547b13454c583f360475c1",
+    "s3a/2019-05-01": "a26dc16d095e76fadc65897dc969cadd4beca637a1eb4d1aaf35e872f2759a63",
+    "s3a/2019-06-01": "8140647211f29f72089fc6194ed94cd3d5d98eb35aa06af31925abf36168e442",
+    "s3a/2019-07-01": "64de56ceb3e2636642c6bdc01b4a72cea332f0b0f036e64db80ae93632e6babb",
+    "s3a/2019-08-01": "8f37509a21a11e0153ba69568f076a485865f81bb096f352a0613e4d4fff58d3",
+    "s3a/2019-09-01": "6c1edee73e88d0e1e4376b15eda3a53f59f11e18f9dccd7917554b6df3e3bab9",
+    "s3a/2019-11-01": "970133a72bec862e279bd46a7b1364388c355e091ce4d17dc883055cd8fe6e8e",
+    "s3b/2019-09-01": "ac482c9d6c113fb1c08e67b4ebc2e944530d28b599ec0de0002c6dfbaa538181",
+    "s3b/2019-11-01": "a0a5a2a06fa136004b5c1696ab8574b615c9f003310c853acce3f518b4c80545"
+  }
+}

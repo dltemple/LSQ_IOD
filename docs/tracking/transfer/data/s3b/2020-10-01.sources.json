@@ -1,0 +1,42 @@
+{
+  "finals2000A.all": {
+    "url": "https://datacenter.iers.org/data/9/finals2000A.all",
+    "bytes": 3776544,
+    "sha256": "4c2308a3a782f561a84f549ab0e074e745aa950facd9dff56e2e60a7eac8f042"
+  },
+  "slrf2014b.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2020/SLRF2014_POS+VEL_2030.0_200428.snx",
+    "bytes": 169728,
+    "sha256": "ed4c0826e247c0430689c2bc5f521128ac38e60276d1d90730f5daaeffb9a599"
+  },
+  "ecc_xyz.snx": {
+    "url": "https://ilrs.gsfc.nasa.gov/docs/2026/slrecc.260527.ILRS.xyz.snx",
+    "bytes": 113240,
+    "sha256": "b51b9496d4cc23129450b9e2593854fb8b7c2f56d59980b6cf144415f98686a7"
+  },
+  "s3b.mhf": {
+    "url": "https://sentiwiki.copernicus.eu/__attachments/a_c7b80a6d87adf9edbad4d1074834aee3493f39b6fd9272f8a9777994b8ecd979/s3b.mhf?cb=3dd30417d35d24256f5179b1634a18e8",
+    "bytes": 9089,
+    "sha256": "3bee90b5b1718c4309a593ca377e7655f6d98a024142d919caee415b6c2a042f"
+  },
+  "kin-2020-10-01.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3B/kinematicOrbit/2020/Sentinel-3B_kinematicOrbit_2020-10-01.txt.gz",
+    "bytes": 3668961,
+    "sha256": "4c27c6a2c00b1c6529b171b97bf10f7fd25d91a31545f47cdd2a398ef6d5cad1"
+  },
+  "kin-2020-10-02.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3B/kinematicOrbit/2020/Sentinel-3B_kinematicOrbit_2020-10-02.txt.gz",
+    "bytes": 3666861,
+    "sha256": "4341655ef90c08c08431edc5ccec914585ec94957543b0b0fcf7a31ae554d869"
+  },
+  "kin-2020-10-03.txt.gz": {
+    "url": "https://ftp.tugraz.at/pub/ITSG/satelliteOrbitProducts/operational/Sentinel-3B/kinematicOrbit/2020/Sentinel-3B_kinematicOrbit_2020-10-03.txt.gz",
+    "bytes": 3662612,
+    "sha256": "c945391f420b0081d402d959d86c2f7a0fd4285762a41a9d3c55ecf8bf7a3baf"
+  },
+  "sentinel3b_202010.npt": {
+    "url": "https://edc.dgfi.tum.de/pub/slr/data/npt_crd/sentinel3b/2020/sentinel3b_202010.npt",
+    "bytes": 1072678,
+    "sha256": "575753f60359ecaac7507c54a467a93171753c7c7c7c76b3b27c29c0ca1a1c31"
+  }
+}
