@@ -1,6 +1,6 @@
 The recurrent and attention gates in src/lsq_iod/tracking/learned.py adapt
-AlphaNetwork and AttentionGate from dwight-temple_ramp/kvae at
-82d6285357e12221d1013ba7b5b23835916ad5c0 (src/kvae/dynamics.py).
+AlphaNetwork and AttentionGate from my PyTorch version of
+https://github.com/simonkamronn/kvae.
 
 MIT License
 

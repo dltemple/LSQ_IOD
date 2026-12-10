@@ -2,18 +2,6 @@
 
 Estimate a satellite's position and velocity from one ground station's observations. Three sightings give a starting orbit. A weighted least-squares fit then uses every azimuth and elevation, plus slant range when the station measures it.
 
-**[Open the research atlas](docs/tracking/transfer/atlas/index.html)** to explore what a learned model adds to physics. Click through individual historical forecasts from two Sentinel spacecraft, compare the 2019 full-orbit correction with the new 2020 altitude-only test, and see how the same idea fared at two coastal gauges. The [research guide](docs/tracking/transfer/README.md) includes the protocols, models, observation sources and offline verification command.
-
-**Orbit tracking experiment:** [Try the one-look demo](docs/tracking/demo.html) or [read the benchmark](docs/tracking/README.md). A Bayesian filter, GRU and Transformer use the same observations to distinguish a sensor fault from a maneuver and decide which station should look next.
-
-The [persistent telescope bias study](docs/tracking/persistent-bias/README.md) adds a fourth cause: a telescope that stays misaligned across sightings. The Bayesian filter gave the lowest position error on both test samples. Accounting for orbital curvature brought its maneuver uncertainty much closer to the intended 90% coverage.
-
-In the [blind tracking pilot](docs/tracking/blind/README.md), the tracker has to recognize a burn without an alert. Knowing the true onset and drift rate reduced simulated forecast error by only 0.52%. [Play a pass](docs/tracking/blind/demo.html) to see how the evidence changes before the first alarm.
-
-The [observation timing study](docs/tracking/cadence/README.md) trains a GRU and Transformer to choose when and where to observe. A [separate radar study](docs/tracking/cadence/responsive.md) tests whether a suspicious reading can trigger a useful earlier request. Both include locked replay settings and results from two new simulated test draws.
-
-The [orbit forecasting studies](docs/tracking/observatory/README.md) test what happens when observations stop. A physics model predicted Sentinel-3A one revolution ahead with 1.08–1.19 m RMS error across three historical arcs. [Compare the position and independent laser results](docs/tracking/observatory/figures/sentinel-replication.png), or [try the four-satellite replay](docs/tracking/observatory/fleet/demo.html). The companion experiments show where a learned force model helps in simulation and where it fails on the real spacecraft.
-
 ## Run a pass
 
 From the repository root, with Python 3.10 or later:
@@ -28,6 +16,26 @@ pytest
 ```
 
 Both fits work offline after installation. The radar pass has 18 azimuth, elevation and range observations from January 29, 1995. The optical pass has 41 angle pairs from February 23, 2020. The CLI reports the fitted state at the middle sighting, residuals in arcseconds and metres, and why the optimizer stopped. The original `src/test_LSQ_GEO.py` and `src/test_LSQ_LEO.py` script paths run the radar and optical passes, respectively.
+
+## Experiments
+
+[![Radial error fell to 12–13 cm after one orbit, from 33–36 cm with physics alone, on Sentinel-3A and Sentinel-3B in 2020.](docs/tracking/transfer/atlas/radial-altitude.png)](https://www.dwght.com/lsq-iod/)
+
+How far off will a forecast be one orbit after the last reading, and can a learned model fix it? I wrote about this result in [Which part of an orbit should I correct?](https://www.dwght.com/lsq-iod/) The [research guide](docs/tracking/transfer/README.md) has the protocols, models, observation sources, and offline verification command. It also tries the same idea at two coastal gauges.
+
+- [Fault or maneuver?](docs/tracking/README.md) A Bayesian filter, GRU, and Transformer use the same observations to distinguish a sensor fault from a maneuver and decide which station should look next.
+- [Persistent telescope bias](docs/tracking/persistent-bias/README.md) adds a fourth cause: a telescope that stays misaligned across sightings. The Bayesian filter gave the lowest position error on both test samples. Accounting for orbital curvature brought its maneuver uncertainty much closer to the intended 90% coverage.
+- [Blind tracking](docs/tracking/blind/README.md) makes the tracker recognize a burn without an alert. Knowing the true onset and drift rate reduced simulated forecast error by only 0.52%.
+- [Observation timing](docs/tracking/cadence/README.md) trains a GRU and Transformer to choose when and where to observe. A [separate radar study](docs/tracking/cadence/responsive.md) tests whether a suspicious reading can trigger a useful earlier request. Both include locked replay settings and results from two new simulated test draws.
+- [Orbit forecasting](docs/tracking/observatory/README.md) tests what happens when observations stop. A physics model predicted Sentinel-3A one revolution ahead with 1.08–1.19 m RMS error across [three historical arcs](docs/tracking/observatory/figures/sentinel-replication.png). The companion experiments show where a learned force model helps in simulation and where it fails on the real spacecraft.
+
+Five pages are interactive. GitHub shows them as code, so download the repository and open them in a browser. They work offline.
+
+- `docs/tracking/transfer/atlas/index.html`
+- `docs/tracking/demo.html`
+- `docs/tracking/blind/demo.html`
+- `docs/tracking/cadence/demo.html`
+- `docs/tracking/observatory/fleet/demo.html`
 
 ## Fit your own observations
 
